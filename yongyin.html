@@ -133,6 +133,17 @@ body[data-layout="tall"] #logbar{display:flex}
 body[data-layout="tall"] #log{display:none}
 /* 横屏矮屏是侧栏，不算"挤正文"，常驻但把字放大到看得清 */
 body[data-layout="wide-short"] #log{font-size:12px;line-height:1.8}
+
+/* ── 悬浮「回到首页」（2026-12-02）── */
+.homebtn{position:fixed;left:12px;z-index:20;display:inline-block;
+  padding:8px 13px;font-size:12px;letter-spacing:.06em;line-height:1.2;
+  font-family:inherit;text-decoration:none;color:#3c3a36;
+  background:rgba(250,249,246,.94);border:1px solid #cdc7ba;border-radius:20px;
+  box-shadow:0 2px 10px rgba(0,0,0,.09);
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  bottom:calc(14px + env(safe-area-inset-bottom, 0px))}
+.homebtn:active{filter:brightness(.95)}
+.homebtn:hover{color:#141312}
 </style>
 </head>
 <body data-layout="tall">
@@ -522,5 +533,6 @@ bind(el.vgo, function(){
 applyLayout();
 restart();
 </script>
+<a class="homebtn" href="index.html" aria-label="回到首页">← 首页</a>
 </body>
 </html>

@@ -250,6 +250,27 @@ a.btn:active,.opt:active{filter:brightness(.93);}
   .f-heat.danger,.f-nerve.danger,.f-body.danger{
     background-image:repeating-linear-gradient(45deg,rgba(20,19,18,.26) 0 3px,transparent 3px 7px);
     box-shadow:inset 0 0 0 1px var(--red)}
+
+/* ── 悬浮「回到首页」（2026-12-02）── */
+.homebtn{position:fixed;left:12px;z-index:20;display:inline-block;
+  padding:8px 13px;font-size:12px;letter-spacing:.06em;line-height:1.2;
+  font-family:inherit;text-decoration:none;color:#3c3a36;
+  background:rgba(250,249,246,.94);border:1px solid #cdc7ba;border-radius:20px;
+  box-shadow:0 2px 10px rgba(0,0,0,.09);
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  bottom:calc(14px + env(safe-area-inset-bottom, 0px))}
+.homebtn:active{filter:brightness(.95)}
+.homebtn:hover{color:#141312}
+
+.homebtn{  bottom:calc(var(--ctl-h, 96px) + 14px + env(safe-area-inset-bottom, 0px))}
+
+/* ── 存档提示（开场界面顶部）── */
+.resumebox{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
+  margin:0 0 14px;padding:12px 14px;font-size:13.5px;
+  border:1px solid #cdc7ba;border-left:4px solid #9c1f1a;background:#f4f2ec;
+  border-radius:2px}
+.resumebox b{font-weight:600}
+.resumebox span{color:#6c6862}
 </style>
 </head>
 <body>
@@ -7945,6 +7966,7 @@ function renderAll() {
   renderFinale();
   renderControls();
   applySpokeNames();
+  if (!busy) saveProgress();
 }
 
 /* ── 开场 ── */
@@ -7999,6 +8021,7 @@ function startGame() {
   indexEvents();
   const input = $("in-name");
   const nm = (input && input.value || "").trim();
+  dropProgress();
   G = newGame(nm, selectedOrigin);
   undoStack = [];
   const o = ORIGINS.filter(function (x) { return x.id === G.originId; })[0] || {};
@@ -8011,7 +8034,78 @@ function startGame() {
   beginTurn();
 }
 
+
+/* ══════════ 进度存档（本机浏览器） ══════════
+   与测验那几页同一套做法：每走一步写一次 localStorage，下次打开时问一句「继续上次」。
+   只存 G —— 并且**剔掉 choice**：选项里带着函数，JSON 存不下来；
+   回来时按事件 id 用同一套规则（hasChoices）把选项重建出来。
+   存档跟着这一局走：重开、或者这局已经结束，都会被清掉。 */
+const SAVE_KEY = "heijiu_save_beisha";
+const SAVE_VER = 1;
+function saveProgress() {
+  if (!G) return;
+  try {
+    const o = {};
+    for (const k in G) if (k !== "choice") o[k] = G[k];
+    localStorage.setItem(SAVE_KEY, JSON.stringify({
+      v: SAVE_VER, t: Date.now(),
+      pending: (G.choice && G.choice.eventId) || null,
+      g: o
+    }));
+  } catch (e) {}
+}
+function loadProgress() {
+  try {
+    const raw = localStorage.getItem(SAVE_KEY);
+    if (!raw) return null;
+    const s = JSON.parse(raw);
+    if (!s || s.v !== SAVE_VER || !s.g || !s.g.originId) return null;
+    if (s.g.over) { localStorage.removeItem(SAVE_KEY); return null; }
+    return s;
+  } catch (e) { return null; }
+}
+function dropProgress() { try { localStorage.removeItem(SAVE_KEY); } catch (e) {} }
+function _esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+function showResume() {
+  const s = loadProgress();
+  if (!s) return;
+  const log = $("log");
+  if (!log) return;
+  const g = s.g;
+  const box = document.createElement("div");
+  box.className = "resumebox";
+  box.innerHTML =
+    "<b>上次那一局还没走完</b>" +
+    "<span>" + _esc(g.name) + " · " + _esc(g.originName) +
+    " · 第 " + (g.turn || 0) + " 转</span>" +
+    '<button type="button" class="primary">继续上次</button>' +
+    '<button type="button" class="ghost">从头开始</button>';
+  const bs = box.querySelectorAll("button");
+  bs[0].onclick = function () { resumeGame(); };
+  bs[1].onclick = function () { dropProgress(); box.remove(); };
+  log.prepend(box);
+}
+function resumeGame() {
+  const s = loadProgress();
+  if (!s) return;
+  G = s.g;
+  undoStack = [];
+  busy = false;
+  G.choice = null;
+  if (s.pending && EVENT_BY_ID[s.pending]) {
+    const ev = EVENT_BY_ID[s.pending];
+    const ch = hasChoices(resolveEraLens(resolveLens(ev)));
+    if (ch) G.choice = { eventId: ev.id, options: ch };
+  }
+  renderAll();
+}
+
 function restart() {
+  dropProgress();
   undoStack = [];
   G = null;
   selectedOrigin = PLAYABLE_ORIGINS[0];
@@ -8033,6 +8127,7 @@ function shareEpitaph() {
 window.addEventListener("DOMContentLoaded", function () {
   indexEvents();
   renderIntro();
+  showResume();
 });
 
 /* ── 悬浮跳转按钮：顶部时「回到底部」，其余时候「回到顶部」 ──
@@ -8186,5 +8281,6 @@ window.addEventListener("DOMContentLoaded", function () {
   else init();
 })();
 </script>
+<a class="homebtn" href="index.html" aria-label="回到首页">← 首页</a>
 </body>
 </html>

@@ -54,6 +54,17 @@ button{font-family:inherit;cursor:pointer}
 .fam blockquote{margin:10px 0;padding:8px 14px;border-left:3px solid var(--line);color:var(--ink2);font-size:14px}
 .foot{text-align:center;color:var(--mute);font-size:12px;margin-top:36px;letter-spacing:1px}
 @media(max-width:560px){h1{font-size:22px}.wrap{padding:18px 14px 70px}.card{padding:18px 16px}.big{font-size:24px;letter-spacing:2px}.scale button{font-size:13px;padding:12px 2px}}
+
+/* ── 悬浮「回到首页」（2026-12-02）── */
+.homebtn{position:fixed;left:12px;z-index:20;display:inline-block;
+  padding:8px 13px;font-size:12px;letter-spacing:.06em;line-height:1.2;
+  font-family:inherit;text-decoration:none;color:#3c3a36;
+  background:rgba(250,249,246,.94);border:1px solid #cdc7ba;border-radius:20px;
+  box-shadow:0 2px 10px rgba(0,0,0,.09);
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  bottom:calc(14px + env(safe-area-inset-bottom, 0px))}
+.homebtn:active{filter:brightness(.95)}
+.homebtn:hover{color:#141312}
 </style>
 </head>
 <body>
@@ -832,5 +843,6 @@ function readHash(){
   else if(!STORE_OK){n.classList.remove("hide");n.textContent="这个浏览器不允许本地存储，中途离开就接不上了。建议一口气做完。";}
 })();
 </script>
+<a class="homebtn" href="index.html" aria-label="回到首页">← 首页</a>
 </body>
 </html>
