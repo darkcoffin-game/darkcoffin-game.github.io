@@ -221,6 +221,17 @@ const AX=[
 ["force","对外姿态","和平","征服","邻国是可以共存的对手，还是迟早要处理的问题"]
 ];
 const AXK=AX.map(a=>a[0]);
+const TORDER=["env","sex","info","body","art"];
+let TOPICS=null;   /* 分享链接带过来的五组分数；本人作答时为 null */
+let DANS=null;     /* 分享链接带过来的五道争议题的选择 */
+function topicScores(){
+  const g={};
+  ITEMS.forEach((it,i)=>{ if(!it.g) return; const k=S.ans[i]; if(k==null||k===5) return;
+    (g[it.g]=g[it.g]||[]).push(VAL[k]*(it.dn||1)); });
+  const out={};
+  TORDER.forEach(k=>{ out[k]=(g[k]&&g[k].length)?g[k].reduce((a,b)=>a+b,0)/g[k].length:0; });
+  return out;
+}
 
 /* ══════════ 八章大背景 ══════════ */
 const CH=[
@@ -711,56 +722,74 @@ function renderResult(r){
     <div class="mini" style="font-size:12px;margin-top:2px;color:var(--mute)">${e.body.replace(/<[^>]+>/g,"").slice(0,42)}…</div></div>`;
   }).join("")+`<p class="mini" style="margin-top:14px">一共有 <b>${touched}</b> 个元素和你过半贴合。前八个列在上面，其余的在卡一、卡三、卡四里。</p>`;
 
-  // 别的议题：按第五章的五个组，报「你多半同意还是不同意」
+  // 别的议题：按第九章的五个组
   const GN={env:["环境","先顾发展","先顾自然"],sex:["性别","各安其位","力争平权"],
             info:["信息","开源共享","版权至上"],body:["身体","身体可换","肉身是人"],
             art:["艺术","皆可重编","有所不碰"]};
-  const ORDER=["env","sex","info","body","art"];
-  if(S.ans && Object.keys(S.ans).length){
+  const HOL={env:"希联绿党 ←→ 北沙政府",sex:"希联青年党 ←→ 中央教团",
+             info:"讲话社、开源者 ←→ 禁书馆、教法考",body:"义体部队 ←→ 天使",
+             art:"Quiter ←→ 网络巨魔"};
+  const hasItems = !!(S.ans && Object.keys(S.ans).length);
+  let TD=null;
+  if(hasItems){
     const g={};
-    ITEMS.forEach((it,i)=>{ if(!it.g) return; const k=S.ans[i]; if(k==null||k===5) return; (g[it.g]=g[it.g]||[]).push({it,i,val:VAL[k]}); });
-    const rows=ORDER.filter(k=>g[k]&&g[k].length).map(k=>{
-      const arr=g[k], mean=arr.reduce((s,x)=>s+x.val*(x.it.dn||1),0)/arr.length;
+    ITEMS.forEach((it,i)=>{ if(!it.g) return; const k=S.ans[i]; if(k==null||k===5) return;
+      (g[it.g]=g[it.g]||[]).push({it,i,val:VAL[k]}); });
+    TD={};
+    TORDER.forEach(k=>{ if(!g[k]||!g[k].length) return;
+      TD[k]={mean:g[k].reduce((s,x)=>s+x.val*(x.it.dn||1),0)/g[k].length, arr:g[k]}; });
+  } else if(TOPICS){
+    TD={};
+    TORDER.forEach(k=>{ if(TOPICS[k]!=null) TD[k]={mean:TOPICS[k], arr:null}; });
+  }
+  if(TD){
+    const rows=TORDER.filter(k=>TD[k]).map(k=>{
+      const mean=TD[k].mean, arr=TD[k].arr;
       const nm=GN[k][0], L=GN[k][1], R=GN[k][2];
-      const pos=arr.slice().sort((a,b)=>b.val-a.val)[0];
-      const neg=arr.slice().sort((a,b)=>a.val-b.val)[0];
       let line;
-      if(mean>0.25) line=`你偏 <b>${R}</b>。<b>最同意：</b>「${pos.it.s}」`;
-      else if(mean<-0.25) line=`你偏 <b>${L}</b>。<b>最不同意：</b>「${neg.it.s}」`;
-      else line=`你两头都沾。<b>同意</b>「${pos.it.s}」，<b>不同意</b>「${neg.it.s}」`;
-      const w=Math.round(Math.abs(mean)*50), low=arr.length<3;
-      const HOL={env:"希联绿党 ←→ 北沙政府",sex:"希联青年党 ←→ 中央教团",
-                 info:"讲话社、开源者 ←→ 禁书馆、教法考",body:"义体部队 ←→ 天使",
-                 art:"Quiter ←→ 网络巨魔"};
-      return `<div class="m"><div class="lbl"><b>${nm}</b><span style="color:var(--mute);font-size:11px;margin-left:6px">${arr.length} 题　${L} ←→ ${R}</span><span style="flex:1"></span><span style="color:var(--mute)">${mean>0?"偏 "+R:mean<0?"偏 "+L:"两可"} ${mean.toFixed(2)}</span></div>
+      if(arr){
+        const pos=arr.slice().sort((a,b)=>b.val-a.val)[0];
+        const neg=arr.slice().sort((a,b)=>a.val-b.val)[0];
+        if(mean>0.25) line=`你偏 <b>${R}</b>。<b>最同意：</b>「${pos.it.s}」`;
+        else if(mean<-0.25) line=`你偏 <b>${L}</b>。<b>最不同意：</b>「${neg.it.s}」`;
+        else line=`你两头都沾。<b>同意</b>「${pos.it.s}」，<b>不同意</b>「${neg.it.s}」`;
+      } else {
+        line=`<span style="color:var(--mute)">分享版只带分数，不带逐题记录。</span>`;
+      }
+      const w=Math.round(Math.abs(mean)*50);
+      return `<div class="m"><div class="lbl"><b>${nm}</b><span style="color:var(--mute);font-size:11px;margin-left:6px">${arr?arr.length+" 题　":""}${L} ←→ ${R}</span><span style="flex:1"></span><span style="color:var(--mute)">${mean>0?"偏 "+R:mean<0?"偏 "+L:"两可"} ${mean.toFixed(2)}</span></div>
       <div class="mbar"><i style="left:${mean<0?50-w:50}%;width:${w}%"></i></div>
       <div class="mini" style="font-size:12.5px;margin-top:3px;color:var(--ink2)">${line}</div>
       <div class="mini" style="font-size:11.5px;margin-top:2px;color:var(--mute)">世界里：${HOL[k]}</div></div>`;
     }).join("");
-    if(rows){ $("r-topics").innerHTML=rows; }
+    if(rows) $("r-topics").innerHTML=rows;
   }
 
-  // 争议题与引语题：只在本人作答时显示（分享链接里没有作答记录）
+  // 争议题与引语题：本人作答时全显示；分享版只能带争议题的选择
   const LBL2=["强烈同意","同意","中立","不同意","强烈反对","弃权"];
+  const hasAns = !!(S.ans && Object.keys(S.ans).length);
   const dv=ITEMS.map((it,i)=>({it,i})).filter(x=>x.it.d);
   const qv=ITEMS.map((it,i)=>({it,i})).filter(x=>x.it.q);
-  if(S.ans && Object.keys(S.ans).length){
+  if(hasAns || DANS){
     let h="";
     if(dv.length){
       h+='<div class="mini" style="margin-bottom:8px"><b>争议题——这些题没有公认答案，只看你的线画在哪：</b></div>';
       h+=dv.map(({it,i})=>{
-        const k=S.ans[i]; const ans=(k==null)?"未答":LBL2[k];
+        const k=hasAns?S.ans[i]:(DANS?DANS[i]:null);
+        const ans=(k==null)?"未答":LBL2[k];
         const who=it.b.replace(/^〔[^〕]*〕/,"").slice(0,46);
         return `<p class="mini" style="margin:8px 0">· ${it.s}<br><span style="color:var(--mute)">你选了：<b>${ans}</b>　｜　${who}…</span></p>`;
       }).join("");
     }
-    if(qv.length){
+    if(qv.length && hasAns){
       h+='<div class="mini" style="margin:18px 0 8px"><b>引语题——这些话是这个世界里的人说的，你跟他们站在一起吗：</b></div>';
       h+=qv.map(({it,i})=>{
         const k=S.ans[i]; const ans=(k==null)?"未答":LBL2[k];
         const name=(it.b.match(/^〔([^，〕]{2,6})/)||[])[1]||"某人";
         return `<p class="mini" style="margin:8px 0">· <b>${name}</b>：「${it.s}」<br><span style="color:var(--mute)">你选了：<b>${ans}</b></span></p>`;
       }).join("");
+    } else if(!hasAns){
+      h+='<p class="mini" style="margin-top:14px;color:var(--mute)">引语题不随分享码走——那七道题的逐题答案压不进链接。</p>';
     }
     $("r-special").innerHTML=h; $("r-special-card").classList.remove("hide");
   }
@@ -826,7 +855,13 @@ function radar(r){
   return s;
 }
 function copyResult(){
-  const code=AXK.map(a=>Math.round((compute().v[a]+1)*127.5).toString(16).padStart(2,"0")).join("");
+  const r0=compute();
+  const tv=topicScores();
+  let code=AXK.map(a=>Math.round((r0.v[a]+1)*127.5).toString(16).padStart(2,"0")).join("")
+           + TORDER.map(k=>Math.round((tv[k]+1)*127.5).toString(16).padStart(2,"0")).join("");
+  /* 五道争议题各一位十六进制：0–5 是选项，6 是未答 */
+  code += ITEMS.map((it,i)=>it.d?(S.ans[i]==null?"6":String(S.ans[i])):"x").filter(c=>c!=="x")
+               .map(c=>parseInt(c,10).toString(16)).join("");
   try{history.replaceState(null,"","#s="+code);}catch(e){}
   const txt="我在《黑柩·立场测验》里最接近"+$("r-self").textContent+"。"+location.href;
   const done=()=>{$("r-copy").textContent="已复制 ✓";};
@@ -834,14 +869,21 @@ function copyResult(){
   else window.prompt("手动复制：",txt);
 }
 function readHash(){
-  const m=location.hash.match(/s=([0-9a-f]{16})/i);if(!m)return null;
-  const v={};let i=0;AXK.forEach(a=>{v[a]=parseInt(m[1].substr(i,2),16)/127.5-1;i+=2;});
+  const m=location.hash.match(/s=([0-9a-f]{16})([0-9a-f]{10})?([0-9a-f]{5})?/i);if(!m)return null;
+  const v={};let i=0;
+  AXK.forEach(a=>{v[a]=parseInt(m[1].substr(i,2),16)/127.5-1;i+=2;});
+  if(m[2]){ TOPICS={}; TORDER.forEach((k,j)=>{ TOPICS[k]=parseInt(m[2].substr(j*2,2),16)/127.5-1; }); }
+  if(m[3]){
+    DANS={}; let j=0;
+    ITEMS.forEach((it,i)=>{ if(!it.d) return; const c=parseInt(m[3].substr(j,1),16); j++;
+      if(c!==6) DANS[i]=c; });
+  }
   const R={},C={},Sx={};AXK.forEach(a=>{R[a]=1;C[a]=1;Sx[a]=Math.min(1,Math.abs(v[a])/0.6);});
   return {v,R,C,S:Sx};
 }
 (function init(){
   const h=readHash();
-  if(h){renderResult(h);const b=$("r-shared");if(b){b.classList.remove("hide");b.textContent="这是别人分享的结果。想自己测一次，按最下面的「重做一次」。";}return;}
+  if(h){renderResult(h);const b=$("r-shared");if(b){b.classList.remove("hide");b.innerHTML="这是别人分享的结果。<b>分享码带：八轴分数、五组议题分数、五道争议题的选择。</b>不带：逐题记录（所以「别的议题」里的例句看不到）与七道引语题的答案。想自己测一次，按最下面的「重做一次」。";}return;}
   const sv=loadSave();
   if(sv&&sv.i>0&&sv.a&&Object.keys(sv.a).length>0){
     $("resume").classList.remove("hide");

@@ -247,22 +247,26 @@ function decE(code){
   const arr=[];for(let n=1;n<=9;n++)arr.push({n,s:v["n"+n]});
   arr.sort((a,b)=>b.s-a.s);
   const top=arr[0].n;
-  const wl=v["n"+(top===1?9:top-1)]||0, wr=v["n"+(top===9?1:top+1)]||0;
+  const wlN=(top===1?9:top-1), wrN=(top===9?1:top+1);
+  const wl=v["n"+wlN]||0, wr=v["n"+wrN]||0;
+  /* 与九型测验同一把尺：差不到 0.4 就不定翼 */
   let wing=null;
-  if(Math.abs(wl-wr)>=0.2) wing = wl>wr ? (top===1?9:top-1) : (top===9?1:top+1);
+  if(Math.abs(wl-wr)>=0.4) wing = wl>wr ? wlN : wrN;
   const inst=["sp","so","sx"].map(k=>({k,s:v[k]})).sort((a,b)=>b.s-a.s)[0].k;
-  return {v,top,wing,inst,second:arr[1].n};
+  return {v,top,wing,wlN,wl,wrN,wr,inst,second:arr[1].n};
 }
 
 /* ══════════ 组合 ══════════ */
 function render(m,e){
   $("s-miss").classList.add("hide");$("s-result").classList.remove("hide");window.scrollTo(0,0);
   const einfo=EN.find(x=>x[0]===e.top);
-  const wname = e.wing ? (e.top+"w"+e.wing) : (e.top+" 型（翼不明显）");
+  const wname = e.wing ? (e.top+"w"+e.wing) : (e.top+" 型 · 翼不明显");
+  const wline = `两个翼的分：${e.top}w${e.wlN} ${e.wl.toFixed(2)}｜${e.top}w${e.wrN} ${e.wr.toFixed(2)}（相差 ${Math.abs(e.wl-e.wr).toFixed(2)}）。翼是推出来的，差不到 0.4 就不定。`;
   $("r-m").textContent=m.t;
   $("r-m-line").textContent="其次 "+m.second;
   $("r-e").textContent=wname;
   $("r-e-line").textContent=einfo[1]+"　·　"+e.inst.toUpperCase();
+  $("r-e-line").innerHTML=einfo[1]+"　·　"+e.inst.toUpperCase()+'<br><span style="color:var(--mute);font-size:12px">'+wline+'</span>';
   $("r-main").textContent=m.t+"　×　"+wname;
   $("r-claim").innerHTML="<b>MBTI 说你先看什么：</b>"+(MBTI_LINE[m.t]||"")+"。<br><b>九型说你在保住什么：</b>"+einfo[3]+"——所以"+einfo[4]+"。";
 

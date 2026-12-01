@@ -578,11 +578,13 @@ function resultFromV(v){
   const top=types[0];
   const l=types.find(x=>x.n===(top.n===1?9:top.n-1));
   const r=types.find(x=>x.n===(top.n===9?1:top.n+1));
-  const wl=v["n"+(top.n===1?9:top.n-1)]||0, wr=v["n"+(top.n===9?1:top.n+1)]||0;
+  const wlN=(top.n===1?9:top.n-1), wrN=(top.n===9?1:top.n+1);
+  const wl=v["n"+wlN]||0, wr=v["n"+wrN]||0;
+  /* 0.4：低于这个差值，只给「翼不明显」，并把两个数一起报出来 */
   let wing=null;
-  if(Math.abs(wl-wr)>=0.2) wing = wl>wr ? (top.n===1?9:top.n-1) : (top.n===9?1:top.n+1);
+  if(Math.abs(wl-wr)>=0.4) wing = wl>wr ? wlN : wrN;
   const inst=["sp","so","sx"].map(k=>({k,s:v[k]})).sort((a,b)=>b.s-a.s);
-  return {v,conf,types,top,wing,inst};
+  return {v,conf,types,top,wing,wlN,wl,wrN,wr,inst};
 }
 function el(id){return document.getElementById(id);}
 function finish(){try{localStorage.removeItem(KEY);}catch(e){}
@@ -590,15 +592,19 @@ function finish(){try{localStorage.removeItem(KEY);}catch(e){}
 function renderResult(R){
   $("s-quiz").classList.add("hide");$("s-cover").classList.add("hide");$("s-result").classList.remove("hide");window.scrollTo(0,0);
   const tinfo=T.find(x=>x[0]===R.top.n);
-  const wingName = R.wing ? `${R.top.n}w${R.wing}` : `${R.top.n} 型（翼不明显）`;
+  const wingName = R.wing ? `${R.top.n}w${R.wing}` : `${R.top.n} 型 · 翼不明显`;
+  const wnote = R.wing
+    ? `两个翼的分：${R.top.n}w${R.wlN} ${R.wl.toFixed(2)}｜${R.top.n}w${R.wrN} ${R.wr.toFixed(2)}。差 ${Math.abs(R.wl-R.wr).toFixed(2)}，过线了。`
+    : `两个翼的分：${R.top.n}w${R.wlN} ${R.wl.toFixed(2)}｜${R.top.n}w${R.wrN} ${R.wr.toFixed(2)}。相差 ${Math.abs(R.wl-R.wr).toFixed(2)}，不到 0.4——<b>翼是靠相邻两型的相对高低推出来的，不到这个差就不可靠</b>，所以这里不给你定翼。`;
   $("r-type").textContent=wingName;
   $("r-line").textContent=`${tinfo[1]} ${tinfo[2]}　·　${tinfo[3]} / ${tinfo[4]}`;
   $("r-claim").textContent=`核心恐惧：${tinfo[5]}。${tinfo[6]}。`;
   const second=R.types[1];
   const gap=(R.top.s-second.s).toFixed(2);
-  $("r-conf").textContent = gap<0.2
+  $("r-conf").innerHTML = (gap<0.2
     ? `你和 ${second.n} 号只差 ${gap}，两型咬得很紧。九型里这很正常——先看下面几根轴，别只看那个数字。`
-    : `与第二接近的 ${second.n} 号相差 ${gap}，这个判断比较稳。`;
+    : `与第二接近的 ${second.n} 号相差 ${gap}，这个判断比较稳。`)
+    + `<br><span style="color:var(--mute)">${wnote}</span>`;
   $("r-meters").innerHTML=[...R.types].map(x=>{
     const val=x.s,c=R.conf["n"+x.n],w=Math.round(Math.abs(val)*100),low=c<0.5;
     return `<div class="m"><div class="lbl"><b>${x.n} 号</b>${low?"<span style='color:var(--mute)'>低置信</span>":"<span>"+val.toFixed(2)+"</span>"}<span style="flex:1"></span><span style="color:var(--mute)">${T.find(y=>y[0]===x.n)[2]}</span></div>
