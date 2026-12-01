@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>交叉 · 黑柩认知测验</title>
+<style>
+:root{--paper:#f5f1e8;--card:#fffdf8;--ink:#23201c;--ink2:#5d564c;--line:#ddd5c6;--seal:#2f5d50;--seal2:#3d7a68;--mute:#8d8478}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Noto Serif SC","Songti SC",serif;line-height:1.85;font-size:16px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:28px 20px 80px}
+header{text-align:center;padding:26px 0 10px}
+.seal{display:inline-block;width:64px;height:64px;line-height:1.15;border:2px solid var(--seal);color:var(--seal);font-size:15px;letter-spacing:1px;padding-top:11px;border-radius:4px;font-weight:700}
+h1{font-size:30px;margin:16px 0 4px;letter-spacing:4px;font-weight:700}
+.sub{color:var(--mute);font-size:13px;letter-spacing:2px;margin-bottom:4px}
+.hide{display:none!important}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:22px 24px;margin:18px 0}
+.tag{display:inline-block;font-size:12px;letter-spacing:2px;color:var(--seal);border-left:3px solid var(--seal);padding-left:8px;margin-bottom:12px;font-weight:700}
+p{margin:0 0 12px}
+.mini{font-size:13.5px;color:var(--ink2);line-height:1.8}
+.btns{margin-top:18px;text-align:center}
+button{font-family:inherit;cursor:pointer}
+.main{background:var(--seal);color:#fff;border:0;border-radius:4px;padding:13px 30px;font-size:15px;letter-spacing:2px;margin:6px}
+.main:hover{background:var(--seal2)}
+.ghost{background:none;border:1px solid var(--line);color:var(--ink2);border-radius:4px;padding:9px 18px;font-size:14px;margin:6px}
+.big{font-size:34px;letter-spacing:4px;color:var(--seal);font-weight:700;margin:6px 0}
+.bigsub{font-size:15px;color:var(--ink2);letter-spacing:1px}
+.pair{display:flex;gap:14px;flex-wrap:wrap;margin:14px 0}
+.half{flex:1;min-width:210px;border:1px solid var(--line);border-radius:5px;padding:14px 16px;background:#faf7f0}
+.half b{color:var(--seal);font-size:22px;letter-spacing:2px}
+.half .lab{font-size:12px;color:var(--mute);letter-spacing:2px}
+.chr{border-top:1px dashed var(--line);padding-top:16px;margin-top:16px}
+.chr h4{margin:0 0 4px;font-size:19px}
+.chr .t{font-size:12.5px;color:var(--seal);letter-spacing:1.5px;margin-bottom:8px}
+.chr blockquote{margin:10px 0;padding:8px 14px;border-left:3px solid var(--line);color:var(--ink2);font-size:14px}
+.note{font-size:13px;color:var(--ink2);background:#f0ebe0;border-radius:4px;padding:11px 15px;margin-top:12px}
+.warn{background:#f6ece8;border-left:3px solid #9c5a3c}
+select{font-family:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--line);border-radius:4px;background:var(--card);margin:6px 8px 6px 0}
+.foot{text-align:center;color:var(--mute);font-size:12px;margin-top:36px;letter-spacing:1px}
+@media(max-width:560px){h1{font-size:24px;letter-spacing:2px}.wrap{padding:18px 14px 60px}.card{padding:18px 16px}.big{font-size:26px;letter-spacing:2px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="seal">黑柩<br>交叉</div>
+  <h1>组合</h1>
+  <div class="sub">MBTI × 九型人格</div>
+</header>
+
+<!-- 缺一半 -->
+<section id="s-miss">
+  <div class="card">
+    <div class="tag">还差一半</div>
+    <p>这一页要把两份测验的结果拼起来看。<b>MBTI 说你先看什么，九型说你在保住什么</b>——两样都拿到，才能说清一个人。</p>
+    <div class="pair">
+      <div class="half"><div class="lab">MBTI</div><b id="have-m">—</b><div class="mini" id="txt-m">还没测</div></div>
+      <div class="half"><div class="lab">九型</div><b id="have-e">—</b><div class="mini" id="txt-e">还没测</div></div>
+    </div>
+    <div class="btns">
+      <button class="main" id="btn-go-m" onclick="location.href='mbti.html'">去测 MBTI →</button>
+      <button class="main" id="btn-go-e" onclick="location.href='enneagram.html'">去测九型 →</button>
+    </div>
+    <div class="btns">
+      <button class="ghost" onclick="toggleManual()">我已经知道自己是什么，直接选</button>
+    </div>
+    <div id="manual" class="hide">
+      <div class="note" style="margin-top:16px"><b>提示：</b>这一页靠本机记住两半。如果两份测验是在两台设备上做的（比如手机做 MBTI、电脑做九型），这边就接不上——把两份结果页上的「组合」链接互相拷过去，或者用下面的手动选择。
+        <div class="lab mini" style="color:var(--mute);letter-spacing:2px;margin-bottom:6px">MBTI</div>
+        <select id="sel-m"></select>
+        <div class="lab mini" style="color:var(--mute);letter-spacing:2px;margin:12px 0 6px">九型人格</div>
+        <select id="sel-e"></select>
+        <div class="btns"><button class="main" onclick="useManual()">看组合 →</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 结果 -->
+<section id="s-result" class="hide">
+  <div class="card">
+    <div class="tag">卡一 · 你的两半</div>
+    <div class="pair">
+      <div class="half"><div class="lab">MBTI</div><b id="r-m"></b><div class="mini" id="r-m-line"></div></div>
+      <div class="half"><div class="lab">九型</div><b id="r-e"></b><div class="mini" id="r-e-line"></div></div>
+    </div>
+    <div class="big" id="r-main"></div>
+    <p class="mini" id="r-claim"></p>
+  </div>
+
+  <div class="card">
+    <div class="tag">卡二 · 你的十二分之一</div>
+    <h4 style="margin:0 0 8px;font-size:19px" id="w-title"></h4>
+    <p id="w-body"></p>
+    <p class="mini" style="color:var(--mute)" id="w-why"></p>
+  </div>
+
+  <div class="card">
+    <div class="tag">卡三 · 你像谁</div>
+    <div id="r-chr"></div>
+    <div class="mini" style="margin-top:14px;color:var(--mute)">角色的两个型分别引自《他们如何判断》与《九型报告·残版》。<b>这两半来自两份不同的报告，指的是同一个人同一个面——不是把两个角色拼在一起。</b></div>
+  </div>
+
+  <div class="card">
+    <div class="tag">卡四 · 这一格的稀罕处</div>
+    <div id="r-rare"></div>
+  </div>
+
+  <div class="btns">
+    <button class="main" id="r-copy" onclick="copyResult()">复制结果与链接</button><br>
+    <button class="ghost" onclick="clearBoth()">清掉这两半，重新来</button>
+  </div>
+</section>
+
+<div class="foot">黑柩 · 组合　|　MBTI × 九型人格</div>
+</div>
+
+<script>
+/* ══════════ 数据 ══════════ */
+const MAXK=["ni","ne","ti","te","fi","fe","si","se"];          // MBTI 八轴，顺序与 MBTI 测验一致
+const EAXK=["n1","n2","n3","n4","n5","n6","n7","n8","n9","sp","so","sx"]; // 九型十二轴
+
+const TYPES=[
+["INTJ",["ni","te","fi","se"]],["INTP",["ti","ne","si","fe"]],
+["ENTJ",["te","ni","se","fi"]],["ENTP",["ne","ti","fe","si"]],
+["INFJ",["ni","fe","ti","se"]],["INFP",["fi","ne","si","te"]],
+["ENFJ",["fe","ni","se","ti"]],["ENFP",["ne","fi","te","si"]],
+["ISTJ",["si","te","fi","ne"]],["ISFJ",["si","fe","ti","ne"]],
+["ESTJ",["te","si","ne","fi"]],["ESFJ",["fe","si","ne","ti"]],
+["ISTP",["ti","se","ni","fe"]],["ISFP",["fi","se","ni","te"]],
+["ESTP",["se","ti","fe","ni"]],["ESFP",["se","fi","te","ni"]]
+];
+
+const MBTI_LINE={
+INTJ:"先想清楚整条线，再动手",INTP:"先把事拆开，看结构站不站得住",
+ENTJ:"先定目标，再把人调到位",ENTP:"先看还有没有第三条路",
+INFJ:"先看人心往哪走",INFP:"先问自己对不对得起",
+ENFJ:"先看这群人能不能拢住",ENFP:"先看还有多少可能",
+ISTJ:"先看先例怎么写",ISFJ:"先看具体的人要什么",
+ESTJ:"先看秩序还在不在",ESFJ:"先看身边的人怎么想",
+ISTP:"先看眼前这关怎么解",ISFP:"先看自己过不过得去",
+ESTP:"先看现场",ESFP:"先看眼下有没有人在看"
+};
+
+const EN=[
+[1,"一号 完美型","愤怒 / 憎恨","怕自己是坏的、错的","要把事情修正，先修正自己"],
+[2,"二号 助人型","骄傲 / 谄媚","怕自己不被需要","先给你，再等你欠我"],
+[3,"三号 成就型","虚荣 / 欺骗","怕自己没有价值","把自己做成一个能被认可的样子"],
+[4,"四号 自我型","嫉妒 / 忧郁","怕自己没有身份","我和别人不一样，而且缺了点什么"],
+[5,"五号 观察型","贪婪 / 吝啬","怕被掏空","先退出去，保住自己的能量"],
+[6,"六号 忠诚型","恐惧 / 犹疑","怕没有依靠","先找盟友、找规矩、找最坏的可能"],
+[7,"七号 活跃型","贪食 / 计划","怕痛苦","同时开很多扇门，哪一扇都不进去"],
+[8,"八号 领袖型","纵欲 / 复仇","怕被控制、被伤害","先变强，先出手，不示弱"],
+[9,"九号 和平型","怠惰 / 遗忘自我","怕断裂、怕冲突","并进去，不表态，把自己忘掉"]
+];
+
+/* 十二大格：九型三中心 × MBTI 四组 */
+const CENTER={1:"腹",8:"腹",9:"腹",2:"心",3:"心",4:"心",5:"脑",6:"脑",7:"脑"};
+const GROUP={INTJ:"NT",INTP:"NT",ENTJ:"NT",ENTP:"NT",
+             INFJ:"NF",INFP:"NF",ENFJ:"NF",ENFP:"NF",
+             ISTJ:"SJ",ISFJ:"SJ",ESTJ:"SJ",ESFJ:"SJ",
+             ISTP:"SP",ISFP:"SP",ESTP:"SP",ESFP:"SP"};
+const W={
+"NT腹":["想清楚之后要动手","系统在你脑子里是图纸，愤怒是你的燃料。你不太在乎谁受伤，只在乎那根线通不通。这类人最容易做出「正确而冷酷」的决定，而且在做的时候不觉得冷酷——因为在他眼里那是结构问题，不是人的问题。"],
+"NT心":["把自己做成一件作品","你要的不只是做成，是被人承认做成。所以你会在方案里留下自己的痕迹——一个署名、一种只有你有的做法。你怕的不是失败，是失败之后没人记得你试过。"],
+"NT脑":["先算完再动","你真正怕的是「我没算到」。于是你会一直算下去，把每一种可能都推一遍。这让你很少出错，也让你很少开始。你的敌人不是风险，是「还没准备好」。"],
+"NF腹":["看得见人，也下得了手","你要护的不是抽象的人，是眼前这几个。为他们，你可以跟全世界翻脸，也可以在翻脸之后不解释。这类人最容易被误读成冷血——其实他只是在替你不在场的那几个人做决定。"],
+"NF心":["最容易被自己的感受困住","你要的是「我是谁」，不是「我做了什么」。所以你会在别人的评价里找自己，找到又不敢认。你的能量很大，但它大多数时候用在内部。"],
+"NF脑":["照顾者的焦虑","你首先想到的是谁会被落下，然后才想到自己。你替所有人算了一遍，唯独没算自己那一份。等到你终于算自己的时候，通常已经晚了。"],
+"SJ腹":["秩序的执法者","你相信规矩，也相信不守规矩的人该被处理。这两件事在你身上不是矛盾，是同一件事的两面。你唯一的麻烦是：规矩是别人定的，而你守得太认真。"],
+"SJ心":["组织的管家","你的价值感来自「这个摊子没我不行」。所以你会把事都接下来，接到自己撑不住为止。你很少争功，但你记得每一笔账。"],
+"SJ脑":["忠诚的官僚","你先找先例，再找靠山。这不是怯懦，是你在不确定的世界里唯一能踩实的两块地。你最大的风险是：靠山倒了，先例也改了。"],
+"SP腹":["现场的强人","你不计划，你到场。事情在你手上会变快，也会变糙。你相信身体比脑子诚实，所以你先做，再解释——通常不解释。"],
+"SP心":["手感好的表演者","你要的是当场那一下漂亮。别人看结果，你看那一下的手法。这让你在任何现场都好看，也让你在没有现场的时候不知道干什么。"],
+"SP脑":["灵活的自保者","你不争，你绕。你比谁都快地看出哪条路走不通，然后换一条。你的问题不是没有立场，是立场总在换位置。"]
+};
+
+/* 26 个角色·面：同时有 MBTI 与九型 */
+const JOINT=[
+{n:"叶心",f:"本相",m:"INTJ",e:8,w:9,i:"so",d:"希联国家主席。特务部门出身，全身义体。",ev:"动手之前总有一个憋了很久的判断；原平指她「为自己的父母杀死天策五金刚是复仇」。"},
+{n:"叶心",f:"公众面",m:"INFJ",e:8,w:9,i:"sp",d:"同一个叶心，站在记者和人群前面的时候。",ev:"「我请我的几位朋友过来，作为私交协助大家调查。」——八号放松时向二号走。"},
+{n:"齐藤优子",f:"本相",m:"ENTJ",e:3,w:4,i:"sp",d:"富贵集团总经理。拿武士刀的古日本裔。",ev:"输了决斗、交出违法所得之后，她争的不是条件，是「没有向谁屈服」。"},
+{n:"高冒",f:"本相",m:"ENFJ",e:2,w:3,i:"so",d:"北沙高氏政权的首领。宪兵队最高统领出身。",ev:"「毕竟您是我们的同仁，是我高某人的好兄弟。」——二号：我先对你好，然后你欠我。"},
+{n:"路絮",f:"本相",m:"INFJ",e:6,w:5,i:"so",d:"希联人民警察，后来自我革命委员会。",ev:"「我们是朋友，没错，但我们也是合格的党员！」——先摆归属，再谈立场。"},
+{n:"镜缘",f:"本相",m:"ESTP",e:8,w:7,i:"sp",d:"北沙日本街的寨主。",ev:"那两段杀人复盘，她用整整一段讲血溅到谁身上。"},
+{n:"川崎罗",f:"本相",m:"ISFJ",e:9,w:1,i:"so",d:"北沙日本街的家主之一。",ev:"一切输出都以「已有的事」为起点——用先例来避免站边。"},
+{n:"陆柩",f:"本相",m:"ISTP",e:9,w:8,i:"sp",d:"被叫作游侠的人。",ev:"「我已经很任性了，你也任性。」——把自己说小，是九号的自我贬抑。"},
+{n:"陆柩",f:"职务面",m:"ENFP",e:5,w:6,i:"so",d:"同一个陆柩，给玩家讲设定的时候。",ev:"只给知识，不给关系——「x 系列机关？我之前给你们的 x3 机关或许能行！」"},
+{n:"原星",f:"本相",m:"INTJ",e:7,w:8,i:"sp",d:"斯卡雷特帝国的统治者。",ev:"「在那之后，我就发现了统治的乐趣」／「帝国死了多少平民，我倒不在乎。」"},
+{n:"苍鬼",f:"本相",m:"ESFJ",e:6,w:5,i:"sp",d:"天堂物流的店长。",ev:"「我从来不靠和其他势力起冲突吃饭。」"},
+{n:"唐晖",f:"本相",m:"INTP",e:5,w:6,i:"sp",d:"光胜集团市场部的人。",ev:"汇报时给数据与方案，对人的部分几乎不处理。"},
+{n:"高领",f:"本相",m:"ENTP",e:7,w:8,i:"so",d:"高冒一方的宪兵队总司令。",ev:"行动几乎都伴随一次临场变招，而且乐于把变招说给人听。"},
+{n:"西娜",f:"本相",m:"ENTJ",e:8,w:7,i:"sp",d:"北沙宣传部长兼国家安全局长。",ev:"「弱肉强食，天经地义。」——方案是制度性的，从不掩饰代价由谁承担。"},
+{n:"月见灯",f:"本相",m:"ISTJ",e:6,w:5,i:"so",d:"北沙日本街巡林队队长。",ev:"「首先，我希望听听大家对此事的看法。」——先听大家，再定方案。"},
+{n:"李伊",f:"本相",m:"INFP",e:4,w:5,i:"sx",d:"斯卡雷特家的大公，被囚在诊所里的那个人。",ev:"「只有你，只有复活独一无二的你。」"},
+{n:"李伊",f:"职务面",m:"INFJ",e:3,w:4,i:"so",d:"同一个李伊，当进盟的策划者的时候。",ev:"「立即收复全星都，在进盟反应过来之前陈兵进盟边境。」"},
+{n:"叶暝",f:"本相",m:"ISFP",e:4,w:5,i:"sx",d:"被克隆出来的人。",ev:"「再怎么说，你应该经过我允许再囚禁我。你没有随便剥夺我自由的权力。」"},
+{n:"嘉云",f:"本相",m:"ESFJ",e:2,w:1,i:"so",d:"通雷帮财务执事，二十二岁时的她。",ev:"「我们也会一起承担的。」——先给承担，再谈事。"},
+{n:"嘉云",f:"职务面",m:"ESTJ",e:3,w:2,i:"so",d:"同一个嘉云，做了特首代理之后。",ev:"「我们可以接管过来……我们的巡查队需要和纠察队与宪兵队划清职责范围。」"},
+{n:"原平",f:"本相",m:"ISFJ",e:9,w:1,i:"sp",d:"安心屋的主人，雅号平原君。",ev:"「我只是个追求和平的人。」——付时间付力气，按人付，不按「国」付。"},
+{n:"远辰",f:"本相",m:"ESTJ",e:1,w:9,i:"sp",d:"光胜集团总经理。",ev:"「休息时间调整没问题，总时长没变就行。」——用一条不变的标准管住全部变动。"},
+{n:"蓝樱",f:"本相",m:"ESTJ",e:1,w:9,i:"so",d:"富贵集团纪律部层级主管。",ev:"「毕竟我的职责只是巡视工作情况……他们自己都管不好卫生，我怎么能管好呢？」"},
+{n:"红樱",f:"本相",m:"ISTJ",e:6,w:5,i:"so",d:"希共党务部的人。",ev:"「您只是将会成为受我党保护的复国军战士，至于入党——这是需要学习和考核的。」"},
+{n:"般利",f:"本相",m:"ISFP",e:9,w:1,i:"sp",d:"卖板栗的复国军战士。",ev:"反应先于判断，价值表达短促（材料少，置信度低）。"},
+{n:"玉轮",f:"本相",m:"ESFP",e:7,w:6,i:"sp",d:"前惊虎帮帮主，现通雷集团食客。",ev:"「磕头是对的，可不能闷声不响磕三个头，多丢人。」——把苦事变成一场体面的处理。"}
+];
+
+const $=id=>document.getElementById(id);
+
+/* ══════════ 解码 ══════════ */
+function decM(code){
+  const v={};let i=0;
+  MAXK.forEach(a=>{v[a]=parseInt(code.substr(i,2),16)/127.5-1;i+=2;});
+  let best=null,second=null;
+  TYPES.forEach(([t,st])=>{
+    let sc=4*v[st[0]]+3*v[st[1]]+2*v[st[2]]+1*v[st[3]];
+    const rest=MAXK.filter(a=>!st.includes(a));
+    sc-=0.5*rest.reduce((s,a)=>s+v[a],0);
+    if(!best||sc>best.sc){second=best;best={t,sc};}
+    else if(!second||sc>second.sc){second={t,sc};}
+  });
+  return {v,t:best.t,second:second?second.t:null};
+}
+function decE(code){
+  const v={};let i=0;
+  EAXK.forEach(a=>{v[a]=parseInt(code.substr(i,2),16)/127.5-1;i+=2;});
+  const arr=[];for(let n=1;n<=9;n++)arr.push({n,s:v["n"+n]});
+  arr.sort((a,b)=>b.s-a.s);
+  const top=arr[0].n;
+  const wl=v["n"+(top===1?9:top-1)]||0, wr=v["n"+(top===9?1:top+1)]||0;
+  let wing=null;
+  if(Math.abs(wl-wr)>=0.2) wing = wl>wr ? (top===1?9:top-1) : (top===9?1:top+1);
+  const inst=["sp","so","sx"].map(k=>({k,s:v[k]})).sort((a,b)=>b.s-a.s)[0].k;
+  return {v,top,wing,inst,second:arr[1].n};
+}
+
+/* ══════════ 组合 ══════════ */
+function render(m,e){
+  $("s-miss").classList.add("hide");$("s-result").classList.remove("hide");window.scrollTo(0,0);
+  const einfo=EN.find(x=>x[0]===e.top);
+  const wname = e.wing ? (e.top+"w"+e.wing) : (e.top+" 型（翼不明显）");
+  $("r-m").textContent=m.t;
+  $("r-m-line").textContent="其次 "+m.second;
+  $("r-e").textContent=wname;
+  $("r-e-line").textContent=einfo[1]+"　·　"+e.inst.toUpperCase();
+  $("r-main").textContent=m.t+"　×　"+wname;
+  $("r-claim").innerHTML="<b>MBTI 说你先看什么：</b>"+(MBTI_LINE[m.t]||"")+"。<br><b>九型说你在保住什么：</b>"+einfo[3]+"——所以"+einfo[4]+"。";
+
+  // 十二大格
+  const grp=GROUP[m.t], cen=CENTER[e.top], key=grp+cen;
+  const w=W[key]||["—","—"];
+  $("w-title").textContent=w[0];
+  $("w-body").textContent=w[1];
+  const cenName={腹:"腹中心（八·九·一）——问题是「愤怒」",心:"心中心（二·三·四）——问题是「羞耻」",脑:"脑中心（五·六·七）——问题是「恐惧」"}[cen];
+  $("w-why").textContent="你在 MBTI 里是 "+grp+"（"+m.t+"），在九型里属于"+cenName+"。十二格里的这一格，就是这个交叉点。";
+
+  // 角色
+  const exact=JOINT.filter(x=>x.m===m.t&&x.e===e.top);
+  let pick=null,how="";
+  if(exact.length){
+    pick=exact.find(x=>x.w===e.wing)||exact[0];
+    how="他的 MBTI 判为 "+pick.m+"，九型判为 "+pick.e+"w"+pick.w+"——两条都对上。";
+  } else {
+    const mOnly=JOINT.filter(x=>x.m===m.t);
+    if(mOnly.length){
+      pick=mOnly.slice().sort((a,b)=>Math.abs(a.e-e.top)-Math.abs(b.e-e.top)||Math.abs(a.w-(e.wing||0))-Math.abs(b.w-(e.wing||0)))[0];
+      how="MBTI 对上了（"+pick.m+"），九型差了一截——他是 "+pick.e+"w"+pick.w+"，你是 "+e.top+"w"+(e.wing||"?" )+"。";
+    } else {
+      const eOnly=JOINT.filter(x=>x.e===e.top);
+      pick=(eOnly.length?eOnly:JOINT.slice()).slice().sort((a,b)=>{
+        const da=TYPES.findIndex(t=>t[0]===a.m), db=TYPES.findIndex(t=>t[0]===b.m);
+        return da-db;
+      })[0];
+      how="九型对上了（"+pick.e+"w"+pick.w+"），MBTI 对不上——他是 "+pick.m+"。";
+    }
+  }
+  $("r-chr").innerHTML=`<div class="chr">
+    <h4>${pick.n} · ${pick.f}</h4>
+    <div class="t">${pick.m}　·　${pick.e}w${pick.w} · ${pick.i.toUpperCase()}</div>
+    <p class="mini">${pick.d}</p>
+    <blockquote>${pick.ev}</blockquote>
+    <p class="mini"><b>为什么是他：</b>${how}</p>
+  </div>`;
+
+  // 稀罕处
+  const rare=[];
+  if(!exact.length) rare.push(`<b>这一格在《黑柩》里没有对应。</b>两份报告一共给了 ${JOINT.length} 个「角色·面」，横跨 16 × 9 = 144 格里的 ${new Set(JOINT.map(x=>x.m+"|"+x.e)).size} 格。你落在空格上——不是不可能，是这个世界里没有这样一个样本。`);
+  const cenWarn={"NT腹":"NT 与腹中心很少同时出现——想得清楚的人通常不急着动手。","NF心":"NF 与心中心是最常见的一格，也是最容易内耗的一格。","SP腹":"SP 与腹中心：不看远，但下得了手。","SJ心":"SJ 与心中心：把秩序当成自己的价值来源。","NT心":"NT 与心中心：要结果，也要署名。","NF脑":"NF 与脑中心：先算谁会受伤。","NT脑":"NT 与脑中心：最安全也最容易停在原地的一格。","NF腹":"NF 与腹中心：为眼前的人翻脸。","SP心":"SP 与心中心：靠那一下漂亮活着。","SP脑":"SP 与脑中心：随时能换路。","SJ腹":"SJ 与腹中心：规矩就是我的事。","SJ脑":"SJ 与脑中心：先找靠山。"};
+  if(cenWarn[key]) rare.push(cenWarn[key]);
+  if(m.second && m.second!==m.t) rare.push(`你的 MBTI 里，<b>${m.t}</b> 与 <b>${m.second}</b> 咬得很紧。换成 ${m.second}，你在这张表里的落点会变到另一格——这一步之差，往往比型本身更说明问题。`);
+  if(e.second && Math.abs(e.v["n"+e.top]-e.v["n"+e.second])<0.2) rare.push(`九型里 <b>${e.top} 号</b>和 <b>${e.second} 号</b>也很近。九号与四号、六号与一号，是最容易混的两对。`);
+  $("r-rare").innerHTML=rare.length?rare.map(x=>`<p class="mini">· ${x}</p>`).join(""):`<p class="mini">这一格不稀罕，也不普通。没有特别要提醒的。</p>`;
+}
+
+/* ══════════ 入口 ══════════ */
+function readHash(){
+  const h=location.hash;
+  let m=h.match(/x=([0-9a-f]{40})/i);
+  if(m) return {mc:m[1].slice(0,16), ec:m[1].slice(16,40)};
+  return {
+    mc:(h.match(/m=([0-9a-f]{16})/i)||[])[1]||null,
+    ec:(h.match(/e=([0-9a-f]{24})/i)||[])[1]||null
+  };
+}
+/* 本机存过的两半：去测另一半回来时，这一半还在 */
+function readStore(){
+  let mc=null,ec=null;
+  try{mc=localStorage.getItem("heijiu_result_mbti");ec=localStorage.getItem("heijiu_result_ennea");}catch(e){}
+  return {mc:mc&&/^[0-9a-f]{16}$/i.test(mc)?mc:null, ec:ec&&/^[0-9a-f]{24}$/i.test(ec)?ec:null};
+}
+/* 两半齐全时把 #x= 写回地址栏：这样「复制结果」给出的链接自带完整结果 */
+function setX(mc,ec){try{history.replaceState(null,"","#x="+mc+ec);}catch(e){}}
+function saveHalf(mc,ec){
+  try{if(mc)localStorage.setItem("heijiu_result_mbti",mc);if(ec)localStorage.setItem("heijiu_result_ennea",ec);}catch(e){}
+}
+function clearBoth(){
+  try{localStorage.removeItem("heijiu_result_mbti");localStorage.removeItem("heijiu_result_ennea");}catch(e){}
+  location.href=location.pathname;
+}
+function toggleManual(){$("manual").classList.remove("hide");}
+function useManual(){
+  const mt=$("sel-m").value, et=+$("sel-e").value;
+  const v={};EAXK.forEach(a=>v[a]=0);v["n"+et]=1;
+  const ec=EAXK.map(a=>Math.round((v[a]+1)*127.5).toString(16).padStart(2,"0")).join("");
+  const e=decE(ec);
+  const mv={};MAXK.forEach(a=>mv[a]=0);
+  const st=TYPES.find(t=>t[0]===mt)[1];
+  [1,0.85,0.7,0.55].forEach((val,i)=>mv[st[i]]=val);
+  const mc=MAXK.map(a=>Math.round((mv[a]+1)*127.5).toString(16).padStart(2,"0")).join("");
+  const m=decM(mc);
+  setX(mc,ec);saveHalf(mc,ec);
+  render(m,e);
+}
+(function init(){
+  TYPES.forEach(t=>{const o=document.createElement("option");o.value=t[0];o.textContent=t[0];$("sel-m").appendChild(o);});
+  EN.forEach(x=>{const o=document.createElement("option");o.value=x[0];o.textContent=x[1];$("sel-e").appendChild(o);});
+  let {mc,ec}=readHash();
+  const st=readStore();
+  if(!mc&&st.mc) mc=st.mc;
+  if(!ec&&st.ec) ec=st.ec;
+  saveHalf(mc,ec);
+  let m=null,e=null;
+  if(mc) m=decM(mc);
+  if(ec) e=decE(ec);
+  if(mc&&ec){setX(mc,ec);render(m,e);return;}
+  if(m){$("have-m").textContent=m.t;$("txt-m").textContent="已拿到";$("btn-go-m").classList.add("hide");}
+  if(e){$("have-e").textContent=(e.wing?e.top+"w"+e.wing:e.top+" 型");$("txt-e").textContent="已拿到";$("btn-go-e").classList.add("hide");}
+  if(m||e){$("s-miss").classList.remove("hide");
+    // 把已有的那一半带进跳转：对方测完回来时能拼成完整结果，
+    // 不依赖 localStorage（QQ／微信内置浏览器可能会清掉它）
+    if(!m)$("btn-go-m").onclick=()=>{location.href="mbti.html"+(ec?"#e="+ec:"");};
+    if(!e)$("btn-go-e").onclick=()=>{location.href="enneagram.html"+(mc?"#m="+mc:"");};
+  }
+})();
+
+function copyResult(){
+  const txt="我的黑柩组合是 "+$("r-main").textContent.trim()+"。"+location.href;
+  const done=()=>{$("r-copy").textContent="已复制 ✓";};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,()=>window.prompt("手动复制：",txt));}
+  else window.prompt("手动复制：",txt);
+}
+</script>
+</body>
+</html>

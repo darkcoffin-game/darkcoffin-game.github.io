@@ -1,0 +1,856 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MBTI · 黑柩认知测验</title>
+<style>
+:root{
+  --paper:#f5f1e8; --card:#fffdf8; --ink:#23201c; --ink2:#5d564c;
+  --line:#ddd5c6; --seal:#8c2f26; --seal2:#a8402f; --mute:#8d8478;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:"Noto Serif SC","Songti SC","Source Han Serif SC",serif;
+  line-height:1.85; font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:760px;margin:0 auto;padding:28px 20px 80px}
+header{text-align:center;padding:26px 0 10px}
+.seal{
+  display:inline-block;width:64px;height:64px;line-height:1.15;
+  border:2px solid var(--seal);color:var(--seal);
+  font-size:15px;letter-spacing:1px;padding-top:11px;border-radius:4px;
+  font-weight:700;
+}
+h1{font-size:30px;margin:16px 0 4px;letter-spacing:4px;font-weight:700}
+.sub{color:var(--mute);font-size:13px;letter-spacing:2px;margin-bottom:4px}
+.hide{display:none!important}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:6px;
+  padding:22px 24px;margin:18px 0;
+  box-shadow:0 1px 0 rgba(0,0,0,.02);
+}
+.tag{
+  display:inline-block;font-size:12px;letter-spacing:2px;color:var(--seal);
+  border-left:3px solid var(--seal);padding-left:8px;margin-bottom:12px;font-weight:700;
+}
+p{margin:0 0 12px}
+.mini{font-size:13px;color:var(--ink2);line-height:1.75}
+.btns{margin-top:18px;text-align:center}
+button{font-family:inherit;cursor:pointer}
+.main{
+  background:var(--seal);color:#fff;border:0;border-radius:4px;
+  padding:13px 34px;font-size:16px;letter-spacing:3px;
+}
+.main:hover{background:var(--seal2)}
+.ghost{
+  background:none;border:1px solid var(--line);color:var(--ink2);
+  border-radius:4px;padding:9px 18px;font-size:14px;
+}
+.ghost:hover{border-color:var(--mute)}
+/* 进度 */
+.prog{margin:10px 0 14px}
+.prow{display:flex;font-size:12px;color:var(--mute);letter-spacing:1px;margin-bottom:5px}
+.bar{height:3px;background:var(--line);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--seal);width:0;transition:width .25s}
+/* 场景背景 */
+.scene{
+  background:#efe9dc;border:1px solid var(--line);border-left:4px solid var(--seal);
+  border-radius:4px;padding:16px 20px;margin-bottom:16px;
+}
+.scene h3{margin:0 0 8px;font-size:15px;letter-spacing:2px;color:var(--seal)}
+.scene p{font-size:14.5px;line-height:1.85;margin:0 0 10px;color:#3a352d}
+.scene p:last-child{margin-bottom:0}
+.scene .toggle{font-size:12px;color:var(--mute);cursor:pointer;user-select:none;letter-spacing:1px}
+.scene .body{margin-top:10px}
+/* 题目 */
+.stem{font-size:17px;font-weight:700;margin:4px 0 6px;line-height:1.75}
+.opt{
+  display:block;width:100%;text-align:left;background:var(--card);
+  border:1px solid var(--line);border-radius:4px;padding:13px 16px;margin:10px 0;
+  font-size:15px;line-height:1.8;color:var(--ink);transition:.15s;
+}
+.opt:hover{border-color:var(--seal);background:#fdf9f0}
+.opt .k{
+  display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;
+  background:var(--line);color:var(--ink2);border-radius:3px;font-size:12px;
+  margin-right:9px;font-weight:700;vertical-align:1px;
+}
+.opt .ct{color:var(--ink2);font-size:13.5px;display:block;margin-top:5px;padding-left:29px}
+.opt.sel{border-color:var(--seal);background:#fbeee8}
+.opt.sel .k{background:var(--seal);color:#fff}
+/* 结果 */
+.big{font-size:40px;letter-spacing:6px;color:var(--seal);font-weight:700;margin:6px 0}
+.bigsub{font-size:15px;color:var(--ink2);letter-spacing:1px}
+.meters .m{margin:9px 0}
+.meters .lbl{display:flex;font-size:13px;color:var(--ink2);margin-bottom:3px}
+.meters .lbl b{color:var(--ink);font-weight:700;margin-right:6px}
+.mbar{height:8px;background:#e8e1d3;border-radius:4px;position:relative;overflow:hidden}
+.mbar i{position:absolute;top:0;height:100%;background:var(--seal);opacity:.85}
+.mbar.low i{opacity:.3}
+.chr{border-top:1px dashed var(--line);padding-top:14px;margin-top:14px}
+.chr h4{margin:0 0 4px;font-size:17px}
+.chr .t{font-size:12px;color:var(--seal);letter-spacing:2px;margin-bottom:8px}
+.chr blockquote{
+  margin:10px 0;padding:8px 14px;border-left:3px solid var(--line);
+  color:var(--ink2);font-size:14px;
+}
+.note{font-size:13px;color:var(--ink2);background:#f0ebe0;border-radius:4px;padding:10px 14px;margin-top:12px}
+.foot{text-align:center;color:var(--mute);font-size:12px;margin-top:36px;letter-spacing:1px}
+@media(max-width:560px){
+  h1{font-size:24px;letter-spacing:2px}
+  .wrap{padding:18px 14px 60px}
+  .card{padding:18px 16px}
+  .big{font-size:32px;letter-spacing:3px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="seal">黑柩<br>认知</div>
+  <h1>MBTI</h1>
+  <div class="sub">三十二问 · 八轴 · 十六型 · 二十六个面</div>
+</header>
+
+<!-- 封面 -->
+<section id="s-cover">
+  <div class="card">
+    <div class="tag">先说这个世界</div>
+    <p><b>《黑柩》是一个后启示录的彷徨世界。</b>五百年前，高热射线把地表烧成地狱，只有「古中国」内陆被一道<b>神圣障壁</b>护住，成了人类仅存的圣地。圣地里，掌握魔法的天空教统治了两百余年；一场大革命推翻它之后，革命的两个成果——<b>希望联邦</b>与<b>进化者同盟</b>——各自走向极端。进盟研究灵魂学，造出被植入杀意的<b>天使</b>，在「和平纪念日」以数十万天使屠尽希联首都星都。</p>
+    <p>战后的圣地再没有统一秩序：希联退守青都、进盟南北分裂，南部的启示录教团国、夜都的神圣希望帝国、北沙的戡乱政府、夹在中间的走廊区各据一方。<b>烽火未断，战乱不休。</b></p>
+  </div>
+
+  <div class="card">
+    <div class="tag">这是一份 MBTI 测验</div>
+    <p>是的，就是 <b>MBTI</b>——但和你在网上做过的那种不太一样。</p>
+    <p class="mini">普通的 MBTI 问你「你喜欢社交吗」「你相信直觉吗」，你答的是对自己的印象。这一份不问这个。它把你放进<b>八个已经发生过的处境</b>里，让你在里面做选择：你在特区办公室怎么站队、在占领军面前怎么登记、在公司的报告上签不签字、在皇城的殿上怎么开口。</p>
+    <p class="mini">八根轴（荣格八维）从这里量出来，再折算成四字母。最后告诉你，你像这个世界里哪些角色的<b>哪一面</b>——那份人物类型分析由另一份六十多页的报告做，这里只引用，不重判。</p>
+    <p class="mini">三十二道题，分八个场景。每个场景先讲一段事，读完就能答；四道题一步比一步重：先反应，再判断，再担后果，最后是余波。</p>
+  </div>
+  <div class="card hide" id="resume">
+    <div class="tag">你上次没做完</div>
+    <p class="mini" id="resume-txt"></p>
+    <div class="btns">
+      <button class="main" onclick="resumeQuiz()">继续答题 →</button><br>
+      <button class="ghost" onclick="dropSave()" style="margin-top:10px">重新开始</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="tag">三件事先说在前</div>
+    <ul class="mini" style="margin:0;padding-left:20px">
+      <li>进度会存在你自己的浏览器里：中途关掉再回来，可以接着答。换浏览器、换设备，或者清理了缓存，就接不上了。</li>
+      <li>没有正确答案。四个选项没有一个是干净的，每条都标了代价。</li>
+      <li>内容取材于《黑柩》跑团记录与花絮，涉及暴力、处刑、驱逐与政治迫害。<b>部分场景涉及剧情结局。</b></li>
+    </ul>
+    <div class="note hide" id="ua-note"></div>
+    <div class="btns"><button class="main" onclick="start()">开始 →</button></div>
+  </div>
+</section>
+
+<!-- 答题 -->
+<section id="s-quiz" class="hide">
+  <div class="prog">
+    <div class="prow"><span id="pn">第 1 题</span><span style="flex:1"></span><span id="pct">0%</span></div>
+    <div class="bar"><i id="pbar"></i></div>
+  </div>
+  <div class="scene" id="sceneBox"></div>
+  <div class="card">
+    <div class="qline mini" id="qline" style="display:none"></div>
+    <div class="stem" id="stem"></div>
+    <div id="opts"></div>
+  </div>
+  <div class="btns"><button class="ghost" id="back" onclick="prev()">← 上一题</button></div>
+</section>
+
+<!-- 结果 -->
+<section id="s-result" class="hide">
+  <div class="note hide" id="r-shared" style="margin-bottom:14px"></div>
+  <div class="card">
+    <div class="tag">卡一 · 你先看什么</div>
+    <div class="big" id="r-type"></div>
+    <div class="bigsub" id="r-line"></div>
+    <p style="margin-top:14px" id="r-claim"></p>
+    <div class="note" id="r-conf"></div>
+  </div>
+  <div class="card">
+    <div class="tag">卡二 · 你的功能序</div>
+    <p class="mini" id="r-stack" style="margin-bottom:14px"></p>
+    <div class="meters" id="r-meters"></div>
+    <div class="mini" style="margin-top:14px;color:var(--mute)">条越长，说明这根轴你选得越稳。发灰的是低置信轴——你在这些地方没有稳定的偏好，不硬给数字。</div>
+  </div>
+  <div class="card">
+    <div class="tag">卡三 · 你像谁</div>
+    <div id="r-chars"></div>
+    <div class="mini" style="margin-top:14px;color:var(--mute)">角色的类型引自《黑柩报告·他们如何判断》，本测验不重判。</div>
+  </div>
+  <div class="card">
+    <div class="tag">卡四 · 你和这个世界的错位</div>
+    <p id="r-world"></p>
+  </div>
+  <div class="card">
+    <div class="tag">卡五 · 八轴原始分</div>
+    <div class="mini" id="r-raw"></div>
+  </div>
+  <div class="btns">
+    <button class="main" id="r-copy" onclick="copyResult()" style="margin-bottom:12px">复制结果与链接</button><br>
+    <button class="main" onclick="goCrossM()" style="margin-bottom:12px;background:var(--seal2)">和你的九型组合 →</button><br>
+    <button class="ghost" onclick="location.href=location.pathname">重做一次</button>
+  </div>
+</section>
+
+<div class="foot">黑柩 · 你先看什么　|　取材自跑团记录与花絮</div>
+</div>
+
+<script>
+/* ══════════ 轴 ══════════ */
+const AXES=[
+  ["ni","Ni","从线索里收束出一个走向"],
+  ["ne","Ne","从一个点发散出许多可能"],
+  ["ti","Ti","追求内部逻辑自洽"],
+  ["te","Te","追求外部可执行"],
+  ["fi","Fi","以内在价值为准"],
+  ["fe","Fe","以关系与共识为准"],
+  ["si","Si","以既有经验与先例为准"],
+  ["se","Se","以当下可感的现实为准"]
+];
+const AXK=AXES.map(a=>a[0]);
+
+/* ══════════ 场景 ══════════ */
+const SCENES={
+s1:{t:"场景一 · 特首办公室",p:[
+"你是第一特区的安保部长。特区是青都城里一块由帮派管着的地盘，管事的叫嘉云，你的老同事。",
+"今天早上，希共送来一封信。希共现在是这个国家的执政党。信里说：齐藤优子——富贵集团的总经理，一个手上沾过大量血案的人——最近输了一场决斗，被人从位子上赶了下来。为了让她得到一场「正确的审判」，也为了顾及她恋人的感受（那个人刚刚救了青都），希共希望有人收留她。第一特区是最合适的地方。",
+"问题在于，第一特区背后的通雷帮，和富贵集团积怨很深，这些年互相下过不少绊子。现在要把仇人的头目接进门。",
+"嘉云想接。她说齐藤是可以挽救的，还说接了这桩事，希共会记这份情。千禾不想接。他厌恶齐藤，而且他算得更远——齐藤的仇家不止我们一家，收留她，等于把那些人也招来。",
+"两人在你的办公室里吵起来了。"
+]},
+s2:{t:"场景二 · 丽景小区",p:[
+"青都出过一场大变故之后，宪兵队的最高统领高冒带着他的势力退到了偏远的北沙，在那里建起了自己的政权。",
+"跟着他去的人很多，都要地方住。于是他把北沙本地人叫「旧人」，把跟来的人叫「新人」，把旧人从房子里请出去，让新人搬进来——用新人的感激换忠诚，用旧人的害怕换服从。",
+"有钱的旧人还能留在城里，没钱的就去城外的散居区搭棚。但房子总归是要让出来的。",
+"你是一个基层宪兵，被派到丽景小区做登记。谁留在「能留」那一栏，谁划到「要走」那一栏，名单从你手上出。"
+]},
+s3:{t:"场景三 · 教会十字军",p:[
+"北沙的圣主教会由一位大主教管着。他是「善行宗」的领袖，这一派相信：善行就是最大的信仰。赈济贫民是善行；至于惩恶——他们不觉得那是。",
+"于是有一批人不等了。他们背着他成立了武装，管自己叫「教会十字军」，专门去处置那些犯下血案却一直没被处置的宪兵。",
+"你们这次的目标是三个宪兵，行动定在三天后。可就在今天，线人找上门来：方案泄了。",
+"他坐在你对面，手一直在抖。他说他亲眼看见有人向宪兵出卖了你们的秘密——但他需要缓一缓，才说得清是谁。"
+]},
+s4:{t:"场景四 · 富贵集团 20F",p:[
+"富贵集团是青都最大的公司之一。它的总经理齐藤优子治下的规矩是：楼层越高，人越值钱；楼层越低，人越像零件。",
+"二十楼是游戏部，被公司里的人叫作「冷宫」——做不出东西的人、说错话的人、被调下来的人，最后都在这儿。",
+"前天，二十楼有两个人从窗口跳了下去。一个是做游戏的年轻人，叫简莫；另一个是内部投诉组的姑娘，叫步屿，两个人是一对。前后只差几秒。",
+"公司的层级主管蓝樱已经给了定性：「一个心理脆弱的小女孩用自杀放弃工作，把男朋友也刺激了，两人殉情。」她的原话比这更难听。她要你在报告上签名。",
+"你是三十六楼副总经理的助理，被派下来处理这件事。一个叫查莉的老员工刚刚坐到你对面，眼圈是红的。"
+]},
+s5:{t:"场景五 · 西沙孤儿院",p:[
+"西沙在青都之外，是铁狼帮的地盘。铁狼帮这些年砸过这里的一家孤儿院——不是抢东西，是把房子和人都砸了。",
+"后来韩帮把西沙接了过来。韩帮的规矩是：收了保护费，就要真的保护人家。孤儿院重新开了起来，管事的是一对老夫妻，孩子们叫他们金爷爷和崔奶奶。",
+"你是韩帮留在这里的人，负责盯着这一片。今天老两口找上门来：又来了七个孩子，最小的三岁，粮食不够了，问你能不能从帮里再要点。",
+"你知道帮里这个月的账。你也知道，管账的那个人不好说话。"
+]},
+s6:{t:"场景六 · 青年公园路",p:[
+"青都有一条路叫青年公园路。几天前，一支自称「深黑军团」的武装占了路边的小区，把居民扣在楼里当人质，要求国家主席叶心亲自来谈。",
+"叶心来了。她当时已经卸任了军事职务，是以国家主席的身份来的。谈判之前，她在废墟上遇到一个手被炸烂、还在挖自己孩子的父亲——她把自己的义体卸下来给了那个人，然后穿着一件带血的、别人的队服，一个人走出去，站在对方的枪口下。",
+"你是讲话社的见习记者，二十二岁，学的是工科。你从她进楼开始就在拍，一直拍到她走回来。",
+"现在你坐在路边，编辑在电话里催稿。你手上有整整三个小时的素材。"
+]}
+,
+s7:{t:"场景七 · 光胜盐井",p:[
+"光胜集团是青都的一家大公司——做食品、做盐、也做军粮。它在北沙有一处盐井，井上的活计苦，工人大多是本地人。",
+"上个月工人罢工过一次。工会的总书记叫林杉，他把诉求列了七条，谈成三条就复工了。这个月，剩下的四条又被翻出来，还添了两条：探亲假、年休假。",
+"集团总经理远辰从青都赶来，只给你一句话：总时长不变就行，别的你自己看着办。",
+"你是光胜派到盐井的现场主管。工人认得你，也认得你替谁说话。"
+]},
+s8:{t:"场景八 · 皇城正殿",p:[
+"斯卡雷特帝国建在星都的旧址上。星都曾是希联最大的城市，战争中被天使屠尽，那块地方后来归了帝国。帝国的皇城在北方，皇帝一脉姓斯卡雷特。这个国家后来灭了——下面这段，是它还站着的时候的事。",
+"当时的统治者叫原星。他原本是斯卡雷特家族近卫团的人，前大公死后，皇城落到了他手里。他自己说过：本来只是想替一个人收拾烂摊子，后来才发现当皇帝很有趣。",
+"今天正殿开殿，接见从青都来的一行人。按规矩，凡入殿者都要在「礼印」上盖印——盖了印，才算承认这一朝的权威。",
+"你是管礼印的礼官。"
+]}
+};
+
+/* ══════════ 题目 ══════════ */
+/* 每题四选项，分别指向 fe/ti、fi/te、ne/si、ni/se 中的各一根 */
+const ITEMS=[
+/* —— 场景一 —— */
+{sc:"s1",stem:"两人当着你吵起来，谁也不肯先停。你先做什么？",opts:[
+ {a:"fe",t:"先把话头从人身上挪开——给两边各递一句下台阶的话，别让这场架在你屋里定性。",c:"两个人都会觉得你在和稀泥——话是你递的，回头得你自己收。"},
+ {a:"te",t:"直接给一个能往下走的方案：接，但附三个条件，现在就写下来。",c:"你替两个还没谈拢的人先做了主，这主意将来会记在你账上。"},
+ {a:"ni",t:"先不接话，听他们说，判断谁会先松口、谁只是嘴硬。",c:"屋里安静得太久，他们可能以为你在等谁先犯错。"},
+ {a:"si",t:"先提一句：通雷帮以前接过类似的人没有，那次是怎么收的。",c:"上次是上次，这次的人不一样；真出了岔子，没人会认这个先例。"}
+]},
+{sc:"s1",stem:"嘉云转过头问你：「你说呢。」你知道她想要一个「是」。",opts:[
+ {a:"ti",t:"先问清楚：千禾反对的是她这个人，还是她带来的麻烦——这两个答案不一样。",c:"这一问太直，屋里的气氛可能会更僵。"},
+ {a:"fi",t:"直接说我的：我不愿意把一个刚输掉的人再交出去。",c:"这话只对你一个人成立；说出去，别人会问你凭什么。"},
+ {a:"ne",t:"先说第三条路：不接人，但给她一处别的地方、一个名分。",c:"这条路谁都没走过，出了事得你来解释。"},
+ {a:"se",t:"先看嘉云——她今天烟抽得比平时凶，手也不太稳。",c:"你答的是她的状态，不是她的问题。"}
+]},
+{sc:"s1",stem:"会散了。千禾没走，站在门口压低声音跟你说：「嘉云这次太急了。你那边的人手先别急着调，拖两天，等她自己冷静下来。」",opts:[
+ {a:"fe",t:"先顺着应下来：拖两天也无妨，回头我再问嘉云。",c:"他会把你的应承当成默许，过后拿它证明自己说对了。"},
+ {a:"fi",t:"直接告诉他：调不调人，是嘉云定的，不是你我说了算。",c:"你当面驳了他，他会记着你不好使。"},
+ {a:"ni",t:"先想他为什么不想让人手到位——是怕出事，还是怕事办成了算不到他头上。",c:"你在猜他的心思，他也在猜你的。"},
+ {a:"se",t:"先看他是随口一句，还是已经跟别人打过招呼了。",c:"你顾着看他，没顾上答他那句。"}
+]},
+{sc:"s1",stem:"第二天一早，嘉云告诉你：她已经回信希共，答应了。齐藤三天后到。你先做什么？",opts:[
+ {a:"fe",t:"先去跟千禾说一声，别让他从别人嘴里听到这件事。",c:"你等于替他先认了这件事，他未必领情。"},
+ {a:"fi",t:"先想清楚自己能不能接受——不能接受，现在就说不。",c:"这时候说不，可能比不说更伤人。"},
+ {a:"ne",t:"先想这三天里还可能出什么岔子，能先堵的就堵上。",c:"想得越多，越像在给自己找活干。"},
+ {a:"ni",t:"先判断齐藤来了以后，第一个会出问题的是谁跟谁。",c:"你已经在替还没发生的事排座次了。"}
+]},
+/* —— 场景二 —— */
+{sc:"s2",stem:"一个老太太把家里最后一点东西推到你面前，求你把她的名字留在「能留」那一栏。",opts:[
+ {a:"ti",t:"先问清楚：她家几口人、还有没有别的去处——问明白了再定。",c:"她会被问得更慌，后面的话也未必说得清。"},
+ {a:"te",t:"按规定好的标准办，不加一个不减一个，当场给她一个明确答复。",c:"她会记住是你划的那一笔，这一笔将来会有人来问。"},
+ {a:"ne",t:"先想还有没有别的名目能把她留下——临时工、看门、帮佣。",c:"这些名目都要有人担着，担不住的时候，是你去说。"},
+ {a:"si",t:"照上一批的办法办——上次遇到这种情况是怎么处理的。",c:"上次也许只是没人看见，不等于这次也对。"}
+]},
+{sc:"s2",stem:"你的搭档，一个刚跟过来的新人，当着排队居民的面说：「这些人本来就该走，早走晚走的事。」队伍里有人攥起了拳头。",opts:[
+ {a:"fe",t:"先把场面圆回来，让队伍先散，别在门口出事。",c:"你当众替那句话打了圆场，这个圆场以后要你自己拆。"},
+ {a:"te",t:"当着居民纠正他——不是因为他错了，是因为这话会影响明天的进度。",c:"你把自己的搭档当众按了下去，这口气他会记着。"},
+ {a:"ne",t:"顺着他的话往下接一句玩笑，把火气引到别处去。",c:"玩笑传出去会变成另一个版本，而且会挂在你名下。"},
+ {a:"si",t:"不接话，按上次遇到这种情况的做法——先把登记做完。",c:"你让那句话就那么留在了居民耳朵里。"}
+]},
+{sc:"s2",stem:"晚上，一个「旧人」男人等在你住的院墙外。他说他愿意替你做事，什么都行，只要你把他女儿的名字留下。",opts:[
+ {a:"ti",t:"先问清楚他能做什么、做多久，把条件摆到明面上。",c:"他会当成你已经答应了。"},
+ {a:"fi",t:"我答应他。",c:"你答应的是名单上另一个人要被划掉。"},
+ {a:"ni",t:"先想他为什么找你——是不是也找过别人，别人收了没有。",c:"你想的是他，不是他女儿。"},
+ {a:"se",t:"先看院墙外面有没有别人在听。",c:"你顾着四周，没顾上他还在等一句答复。"}
+]},
+{sc:"s2",q:"上午的登记做到一半，一辆车停在了小区门口。",stem:"上级来查。他翻着你的册子，问：「这一户为什么留着？」",opts:[
+ {a:"ti",t:"先问他这个标准是按什么规矩定的，把尺子先摆出来。",c:"你等于在跟上级核对口径，他会不快。"},
+ {a:"te",t:"直接给他一个能签字的答复，说完就翻页。",c:"你替这一户担了保，以后出了事算你的。"},
+ {a:"si",t:"先说这一户是照上一批的先例办的。",c:"先例是你自己说的，没人能替你作证。"},
+ {a:"se",t:"先看他手上那本册子和你的对不对得上。",c:"就算对不上，你也未必敢说。"}
+]},
+/* —— 场景三 —— */
+{sc:"s3",stem:"线人坐在你对面，话说到一半就停住，手还在抖。",opts:[
+ {a:"fe",t:"先给他倒杯水，让他缓过来再问。",c:"他缓过来了，时间也过去了。"},
+ {a:"fi",t:"先告诉他一句：不管你说什么，我不会把你交出去。",c:"这句话说得太早，以后可能还得再解释。"},
+ {a:"ne",t:"先岔开问别的——他怎么看见的，当时还有谁在。",c:"绕得太远，他可能就不说了。"},
+ {a:"si",t:"按以前的规矩办：线人先隔离，核过再听。",c:"隔离要时间，而行动只剩三天。"}
+]},
+{sc:"s3",stem:"他终于说出来了：出卖你们的是自己人里的一个。名字他说了一半，又咽了回去。",opts:[
+ {a:"ti",t:"让他把名字说完，然后从头核一遍他前面说的。",c:"你要花时间审一个可能没说谎的人。"},
+ {a:"te",t:"不管是谁，行动先改期，现在就去通知所有人。",c:"为一句还没坐实的话，你让那三个宪兵多活了。"},
+ {a:"ni",t:"先想这个名字说出来之后，会牵出谁。",c:"你已经在心里排了一张名单。"},
+ {a:"se",t:"先看他说到那个名字时的表情——他是怕，还是松了口气。",c:"你信的是自己的眼睛，说出去没人能替你作证。"}
+]},
+{sc:"s3",stem:"行动改期了。会上有人不服，说：「宁可错杀，也不能让那三个宪兵再活过这个月。」屋里有人点头。",opts:[
+ {a:"fe",t:"先看有多少人真的想这么干，别让队伍当场撕开。",c:"你在数人头，不是在讲道理；数完总得有人去讲。"},
+ {a:"te",t:"直接拍板：改期就是改期，谁不服现在可以走。",c:"你用一句硬话压住了人，也压住了话。"},
+ {a:"ni",t:"先想这话是谁先说的，他想借这件事达到什么。",c:"所有人都以为你在想对策，其实你在想他。"},
+ {a:"si",t:"先提一句：我们以前有没有错杀过，那次之后怎么了。",c:"翻旧账会让人心更散，散了以后不好拢。"}
+]},
+{sc:"s3",q:"过了四天，什么也没发生。宪兵那边好像根本没查到你们头上。",stem:"可那三个宪兵还活着，队伍里有人还在等下一次。",opts:[
+ {a:"fe",t:"先把人拢住，别让队伍散了。",c:"拢住的意思，多半是答应他们还有下一次。"},
+ {a:"te",t:"直接定下一次的日子，把话发下去。",c:"日子一定，你就得为它负责。"},
+ {a:"ne",t:"先想还有没有别的办法处置那三个人，不必动刀。",c:"想出来的办法，多半不牢靠。"},
+ {a:"se",t:"先看这几个人现在的状态，有没有人已经自己去了。",c:"你看的是眼前，章程还空着。"}
+]},
+/* —— 场景四 —— */
+{sc:"s4",stem:"查莉哭着把话讲完：步屿连加了半个月班，被人当头倒了一桶潲水，想洗澡被拒绝；简莫那天刚睡下。你先做什么？",opts:[
+ {a:"ti",t:"先把她说的对一遍时间——哪天加班、哪天被倒水、哪天跳的。",c:"她正哭着，你却在问她日期。"},
+ {a:"fi",t:"先不问了，让她哭完。",c:"你陪她哭的这段时间，可能已经有人在改记录。"},
+ {a:"ne",t:"先问她一句：这栋楼里，还有没有别人也这样。",c:"这一问会牵出一串人，牵出来你就得一个个安置。"},
+ {a:"se",t:"先去看那个工位、那扇窗——现在还在不在原样。",c:"你去看现场，她就一个人留在这儿。"}
+]},
+{sc:"s4",stem:"蓝樱把一份写好的报告推给你，定性是「殉情」。她等着你的名字。",opts:[
+ {a:"fe",t:"先顺着她把话接完，别让她起疑。",c:"她以为你认了这个定性——这个误会将来要你自己澄清。"},
+ {a:"fi",t:"我不签。这份报告我一个字都不签。",c:"你把自己变成了那个「不配合的人」，往后每份报告都会有人盯着你签。"},
+ {a:"ni",t:"先想她为什么急着定性——是怕查下去，还是怕别的被翻出来。",c:"你开始怀疑一个还没有证据的人。"},
+ {a:"se",t:"先看那份报告本身——什么时候打印的，谁签的字，后面还有没有别页。",c:"你看得越细，越像一个在找茬的人。"}
+]},
+{sc:"s4",stem:"查案的那个人忽然说：「那个朝她泼脏东西的人，我们一直没调查。」",opts:[
+ {a:"ti",t:"先把已有的证据排一遍，看缺的是哪一块。",c:"排完你会发现，缺的那块正好最难拿。"},
+ {a:"te",t:"立刻去调那个人——名字、工号、当天在不在楼里。",c:"你一动，他就知道有人在查他。"},
+ {a:"ne",t:"先想这个人为什么一直没人查——是没人想到，还是有人不想让人想到。",c:"你想得越深，越像在编故事。"},
+ {a:"si",t:"先去翻投诉记录——第几条是什么，谁回的，漏了哪条。",c:"记录是死的，人是活的。"}
+]},
+{sc:"s4",q:"你把查到的东西写成报告交了上去，然后等了一个礼拜。",stem:"公司发出通告：二十楼「加强心理关怀」，蓝樱升了一级。",opts:[
+ {a:"ti",t:"先把通告和你的报告对一遍，看哪一段被拿走了。",c:"你会看清自己写的东西是怎么变成一句官话的。"},
+ {a:"fi",t:"我辞职。",c:"你走了，二十楼还在那儿。"},
+ {a:"si",t:"先看公司以前出这种事之后，都是怎么办的。",c:"以前的每一次，最后都变成了这样。"},
+ {a:"ni",t:"先判断这份通告是谁想出来的，他想让谁看到。",c:"你把一件死人的事，读成了一份公文。"}
+]},
+/* —— 场景五 —— */
+{sc:"s5",stem:"老两口坐在门口的小凳上，等你回一句话。",opts:[
+ {a:"fe",t:"先应下来，别让他们空手回去。",c:"你应下的是帮里没批的东西，以后还得再解释。"},
+ {a:"te",t:"先算账：这个月还能挤出多少，当场给个数。",c:"这个数会比他们要的少。"},
+ {a:"ne",t:"先问他们还缺别的什么——柴、药、被子，能不能拿别的顶。",c:"问得越多，欠的越多。"},
+ {a:"si",t:"先说一句：去年冬天是怎么过的，今年照那个来。",c:"去年没有这七个孩子。"}
+]},
+{sc:"s5",stem:"帮里管账的听你说完，只回了一句：「这个月没这项。」",opts:[
+ {a:"ti",t:"先问他这条规矩是谁定的，什么时候定的。",c:"你问的是规矩，不是孩子。"},
+ {a:"fi",t:"我自己的那份先拿出来。",c:"这话说出口，以后每个月都得拿出来。"},
+ {a:"ni",t:"先想他为什么现在说这个——是账真空了，还是有人不想给。",c:"你开始把这个人当对手。"},
+ {a:"se",t:"先看账本——摊开来，一笔一笔看。",c:"你看得越细，他越觉得你在查他。"}
+]},
+{sc:"s5",stem:"你后来才知道：这七个孩子里有一个，是铁狼帮的人送来的。",opts:[
+ {a:"fe",t:"先不动声色，别让其他孩子看出来。",c:"你瞒着的这件事，可能会在某天自己炸开。"},
+ {a:"fi",t:"我直接问他——你从哪儿来，谁送你来的。",c:"你问的是一个孩子，不是一个眼线。"},
+ {a:"ne",t:"先想铁狼帮还可能往这儿送多少人。",c:"你越想越多，眼前这个孩子就越像个符号。"},
+ {a:"si",t:"先看这孩子跟其他人比，哪儿不一样——吃饭、睡觉、说话。",c:"你看得越久，越难把他当孩子。"}
+]},
+{sc:"s5",q:"那七个孩子最后留了下来。老两口没再多说什么，只是每天多煮一锅稀的。",stem:"粮到了，比报上去的多了两袋。管账的说这是他自己挤出来的，让你别声张。",opts:[
+ {a:"fe",t:"先分给最显眼的几个孩子，让大家都看见有粮。",c:"看见的人会更多，以后更不够分。"},
+ {a:"fi",t:"悄悄给最小的那个，别人不问就不说。",c:"你开始瞒着别的人做事。"},
+ {a:"si",t:"按老规矩分，谁先来谁先得。",c:"先来的，不一定是最需要的。"},
+ {a:"se",t:"先看现在谁最撑不住，当场给谁。",c:"你今天给的人，明天可能就不是最需要的。"}
+]},
+/* —— 场景六 —— */
+{sc:"s6",stem:"编辑在电话里催：「三个小时的素材，我要三十秒。你给哪三十秒？」",opts:[
+ {a:"ti",t:"先问清楚：这次要的是现场，还是定性。",c:"截稿时间在走。"},
+ {a:"te",t:"按能发的先发，剩下的留作底稿。",c:"你发出去的会是别人剪过的版本。"},
+ {a:"ni",t:"先想这稿发出去，会帮到谁、伤到谁。",c:"你在想的时候，别人已经发了。"},
+ {a:"se",t:"先把素材过一遍，挑出最硬的那三十秒。",c:"最硬的那三十秒，可能不是最真的那三十秒。"}
+]},
+{sc:"s6",stem:"素材里有一段：撤退时，一个民兵推倒了一个挡路的老人。没有人拍到这个角度，只有你。",opts:[
+ {a:"fe",t:"先问一句：那个老人后来有没有人管。",c:"你问了，这段就可能被写进稿子；写进去，问的人就变成你。"},
+ {a:"te",t:"直接发，新闻不该等。",c:"这一段会把整篇报道的重心挪走。"},
+ {a:"ni",t:"先想这一段发出去，会让哪一方先动。",c:"你在算后果，画面却在过期。"},
+ {a:"si",t:"先看社里以前遇到这种事是怎么处理的。",c:"社里的规矩不一定是对的。"}
+]},
+{sc:"s6",q:"谈判结束了，人质的事暂时压了下去。记者被拦在警戒线外，只有你跟着纠察队进了楼。散场的时候，走廊里只剩你和叶心两个人。",stem:"她靠着墙，问：「你为什么不走？」",opts:[
+ {a:"ti",t:"说实话：我想拍下来。",c:"她听完会重新打量你——往后她对镜头会更小心。"},
+ {a:"fi",t:"说一句我自己认的话：我不走，是想让别人看见你今天做了什么。",c:"这句话把她变成了你的题材。"},
+ {a:"ne",t:"先说一个别的理由，把话岔开。",c:"岔开的那句她记得住，而且会记很久。"},
+ {a:"se",t:"先看她的状态——她是不是已经撑不住了。",c:"你看出来了，可这一条不能写进稿子。"}
+]},
+{sc:"s6",stem:"稿子发了。网上有人骂你是政府的狗。编辑让你再写一篇回应。",opts:[
+ {a:"ti",t:"把骂得最凶的那几条拆开，看哪一条站得住。",c:"你花了一整夜，回掉三条，还有几百条。"},
+ {a:"te",t:"直接写一篇更硬的，把没说的全补上。",c:"你会被当成某一方的人。"},
+ {a:"ne",t:"换个角度写，写那些没人拍过的东西。",c:"读者想看的是你已经写过的那个。"},
+ {a:"ni",t:"先判断这波骂是谁带的头，图什么。",c:"你在查人，不在写稿。"}
+]}
+,
+{sc:"s7",stem:"林杉把六条诉求摆到桌上，第一条是探亲假。你先做什么？",opts:[
+ {a:"fe",t:"先让他把六条都说完，一条不打断。",c:"你听完，就等于承认这六条都可以谈。"},
+ {a:"te",t:"先问一句：这六条加起来要多少工时，给我一个数。",c:"你一开口就把人变成了数。"},
+ {a:"ni",t:"先判断他要的是探亲，还是借探亲把队伍重新拢起来。",c:"你在猜他，他也在猜你。"},
+ {a:"si",t:"先把上次谈成的三条摆出来，说清楚哪些已经让过了。",c:"上次让过的，在工人眼里已经不算数。"}
+]},
+{sc:"s7",stem:"有人当场站起来说：「公司不说话，我们就不下井。」",opts:[
+ {a:"ti",t:"先问清楚：不下井的是全体，还是这几个班组。",c:"这一问会让他们觉得你在分化。"},
+ {a:"fi",t:"我不干这个活——我不愿意替一份我知道不公平的方案说话。",c:"你会变成两边都不再用的人。"},
+ {a:"ne",t:"先想有没有别的口子：先放一批人走，剩下的再谈。",c:"这个口子一开，后面就收不住。"},
+ {a:"se",t:"先看现场：谁在带节奏，谁只是跟着站着。",c:"你顾着看人，就听不全话。"}
+]},
+{sc:"s7",stem:"远辰在电话里说：「总时长不变就行，别的你自己看着办。」",opts:[
+ {a:"fe",t:"先应下来，回头再跟工人一条一条磨。",c:"你应下的是一句自己没底的话。"},
+ {a:"fi",t:"直接跟他说：这个方案我签不了，请你换个人来签。",c:"你把自己从这个位置上摘了出去。"},
+ {a:"ni",t:"先判断他这句话是放权，还是在把责任提前推给你。",c:"你把他想成了一个会甩锅的人。"},
+ {a:"se",t:"先看窗外——工人还在井口等着，你已经离开太久了。",c:"你在电话上赢了一句，眼前已经乱了。"}
+]},
+{sc:"s7",stem:"夜里，一个老工人单独找你，说他不签。",opts:[
+ {a:"ti",t:"先问清楚他不签的理由，跟别人的理由一样不一样。",c:"你把他当成了一份材料。"},
+ {a:"te",t:"直接告诉他：不签的后果是什么，我说明白。",c:"你会把他推到他不想站的那一边。"},
+ {a:"ne",t:"先想他为什么找你——是他想要什么，还是有人推他来的。",c:"你把他想成了一步棋。"},
+ {a:"si",t:"先按上次的办法办：先记下名字，明天再说。",c:"上次记下的名字，后来一个都没留住。"}
+]},
+{sc:"s8",stem:"使团里有人当场拒绝盖印：「若必须盖礼印，便先行告退。」殿上静了。",opts:[
+ {a:"fe",t:"先看殿上谁在等一个台阶，替他把话说圆。",c:"你在替一个还没表态的人定调。"},
+ {a:"te",t:"按章程办：不盖印者，不得入殿。",c:"一句章程，会把整支使团挡在门外。"},
+ {a:"ne",t:"先想一个两边都下得来的台阶：印照盖，仪注降一格。",c:"降一格是什么意思，两边都懂。"},
+ {a:"si",t:"先查前朝有没有人拒过礼印，照那个办。",c:"前朝处置那件事的人，后来都不在殿上了。"}
+]},
+{sc:"s8",stem:"原星在正殿宣布：他要在这里念咒七天七夜，把「争执的种子」从人们心中拔除，并向全世界直播。",opts:[
+ {a:"ti",t:"先想这套仪式成不成立——他要拔掉的到底是哪一颗种子。",c:"你在殿上想事，忘了低头。"},
+ {a:"fi",t:"我不跪。",c:"满殿只有你一个人站着。"},
+ {a:"ni",t:"先判断这话是说给殿上的人听，还是说给全世界听。",c:"你把他当成了一个在做局的人。"},
+ {a:"se",t:"先看周围——谁已经跪下了，谁还站着。",c:"你顾着看人，没听清他后面说了什么。"}
+]},
+{sc:"s8",stem:"就在这时，使团队列里走出一个人，自称「斯卡雷特·斯卡雷特大公」。",opts:[
+ {a:"fe",t:"先看原星的脸——这话得他先接。",c:"你把球踢回去，也会被记成躲事。"},
+ {a:"fi",t:"我不能装作没听见。",c:"你一句话，就把自己从礼官变成了当事人。"},
+ {a:"ne",t:"先说一句不痛不痒的，把场面岔过去。",c:"岔过去的话会被人反复引用。"},
+ {a:"si",t:"先照旧例：冒充宗室，殿上该当何罪。",c:"你把一句自称，变成了一桩案子。"}
+]},
+{sc:"s8",stem:"同一个人又上前一步，掀开面纱，直说：「我们——准确地说，我和李伊——是来刺杀你的。」",opts:[
+ {a:"ti",t:"先在心里核对：这句话是宣言，还是拖延。",c:"你还在想，别人已经动了。"},
+ {a:"te",t:"先动——叫卫兵，封殿门。",c:"你一喊，殿上就再没有回头的余地。"},
+ {a:"ni",t:"先判断他为什么当众说，而不是直接动手。",c:"你把他当成了一个在算时间的人。"},
+ {a:"se",t:"先看他的手——刀在哪里。",c:"你只看得见刀，看不见他身后的人。"}
+]}
+];
+
+/* ══════════ 十六型 ══════════ */
+const TYPES=[
+["INTJ",["ni","te","fi","se"]],["INTP",["ti","ne","si","fe"]],
+["ENTJ",["te","ni","se","fi"]],["ENTP",["ne","ti","fe","si"]],
+["INFJ",["ni","fe","ti","se"]],["INFP",["fi","ne","si","te"]],
+["ENFJ",["fe","ni","se","ti"]],["ENFP",["ne","fi","te","si"]],
+["ISTJ",["si","te","fi","ne"]],["ISFJ",["si","fe","ti","ne"]],
+["ESTJ",["te","si","ne","fi"]],["ESFJ",["fe","si","ne","ti"]],
+["ISTP",["ti","se","ni","fe"]],["ISFP",["fi","se","ni","te"]],
+["ESTP",["se","ti","fe","ni"]],["ESFP",["se","fi","te","ni"]]
+];
+
+const TYPE_LINE={
+INTJ:"你先把走向想清楚，再动手。想不清的时候，你宁可不动。",
+INTP:"你先把概念拆开，看它自不自洽。做事之前，你要先想明白为什么。",
+ENTJ:"你先定目标，再排顺序。事情推不动，你会换一种推的方法。",
+ENTP:"你先找别的可能。别人给一个答案，你会先想到三个反例。",
+INFJ:"你先感到这件事会往哪儿去，再去找依据。你的判断总比你的说法早一步。",
+INFP:"你先问自己对不对得起。别人都说可以的事，你可能就是过不去。",
+ENFJ:"你先看大家怎么样。屋里谁不舒服，你比谁都早知道。",
+ENFP:"你先看见许多条路，然后才挑一条。你很难只对一件事感兴趣。",
+ISTJ:"你先看以前是怎么做的。有了先例，你才有底。",
+ISFJ:"你先看具体的人和具体的事。你记得的细节，比别人多得多。",
+ESTJ:"你先把事排好、把人排好。秩序不清的时候，你最难受。",
+ESFJ:"你先照顾在场的人。事情办没办成，你要看大家走的时候是什么脸色。",
+ISTP:"你先看眼前这东西是怎么运转的。话可以少说，手要动。",
+ISFP:"你先看当下这一刻对不对。你不喜欢为将来牺牲现在的感受。",
+ESTP:"你先看现在能做什么。计划太长的东西，你信不过。",
+ESFP:"你先看眼前的人和气氛。让场面活起来，你比谁都在行。"
+};
+
+/* ══════════ 角色（引自《他们如何判断》） ══════════ */
+const FACES=[
+{n:"叶心",f:"本相",t:"INTJ",s:["ni","te","fi","se"],rp:["ni","te","se","fi"],d:"希联国家主席。特务部门出身，全身义体。",
+ ev:"报告依据：她动手之前，总有一个在心里憋了很久的判断，然后才在一次会议上把它扔出来。",
+ no:"你和她都会先想清走向再动。但她会把它变成一场公开的表演；你多半只想把它变成一步棋。"},
+{n:"叶心",f:"公众面",t:"INFJ",s:["ni","fe","ti","se"],d:"同一个叶心，站在记者和人群前面的时候。",
+ ev:"报告依据：面对公众时，她的句子变成安抚、表态、给对方台阶。",
+ no:"这一面比她的本相软。你要是也像这一面，说明你在人前会自动切换成关系语言——那未必是你的本相。"},
+{n:"齐藤优子",f:"本相",t:"ENTJ",s:["te","ni","se","fi"],d:"富贵集团总经理。拿武士刀的古日本裔，青都最让人怕的女人。",
+ ev:"报告依据：她带部队做样子、对人心的分格估算——两件事的开头都是「我先决定要谁看见什么」。",
+ no:"你和她都会先要结果。但她要的结果里必须有一个观众；你要是没有观众，也照样做。"},
+{n:"高冒",f:"本相",t:"ENFJ",s:["fe","ni","se","ti"],d:"北沙高氏政权的首领。宪兵队最高统领出身。",
+ ev:"报告依据：他的所有权力动作都必须经过「人」——给面子、卖人情、留把柄、递台阶。",
+ no:"你和他都会先看人。但他把人情当工具；你把人情当归宿。"},
+{n:"路絮",f:"本相",t:"INFJ",s:["ni","fe","ti","se"],d:"希联人民警察。",
+ ev:"报告依据：她真正动手之前，总有一个在心里憋了很久的判断；愤怒只在有观众时出现，所以 Fe 是工具。",
+ no:"你和她都会先有个判断再开口。但她忍不住要让人知道；你不一定。"},
+{n:"镜缘",f:"本相",t:"ESTP",s:["se","ti","fe","ni"],d:"北沙日本街的寨主。",
+ ev:"报告依据：那两段杀人复盘——ENTJ 会讲布局与结果，她用整整一段讲血溅到谁身上。",
+ no:"你和她都会先看眼前。但她看完就动手；你可能还要再看一眼。"},
+{n:"川崎罗",f:"本相",t:"ISFJ",s:["si","fe","ti","ne"],d:"北沙日本街的家主之一。",
+ ev:"报告依据：他的一切输出都以「已有的事」为起点——历史上的人、刷过的视频、议会给的自治权。",
+ no:"你和他都会先从已有的东西出发。但他会把它说成一个故事；你多半只把它当成一条依据。"},
+{n:"陆柩",f:"本相",t:"ISTP",s:["ti","se","ni","fe"],d:"被叫作游侠的人。这是她在花絮里的样子。",
+ ev:"报告依据：花絮里她几乎不解释设定，只下判断、看现场、躲客套。",
+ no:"你和她都会先看眼前、先拆机制。但她不打算学客套；你可能还会学。"},
+{n:"陆柩",f:"职务面",t:"ENFP",s:["ne","fi","te","si"],d:"同一个陆柩，给玩家讲设定的时候。",
+ ev:"报告依据：跑团里灵能、轮回点、具名者，几乎都由她讲给玩家听。",
+ no:"这一面话多、联想、发散。你要是像这一面，可能只是因为你所在的位置要求你解释东西。"},
+{n:"原星",f:"本相",t:"INTJ",s:["ni","te","fi","se"],d:"斯卡雷特帝国的旧人，后来做了皇帝。",
+ ev:"报告依据：功能序与叶心同型，但置信度低——他的材料更多来自决策，而不是私人场景。",
+ no:"你和他是同一型。区别不在认知，在他愿意为那个走向付出什么。"},
+{n:"苍鬼",f:"本相",t:"ESFJ",s:["fe","si","ne","ti"],rp:["fe","si","te","ne"],d:"天堂物流的店长。",
+ ev:"报告依据：她的顾虑总是具体的、眼前的、有名字的——谁要在家带孩子，谁不能出事。",
+ no:"你和她都会先看身边的人。但她会为了一个人放弃一件事；你不一定。"},
+{n:"唐晖",f:"本相",t:"INTP",s:["ti","ne","si","fe"],d:"光胜集团市场部的人。",
+ ev:"报告依据：他汇报时给的是数据与方案，对人的部分几乎不处理。",
+ no:"你和他都会先把事拆开。但他拆完就交上去；你拆完还想要一个结论。"},
+{n:"高领",f:"本相",t:"ENTP",s:["ne","ti","fe","si"],d:"高冒一方的宪兵队军官。",
+ ev:"报告依据：他的行动几乎都伴随一次临场变招，而且乐于把变招说给人听。",
+ no:"你和他都反应快。但他要让人看见他快；你只要快就行。"},
+{n:"西娜",f:"本相",t:"ENTJ",s:["te","ni","se","fi"],d:"主张弱肉强食制度化的人。",
+ ev:"报告依据：她的方案是制度性的，且从不掩饰代价由谁承担。",
+ no:"你和她都会先要结果。但她认为代价该由弱者承担；这一点你未必认同。"},
+{n:"月见灯",f:"本相",t:"ISTJ",s:["si","te","fi","ne"],d:"北沙日本街巡林队队长。",
+ ev:"报告依据：她的输出常以既成的规矩与已有的先例为起点（B 档，置信度中低）。",
+ no:"你和她都会先看先例。但她把先例当依据；你不一定把它当结论。"},
+{n:"李伊",f:"本相",t:"INFP",s:["fi","ne","si","te"],d:"斯卡雷特家的大公，被囚在诊所里的那个人。",
+ ev:"报告依据：没有职务的时候，他不做推演，只做情感与回忆。",
+ no:"你和他都会先问自己对不对得起。但他把整个世界让给了一个人；你未必。"},
+{n:"李伊",f:"职务面",t:"INFJ",s:["ni","fe","ti","se"],d:"同一个李伊，当进盟的策划者的时候。",
+ ev:"报告依据：讲计划、传情报、把局势收成一个方案。",
+ no:"这一面会推演。你要是像这一面，说明你在有角色要扮的时候，会先看走向。"},
+{n:"叶暝",f:"本相",t:"ISFP",s:["fi","se","ni","te"],d:"被克隆出来的人。原报告曾判她 INTJ 倾向。",
+ ev:"报告依据：她的核心句是「你没有随便剥夺我自由的权力」——权利语言，不是规定语言。",
+ no:"你和她都会先问「这对我意味着什么」。但她会当场说出来；你不一定。"},
+{n:"嘉云",f:"本相",t:"ESFJ",s:["fe","si","ne","ti"],rp:["fe","ti","se","ni"],d:"通雷帮财务执事，二十二岁时的她。",
+ ev:"报告依据：她的世界单位是「我们」——「我们也会一起承担的」。",
+ no:"你和她都会先看身边的人。但她那时还在替人记账；你可能已经在替自己算。"},
+{n:"嘉云",f:"职务面",t:"ESTJ",s:["te","si","ne","fi"],d:"同一个嘉云，做了特首代理之后。",
+ ev:"报告依据：接管、划清、风险、分红——她在主事之后换了一套词。",
+ no:"这一面先算得失再谈关系。你要是像这一面，可能正处在需要你主事的位置上。"},
+{n:"原平",f:"本相",t:"ISFJ",s:["si","fe","ti","ne"],d:"安心屋的主人，雅号平原君。",
+ ev:"报告依据：他付时间、付力气，而且按人付，不按「国」付。",
+ no:"你和他都会先看具体的人。但他把不参与当成道义；你可能不会。"},
+{n:"远辰",f:"本相",t:"ESTJ",s:["te","si","ne","fi"],d:"光胜集团总经理。",
+ ev:"报告依据：他用总量说话——「总时长没变就行」。",
+ no:"你和他都会先要一个能核算的东西。但他只算总量；你可能还会算人。"},
+{n:"蓝樱",f:"本相",t:"ESTJ",s:["te","si","ne","fi"],d:"富贵集团纪律部层级主管。",
+ ev:"报告依据：一段话里四次职责划分——「这不在我的职责里」就是她的世界观。",
+ no:"你和她都会先划边界。但她划完就不再往外看；你未必。"},
+{n:"红樱",f:"本相",t:"ISTJ",s:["si","te","fi","ne"],d:"希共党务部的人。",
+ ev:"报告依据：先摆既有事实（遗物、章程、场务规矩），再给结论。",
+ no:"你和她都会先看先例。但她把先例当结论；你可能只把它当起点。"},
+{n:"般利",f:"本相",t:"ISFP",s:["fi","se","ni","te"],d:"卖板栗的复国军战士。",
+ ev:"报告依据：反应先于判断，价值表达短促（C 档，倾向）。",
+ no:"你和他都会先看当下。但他不解释自己；你可能还想解释一句。"},
+{n:"玉轮",f:"本相",t:"ESFP",s:["se","fi","te","ni"],d:"前惊虎帮帮主，现通雷集团食客。",
+ ev:"报告依据：行动与场面上的存在感强于论证（C 档，倾向）。",
+ no:"你和他都会先看现场。但他享受场面；你未必。"}
+];
+
+/* ══════════ 卡四：世界错位 ══════════ */
+const WORLD={
+ni:"你在一堆混乱里看见一条线，这条线在这个世界很值钱——但也最容易让你以为自己是唯一看见它的人。",
+ne:"你能看见所有可能，这个世界却只给你一条路走。你会反复地想到「其实还可以」，然后被现实打断。",
+ti:"你要一个说得通的解释，这个地方最缺的就是这个。你会发现自己总在问「凭什么」，而所有人都在问「什么时候」。",
+te:"你能把事办成，这在青都比什么都稀缺。代价是你会慢慢发现，办成的事没一件是你当初想办的那件。",
+fi:"你心里有一条线，这个世界的所有规矩都压着它。你会活得比谁都累，但也会是少数几个没被改造的人。",
+fe:"你天生会读屋子里的空气，这是这里最实用的本事。代价是你很难分清：你是在照顾别人，还是不敢让人失望。",
+si:"你记得住先例，这在乱世里是硬本事。但这个世界正在把所有的先例作废——你会不停地发现，上一次的经验这一次不灵了。",
+se:"你看得见眼前，这在枪口下能救命。代价是你常常来不及想，而这里有些事，想慢了就再也没有机会想。"
+};
+
+/* ══════════ 运行 ══════════ */
+const S={i:0,ans:{}};
+const $=id=>document.getElementById(id);
+
+/* ══════════ 进度缓存 ══════════ */
+const KEY="heijiu_mbti_v2";
+let STORE_OK=false;
+try{ localStorage.setItem(KEY+"_probe","1"); localStorage.removeItem(KEY+"_probe"); STORE_OK=true; }catch(e){}
+function save(){
+  if(!STORE_OK)return;
+  try{ localStorage.setItem(KEY, JSON.stringify({a:S.ans,i:S.i,t:Date.now()})); }catch(e){}
+}
+function loadSave(){
+  if(!STORE_OK)return null;
+  try{ const r=localStorage.getItem(KEY); return r?JSON.parse(r):null; }catch(e){ return null; }
+}
+function dropSave(){
+  try{ localStorage.removeItem(KEY); }catch(e){}
+  $("resume").classList.add("hide");
+  start();
+}
+function resumeQuiz(){
+  const sv=loadSave();
+  if(!sv){ start(); return; }
+  S.ans=sv.a||{}; S.i=Math.min(sv.i||0, ITEMS.length-1);
+  $("s-cover").classList.add("hide");
+  $("s-quiz").classList.remove("hide");
+  render();
+}
+function isTencentInApp(){
+  const u=navigator.userAgent||"";
+  return /MicroMessenger|QQ\/|MQQBrowser|Weibo|AlipayClient/i.test(u);
+}
+
+function start(){$("s-cover").classList.add("hide");$("s-quiz").classList.remove("hide");render();}
+
+function render(){
+  const it=ITEMS[S.i];
+  const sc=SCENES[it.sc];
+  const isFirst=(S.i===0)||(ITEMS[S.i-1].sc!==it.sc);
+  let html=`<h3>${sc.t}</h3>`;
+  if(isFirst){
+    html+=`<div class="body">`+sc.p.map(p=>`<p>${p}</p>`).join("")+`</div>`;
+  }else{
+    html+=`<span class="toggle" onclick="tog(this)">▸ 回看这个场景的背景</span><div class="body hide">`+sc.p.map(p=>`<p>${p}</p>`).join("")+`</div>`;
+  }
+  $("sceneBox").innerHTML=html;
+
+  $("qline").textContent=it.q||"";
+  $("qline").style.display=it.q?"block":"none";
+  $("stem").textContent=it.stem;
+  const cur=S.ans[S.i];
+  $("opts").innerHTML=it.opts.map((o,k)=>
+    `<button class="opt${cur===k?" sel":""}" onclick="pick(${k})">
+      <span class="k">${"ABCD"[k]}</span>${o.t}
+      <span class="ct">代价：${o.c}</span>
+    </button>`).join("");
+
+  $("pn").textContent=`第 ${S.i+1} 题 / 共 ${ITEMS.length} 题`;
+  const pct=Math.round(S.i/ITEMS.length*100);
+  $("pct").textContent=pct+"%";
+  $("pbar").style.width=pct+"%";
+  $("back").style.visibility=S.i?"visible":"hidden";
+  window.scrollTo(0,0);
+}
+function tog(el){
+  const b=el.nextElementSibling;
+  b.classList.toggle("hide");
+  el.textContent=(b.classList.contains("hide")?"▸ 回看这个场景的背景":"▾ 收起");
+}
+function pick(k){
+  S.ans[S.i]=k; save();
+  if(S.i<ITEMS.length-1){S.i++;render();}
+  else{$("pbar").style.width="100%";$("pct").textContent="100%";finish();}
+}
+function prev(){if(S.i>0){S.i--;render();}}
+
+/* 计分：每轴 = 选中数 / 出现数，映射到 [-1,1] */
+function compute(){
+  const tot={},hit={};
+  AXK.forEach(a=>{tot[a]=0;hit[a]=0;});
+  ITEMS.forEach((it,i)=>{
+    const picked=it.opts[S.ans[i]];
+    it.opts.forEach(o=>{tot[o.a]++;if(o===picked)hit[o.a]++;});
+  });
+  const v={};
+  AXK.forEach(a=>{
+    const p=tot[a]?hit[a]/tot[a]:0.5;
+    v[a]=p*2-1;
+  });
+  return resultFromV(v);
+}
+
+/* 置信＝偏离中点的程度。因为可由 v 反推，分享链接里只需要带 v */
+function resultFromV(v){
+  const conf={};
+  AXK.forEach(a=>conf[a]=Math.min(1,Math.abs(v[a])*1.5));
+  const order=AXK.slice().sort((x,y)=>v[y]-v[x]);
+  let best=null,second=null;
+  TYPES.forEach(([t,st])=>{
+    let sc=4*v[st[0]]+3*v[st[1]]+2*v[st[2]]+1*v[st[3]];
+    const rest=AXK.filter(a=>!st.includes(a));
+    sc-=0.5*rest.reduce((s,a)=>s+v[a],0);
+    if(!best||sc>best.sc){second=best;best={t,sc};}
+    else if(!second||sc>second.sc){second={t,sc};}
+  });
+  return {v,conf,order,best,second};
+}
+
+function dist(a,stack){
+  const w={};AXK.forEach(x=>w[x]=0);
+  [1,0.75,0.5,0.25].forEach((val,i)=>w[stack[i]]=val);
+  let s=0;AXK.forEach(x=>{const d=a[x]-w[x];s+=d*d;});
+  return Math.sqrt(s);
+}
+
+function finish(){
+  try{ localStorage.removeItem(KEY); }catch(e){}
+  const R=compute();
+  renderResult(R);
+  setHash(R);
+}
+
+function renderResult(R){
+  $("s-quiz").classList.add("hide");
+  $("s-cover").classList.add("hide");
+  $("s-result").classList.remove("hide");
+  window.scrollTo(0,0);
+
+  const T=R.best.t, st=TYPES.find(x=>x[0]===T)[1];
+  $("r-type").textContent=T;
+  $("r-line").textContent=st.map((a,i)=>
+    (["主导","辅助","第三","劣势"][i])+" "+a.toUpperCase()).join("　");
+  $("r-claim").textContent=TYPE_LINE[T]||"";
+
+  const gap=(R.best.sc-(R.second?R.second.sc:R.best.sc)).toFixed(2);
+  const near=gap<0.3;
+  $("r-conf").textContent = near
+    ? `你和 ${R.second.t} 的差距只有 ${gap}，在一个身位之内。别把这个字母看得太重——你可能同时是这两型。`
+    : `与第二接近的 ${R.second.t} 相差 ${gap}。这个判断比较稳。`;
+
+  // 功能序 + 条形
+  const mine=R.order.slice(0,4).map(a=>a.toUpperCase()).join(" → ");
+  const canon=st.map(a=>a.toUpperCase()).join(" → ");
+  $("r-stack").innerHTML=
+    "<b>你的序</b>（按八轴得分排）："+mine+"<br>"+
+    "<b>规范序</b>（"+T+" 的理论栈）："+canon+"<br>"+
+    "<span style=\"color:var(--mute)\">两者对不上是正常的——你测出来的「哪几根用得最顺」，和理论上「这一型该有的顺序」不是同一件事。第三、第四位越接近零，那两根越不可靠。</span>";
+  $("r-meters").innerHTML=AXK.slice().sort((a,b)=>R.v[b]-R.v[a]).map(a=>{
+    const val=R.v[a], c=R.conf[a];
+    const w=Math.round(Math.abs(val)*100);
+    const low=c<0.5;
+    return `<div class="m">
+      <div class="lbl"><b>${a.toUpperCase()}</b>
+        ${low?"<span style='color:var(--mute)'>低置信</span>":"<span>"+val.toFixed(2)+"</span>"}
+        <span style="flex:1"></span><span style="color:var(--mute)">${AXES.find(x=>x[0]===a)[2]}</span></div>
+      <div class="mbar${low?" low":""}"><i style="left:${val<0?50-w/2:50}%;width:${w/2}%"></i></div>
+    </div>`;
+  }).join("");
+
+  // 角色 × 面：先把每个人的最佳面挑出来，再按距离排人
+  const byChar={};
+  FACES.forEach(fa=>{
+    const d=dist(R.v,fa.s);
+    if(!byChar[fa.n]||d<byChar[fa.n].d) byChar[fa.n]={fa,d};
+  });
+  const ranked=Object.values(byChar).sort((a,b)=>a.d-b.d).slice(0,3);
+  $("r-chars").innerHTML=ranked.map(({fa},i)=>{
+    const shared=fa.s.filter(a=>st.slice(0,2).includes(a));
+    const others=FACES.filter(x=>x.n===fa.n&&x.f!==fa.f).map(x=>x.f+"（"+x.t+"）").join("、");
+    const lab=["最像","其次","再次"][i]||"还有";
+    return `<div class="chr">
+      <h4>${lab}：${fa.n} · ${fa.f}</h4>
+      <div class="t">${fa.t}　·　功能序 ${(fa.rp||fa.s).map(a=>a.toUpperCase()).join(" → ")}</div>
+      ${fa.t!==T?`<p class="mini" style="color:var(--mute)">这一面是 ${fa.t}，你是 ${T}——不是同一型，但八轴距离最接近。</p>`:""}
+      <p class="mini">${fa.d}</p>
+      <blockquote>${fa.ev}</blockquote>
+      <p class="mini"><b>你们共用：</b>${shared.length?shared.map(a=>a.toUpperCase()).join("、"):"没有共用的一线功能"}</p>
+      <p class="mini"><b>分歧：</b>${fa.no}</p>
+      ${others?`<p class="mini" style="color:var(--mute)">他另有：${others}——那不在你这一档里。</p>`:""}
+    </div>`;
+  }).join("");
+
+  // 卡四
+  $("r-world").textContent=WORLD[st[0]]||"";
+
+  // 卡五
+  $("r-raw").innerHTML=AXK.map(a=>
+    `${a.toUpperCase()} <span style="color:var(--mute)">${R.v[a].toFixed(2)}（信 ${R.conf[a].toFixed(2)}）</span>`
+  ).join("　·　");
+}
+
+/* ══════════ 分享 ══════════ */
+function setHash(R){
+  /* 定长两位十六进制：0..255 映射 -1..1，永远两位，不会因为 +1 变成三位 */
+  const code=AXK.map(a=>Math.round((R.v[a]+1)*127.5).toString(16).padStart(2,"0")).join("");
+  try{localStorage.setItem("heijiu_result_mbti",code);}catch(e){}
+  try{history.replaceState(null,"","#r="+code);}catch(e){location.hash="r="+code;}
+}
+function readHash(){
+  const m=location.hash.match(/r=([0-9a-f]{16})/i);
+  if(!m)return null;
+  const v={};let i=0;
+  AXK.forEach(a=>{v[a]=parseInt(m[1].substr(i,2),16)/127.5-1;i+=2;});
+  return v;
+}
+/* 从交叉测验跳进来时，另一半（九型）的码挂在 hash 上（#e=…）。
+   本页算完会把自己的 hash 改写成 #r=…，所以要在载入时先抄下来。*/
+const CARRY_E=(location.hash.match(/e=([0-9a-f]{24})/i)||[])[1]||"";
+function goCrossM(){
+  let c=(location.hash.match(/r=([0-9a-f]{16})/i)||[])[1];
+  if(!c){try{c=localStorage.getItem("heijiu_result_mbti");}catch(e){}}
+  if(!c)return;
+  /* 两半都齐就直接给 #x=：交叉页一次渲染完，也不怕本地存储被清掉 */
+  location.href="cross.html#"+(CARRY_E?("x="+c+CARRY_E):("m="+c));
+}
+function copyResult(){
+  const t=$("r-type").textContent;
+  const txt="我在《黑柩·你先看什么》里是 "+t+"。"+location.href;
+  const done=()=>{$("r-copy").textContent="已复制 ✓";};
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(done,()=>{window.prompt("手动复制：",txt);});
+  }else{window.prompt("手动复制：",txt);}
+}
+(function init(){
+  const v=readHash();
+  if(v){ /* 分享页优先，不提示续答 */ }
+  else {
+    const sv=loadSave();
+    if(sv && sv.i>0 && sv.a && Object.keys(sv.a).length>0){
+      $("resume").classList.remove("hide");
+      $("resume-txt").textContent="上次答到第 "+(sv.i+1)+" 题，共 "+ITEMS.length+" 题。接着答，或者重新开始。";
+    }
+    const n=$("ua-note");
+    if(isTencentInApp()){
+      n.classList.remove("hide");
+      n.innerHTML="<b>你现在可能是在 QQ 或微信里打开这一页。</b>这类内置浏览器有时会在清理缓存或退出登录时，把答题进度一起清掉。想稳一点，请点右上角「在浏览器中打开」；或者一口气做完——三十二题大致七八分钟。";
+    } else if(!STORE_OK){
+      n.classList.remove("hide");
+      n.textContent="这个浏览器不允许本地存储，所以中途离开就接不上了。建议一口气做完。";
+    }
+  }
+  if(!v)return;
+  renderResult(resultFromV(v));
+  const b=$("r-shared");
+  if(b){b.classList.remove("hide");b.textContent="这是别人分享的结果。想自己测一次，按最下面的「重做一次」。";}
+})();
+</script>
+</body>
+</html>
