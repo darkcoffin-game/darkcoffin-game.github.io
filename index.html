@@ -78,6 +78,7 @@ h1{margin:0;font-size:clamp(26px,7vw,44px);letter-spacing:.22em;font-weight:400}
   border-top:1px dotted var(--rule)}
 .order li:first-child{border-top:0}
 .order .n{display:inline-block;width:1.7em;color:var(--faint)}
+.rel .lane{margin:18px 0 6px;font-size:clamp(12px,3.1vw,13.5px);color:var(--ink2);letter-spacing:.12em}
 
 /* ── 页底 ── */
 footer{margin:32px 0 0;border-top:1px solid var(--rule);padding-top:16px;text-align:center;
@@ -140,9 +141,9 @@ body[data-layout="desktop"] .wrap{max-width:1120px;padding:0 28px}
       <a class="card c-steel" href="ideology.html">
         <div class="idx">测试 01</div>
         <h2>意识形态 · 立场测验</h2>
-        <p class="one">七十道题，八个轴，三十五个名目。量的是你在这条政治光谱上的位置，不是对错。</p>
-        <ul class="stats"><li>70 问</li><li>8 轴 · 35 个名目</li><li>约 15 分钟</li></ul>
-        <p class="note">独立的一份，与下面两份认知测验互不影响，可以单独测、单独分享。</p>
+        <p class="one">一百二十二道题，八个轴、五组议题、八十二个名目。量的是你在这条政治光谱上的位置，不是对错。</p>
+        <ul class="stats"><li>122 问</li><li>8 轴 ＋ 5 组议题</li><li>82 个名目</li><li>约 25 分钟</li></ul>
+        <p class="note">独立的一份，与下面三份认知测验互不影响。名目是「最近的落点」，不是身份——离得近的几个会一起列出来。分享链接自带完整结果。</p>
         <span class="go">开始测验 →</span>
       </a>
 
@@ -183,7 +184,7 @@ body[data-layout="desktop"] .wrap{max-width:1120px;padding:0 28px}
       <h2>戡乱政府 · 用印五日</h2>
       <p class="one">你是戡乱政府第四办事口掌印的人。五天，三十份材料，一枚章。</p>
       <p class="feat">短小精悍，小有回味</p>
-      <ul class="stats"><li data-size="yongyin">25 KB</li><li>3–5 分钟</li><li>6 个结局</li></ul>
+      <ul class="stats"><li data-size="yongyin">28 KB</li><li>3–5 分钟</li><li>6 个结局</li></ul>
       <p class="note">含行政暴力与处刑描写。只做一件事：用印。进度不保存，刷新即重来。</p>
       <span class="go">开始用印 →</span>
     </a>
@@ -193,7 +194,7 @@ body[data-layout="desktop"] .wrap{max-width:1120px;padding:0 28px}
       <h2>命途转盘 · 北沙 · 白色恐怖</h2>
       <p class="one">你是北沙宪兵队里的一名宪兵，从入城那天到清场之后，一整年。</p>
       <p class="feat">体验较长，故事严肃</p>
-      <ul class="stats"><li data-size="beisha">553 KB</li><li>约 40–60 分钟</li><li>148 件事件 · 45 个结局</li><li>两个身份可玩</li></ul>
+      <ul class="stats"><li data-size="beisha">559 KB</li><li>约 40–60 分钟</li><li>148 件事件 · 45 个结局</li><li>两个身份可玩</li></ul>
       <p class="note">篇幅最长，建议留出整块时间。含暴力与政治迫害描写。</p>
       <span class="go">进入转盘 →</span>
     </a>
@@ -203,7 +204,7 @@ body[data-layout="desktop"] .wrap{max-width:1120px;padding:0 28px}
       <h2>和平会议 · 七日</h2>
       <p class="one">中分山天寨洋馆，战后五年四月，一场开七天的会议——你是听差。</p>
       <p class="feat">简单模拟，可供试手</p>
-      <ul class="stats"><li data-size="qiri">46 KB</li><li>约 10 分钟</li><li>北沙 · 外传</li></ul>
+      <ul class="stats"><li data-size="qiri">49 KB</li><li>约 10 分钟</li><li>北沙 · 外传</li></ul>
       <p class="note">体量最小的一件，适合先拿它熟悉这套纸墨界面。</p>
       <span class="go">入席听差 →</span>
     </a>
@@ -213,7 +214,7 @@ body[data-layout="desktop"] .wrap{max-width:1120px;padding:0 28px}
       <h2>命途转盘 · 启示录教团国</h2>
       <p class="one">在教团国里过完一生：从入学到入土，十二签一轮，命途之轮转一生。</p>
       <p class="feat">人生之旅，仅供参考</p>
-      <ul class="stats"><li data-size="jiaotuan">314 KB</li><li>十二签一轮</li><li>卷二 · 教团国</li></ul>
+      <ul class="stats"><li data-size="jiaotuan">320 KB</li><li>十二签一轮</li><li>卷二 · 教团国</li></ul>
       <p class="note">命途转盘系列的早期版本（2026-10-10），参数未经与《北沙》同等校验，仅供参考。</p>
       <span class="go">转这一生 →</span>
     </a>
@@ -237,9 +238,9 @@ body[data-layout="desktop"] .wrap{max-width:1120px;padding:0 28px}
     </div>
 
   <section class="rel">
-    <h2>四件的关系，以及先玩哪个</h2>
-    <p>四件的底子是同一份设定集，但<b>位置不同</b>：有的让你坐在桌子后面，有的让你站在队伍里，
-       有的让你只是端茶的那个人。</p>
+    <h2>八件东西的关系，以及从哪开始</h2>
+    <p>八件的底子都是同一份设定集，但<b>位置不同</b>：四件游戏把你放进某个人身上，过一段别人的日子；
+       四份测验反过来，把你自己的立场与性格拎出来，放到这个世界里量一量。</p>
     <dl>
       <dt><b>命途转盘</b>（北沙 · 教团国）</dt>
       <dd>一个系列，同一套「命途之轮十二签 · 一命」的骨架：一局就是一生。
@@ -248,14 +249,29 @@ body[data-layout="desktop"] .wrap{max-width:1120px;padding:0 28px}
       <dd>《北沙》的外传：同一片北沙、同一个月份，换一个位置——你是会上的听差。</dd>
       <dt><b>戡乱政府 · 用印五日</b></dt>
       <dd>独立小件，取材于同一段时期的北沙。全作只有一个动词：用印。</dd>
+      <dt><b>意识形态 · 立场测验</b></dt>
+      <dd>一百二十二问，量你在八根轴上的位置，再落到八十二个名目里最近的那一个。
+          与下面三份互不影响，可以单独测、单独分享。</dd>
+      <dt><b>MBTI · 九型 · 交叉</b></dt>
+      <dd>两份各三十二问的认知测验：MBTI 说你「先看什么」，九型说你「在怕什么」；
+          交叉再把两半拼成一张 16 × 9 的表，给出这个世界里对应的角色 · 面。</dd>
     </dl>
-    <p>如果不知道从哪开始，建议按这个顺序：</p>
+    <p class="lane">想玩：由轻到重</p>
     <ol class="order">
       <li><span class="n">一</span>《和平会议 · 七日》——十分钟，先熟悉这套纸墨</li>
       <li><span class="n">二</span>《用印五日》——五分钟，最短，也最容易记住</li>
       <li><span class="n">三</span>《命途转盘 · 北沙》——正餐，留出一小时</li>
       <li><span class="n">四</span>《命途转盘 · 启示录教团国》——早期版本，当参考看</li>
     </ol>
+    <p class="lane">想测：先做两份认知，再进交叉</p>
+    <ol class="order">
+      <li><span class="n">一</span>《意识形态 · 立场测验》——独立的一份，随时可做</li>
+      <li><span class="n">二</span>《MBTI》——三十二问，先定你在十六型里的位置</li>
+      <li><span class="n">三</span>《九型人格》——三十二问，看动机与恐惧</li>
+      <li><span class="n">四</span>《交叉》——把两半拼起来，看这个世界里最像谁</li>
+    </ol>
+    <p>两条路互不相干：只想玩就不必测，只想测也不必玩。测验的结果链接可以直接发给别人，
+       对方打开就能看到你的结果，不用重做。</p>
   </section>
 
   <footer>
