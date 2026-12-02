@@ -89,7 +89,10 @@ select{font-family:inherit;font-size:15px;padding:8px 10px;border:1px solid var(
         <div class="lab mini" style="color:var(--mute);letter-spacing:2px;margin-bottom:6px">MBTI</div>
         <select id="sel-m"></select>
         <div class="lab mini" style="color:var(--mute);letter-spacing:2px;margin:12px 0 6px">九型人格</div>
-        <select id="sel-e"></select>
+        <select id="sel-e" onchange="fillWings()"></select>
+        <div class="lab mini" style="color:var(--mute);letter-spacing:2px;margin:12px 0 6px">侧翼</div>
+        <select id="sel-ew"></select>
+        <p class="mini" style="color:var(--mute);margin-top:6px">不知道自己偏哪边就选「翼不明显」——测验本身也是这么处理的：差不到 0.2 就不给翼。</p>
         <div class="btns"><button class="main" onclick="useManual()">看组合 →</button></div>
       </div>
     </div>
@@ -249,9 +252,9 @@ function decE(code){
   const top=arr[0].n;
   const wlN=(top===1?9:top-1), wrN=(top===9?1:top+1);
   const wl=v["n"+wlN]||0, wr=v["n"+wrN]||0;
-  /* 与九型测验同一把尺：差不到 0.4 就不定翼 */
+  /* 与九型测验同一把尺：差不到 0.2 就不定翼 */
   let wing=null;
-  if(Math.abs(wl-wr)>=0.4) wing = wl>wr ? wlN : wrN;
+  if(Math.abs(wl-wr)>=0.195) wing = wl>wr ? wlN : wrN;
   const inst=["sp","so","sx"].map(k=>({k,s:v[k]})).sort((a,b)=>b.s-a.s)[0].k;
   return {v,top,wing,wlN,wl,wrN,wr,inst,second:arr[1].n};
 }
@@ -261,7 +264,8 @@ function render(m,e){
   $("s-miss").classList.add("hide");$("s-result").classList.remove("hide");window.scrollTo(0,0);
   const einfo=EN.find(x=>x[0]===e.top);
   const wname = e.wing ? (e.top+"w"+e.wing) : (e.top+" 型 · 翼不明显");
-  const wline = `两个翼的分：${e.top}w${e.wlN} ${e.wl.toFixed(2)}｜${e.top}w${e.wrN} ${e.wr.toFixed(2)}（相差 ${Math.abs(e.wl-e.wr).toFixed(2)}）。翼是推出来的，差不到 0.4 就不定。`;
+  const wline = `两个翼的分：${e.top}w${e.wlN} ${e.wl.toFixed(2)}｜${e.top}w${e.wrN} ${e.wr.toFixed(2)}（相差 ${Math.abs(e.wl-e.wr).toFixed(2)}）。`
+    + (e.wing ? "过了 0.2 的线，所以给翼。" : "不到 0.2，所以不定翼——两边几乎一样高。");
   $("r-m").textContent=m.t;
   $("r-m-line").textContent="其次 "+m.second;
   $("r-e").textContent=wname;
@@ -282,8 +286,17 @@ function render(m,e){
   const exact=JOINT.filter(x=>x.m===m.t&&x.e===e.top);
   let pick=null,how="";
   if(exact.length){
-    pick=exact.find(x=>x.w===e.wing)||exact[0];
-    how="他的 MBTI 判为 "+pick.m+"，九型判为 "+pick.e+"w"+pick.w+"——两条都对上。";
+    if(e.wing){
+      pick=exact.find(x=>x.w===e.wing)||exact[0];
+      how="他的 MBTI 判为 "+pick.m+"，九型判为 "+pick.e+"w"+pick.w+"——两条都对上。";
+    }else{
+      /* 翼不明显：先按分高的那一侧取默认，再说明两边都成立 */
+      const hi=(e.wl>=e.wr)?e.wlN:e.wrN, lo=(e.wl>=e.wr)?e.wrN:e.wlN;
+      pick=exact.find(x=>x.w===hi)||exact.find(x=>x.w===lo)||exact[0];
+      how="他的 MBTI 判为 "+pick.m+"，九型判为 "+pick.e+"w"+pick.w+"。"
+        +"你的翼不明显（"+e.top+"w"+e.wlN+" "+e.wl.toFixed(2)+"｜"+e.top+"w"+e.wrN+" "+e.wr.toFixed(2)+"），"
+        +"这里按分高的那一侧取了 "+e.top+"w"+hi+"；换成 "+e.top+"w"+lo+" 也说得通。";
+    }
   } else {
     const mOnly=JOINT.filter(x=>x.m===m.t);
     if(mOnly.length){
@@ -341,10 +354,25 @@ function clearBoth(){
   try{localStorage.removeItem("heijiu_result_mbti");localStorage.removeItem("heijiu_result_ennea");}catch(e){}
   location.href=location.pathname;
 }
+function fillWings(){
+  const s=$("sel-ew"); if(!s) return;
+  const t=+$("sel-e").value;
+  const l=(t===1?9:t-1), r=(t===9?1:t+1);
+  s.innerHTML="";
+  [[ "", "翼不明显" ],
+   [ String(l), t+"w"+l+"（偏 "+l+" 号）" ],
+   [ String(r), t+"w"+r+"（偏 "+r+" 号）" ]].forEach(function(pair){
+    const o=document.createElement("option");
+    o.value=pair[0]; o.textContent=pair[1]; s.appendChild(o);
+  });
+}
 function toggleManual(){$("manual").classList.remove("hide");}
 function useManual(){
   const mt=$("sel-m").value, et=+$("sel-e").value;
+  const ewSel=$("sel-ew"); const ew=ewSel&&ewSel.value?+ewSel.value:0;
   const v={};EAXK.forEach(a=>v[a]=0);v["n"+et]=1;
+  /* 选了翼，就把那一侧的相邻型抬到 0.55：与另一侧相差 0.55，远过 0.2 的线 */
+  if(ew && ew!==et) v["n"+ew]=0.55;
   const ec=EAXK.map(a=>Math.round((v[a]+1)*127.5).toString(16).padStart(2,"0")).join("");
   const e=decE(ec);
   const mv={};MAXK.forEach(a=>mv[a]=0);
@@ -352,12 +380,14 @@ function useManual(){
   [1,0.85,0.7,0.55].forEach((val,i)=>mv[st[i]]=val);
   const mc=MAXK.map(a=>Math.round((mv[a]+1)*127.5).toString(16).padStart(2,"0")).join("");
   const m=decM(mc);
-  setX(mc,ec);saveHalf(mc,ec);
+  try{history.replaceState(null,"","#x="+mc+ec);}catch(err){}
+  saveHalf(mc,ec);
   render(m,e);
 }
 (function init(){
   TYPES.forEach(t=>{const o=document.createElement("option");o.value=t[0];o.textContent=t[0];$("sel-m").appendChild(o);});
   EN.forEach(x=>{const o=document.createElement("option");o.value=x[0];o.textContent=x[1];$("sel-e").appendChild(o);});
+  fillWings();
   let {mc,ec}=readHash();
   const st=readStore();
   if(!mc&&st.mc) mc=st.mc;

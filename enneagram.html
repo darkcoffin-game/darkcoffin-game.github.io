@@ -580,9 +580,9 @@ function resultFromV(v){
   const r=types.find(x=>x.n===(top.n===9?1:top.n+1));
   const wlN=(top.n===1?9:top.n-1), wrN=(top.n===9?1:top.n+1);
   const wl=v["n"+wlN]||0, wr=v["n"+wrN]||0;
-  /* 0.4：低于这个差值，只给「翼不明显」，并把两个数一起报出来 */
+  /* 0.2：低于这个差值，只给「翼不明显」，并把两个数一起报出来 */
   let wing=null;
-  if(Math.abs(wl-wr)>=0.4) wing = wl>wr ? wlN : wrN;
+  if(Math.abs(wl-wr)>=0.195) wing = wl>wr ? wlN : wrN;
   const inst=["sp","so","sx"].map(k=>({k,s:v[k]})).sort((a,b)=>b.s-a.s);
   return {v,conf,types,top,wing,wlN,wl,wrN,wr,inst};
 }
@@ -595,7 +595,7 @@ function renderResult(R){
   const wingName = R.wing ? `${R.top.n}w${R.wing}` : `${R.top.n} 型 · 翼不明显`;
   const wnote = R.wing
     ? `两个翼的分：${R.top.n}w${R.wlN} ${R.wl.toFixed(2)}｜${R.top.n}w${R.wrN} ${R.wr.toFixed(2)}。差 ${Math.abs(R.wl-R.wr).toFixed(2)}，过线了。`
-    : `两个翼的分：${R.top.n}w${R.wlN} ${R.wl.toFixed(2)}｜${R.top.n}w${R.wrN} ${R.wr.toFixed(2)}。相差 ${Math.abs(R.wl-R.wr).toFixed(2)}，不到 0.4——<b>翼是靠相邻两型的相对高低推出来的，不到这个差就不可靠</b>，所以这里不给你定翼。`;
+    : `两个翼的分：${R.top.n}w${R.wlN} ${R.wl.toFixed(2)}｜${R.top.n}w${R.wrN} ${R.wr.toFixed(2)}。相差 ${Math.abs(R.wl-R.wr).toFixed(2)}，不到 0.2——<b>两边几乎一样高，定哪边都在勉强</b>，所以这里不给你定翼。`;
   $("r-type").textContent=wingName;
   $("r-line").textContent=`${tinfo[1]} ${tinfo[2]}　·　${tinfo[3]} / ${tinfo[4]}`;
   $("r-claim").textContent=`核心恐惧：${tinfo[5]}。${tinfo[6]}。`;
