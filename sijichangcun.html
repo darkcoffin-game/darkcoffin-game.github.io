@@ -1,0 +1,1674 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e9e6df">
+<title>四季常村 · 红砖墙</title>
+<style>
+:root{--paper:#e9e6df;--bg:#f3f1ea;--ink:#141312;--ink2:#4a4640;
+  --red:#9c1f1f;--line:#c9c3b6;--rule:rgba(20,19,18,.055);--ok:#3f6b46;--bad:#8a3b2e}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);
+  font-family:"Songti SC","SimSun","Source Han Serif SC","Noto Serif CJK SC",serif;
+  font-size:15px;line-height:1.85;letter-spacing:.02em;min-height:100dvh}
+#app{max-width:560px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;
+  background:repeating-linear-gradient(0deg,var(--rule) 0 1px,transparent 1px 26px),var(--bg)}
+header{padding:9px 14px 7px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;
+  background:linear-gradient(#f3f1ea,#f3f1eaf3);backdrop-filter:blur(3px)}
+.hrow{display:flex;align-items:center;gap:10px}
+.mark{font-size:11px;line-height:1.15;letter-spacing:.1em;color:var(--red);border:1px solid var(--red);
+  padding:4px 5px;border-radius:2px;flex:0 0 auto;text-align:center}
+#where{font-size:13px;letter-spacing:.06em;flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#who{font-size:11px;color:var(--ink2);flex:0 0 auto}
+.stats{display:flex;gap:10px;padding-top:6px;font-size:11px;letter-spacing:.05em;color:var(--ink2);flex-wrap:wrap}
+.stats b{font-weight:400;color:var(--ink)}
+.stats .warn b{color:var(--red)}
+main{flex:1 1 auto;padding:0 0 18px}
+
+#cover{padding:26px 22px 18px;text-align:center}
+#cover h1{margin:0;font-size:30px;letter-spacing:.16em;font-weight:400;text-indent:.16em}
+#cover .sub{margin-top:8px;font-size:12px;letter-spacing:.16em;color:var(--ink2)}
+#cover .seal{margin:14px auto 0;width:56px;height:56px;border:2px solid var(--red);color:var(--red);
+  border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:13px;line-height:1.15;
+  letter-spacing:.06em;transform:rotate(-4deg);opacity:.84;padding:4px}
+#cover .note{margin:16px auto 0;max-width:336px;text-align:left;font-size:13px;line-height:1.95;color:var(--ink2)}
+#cover .note b{color:var(--ink);font-weight:400}
+
+.btnrow{padding:14px 20px 0;display:flex;gap:10px;flex-wrap:wrap}
+button{font-family:inherit;font-size:15px;letter-spacing:.12em;cursor:pointer;border-radius:2px;
+  border:1px solid var(--line);background:#f3f1ea;color:var(--ink);min-height:50px;padding:0 16px;
+  transition:background .12s,transform .08s}
+button:active{transform:translateY(1px) scale(.99);background:#e6e2d8}
+button.main{flex:1 1 auto;border-color:var(--red);color:var(--red);background:#f0e6e3}
+button.ghost{flex:0 0 auto;color:var(--ink2);font-size:13px}
+
+#mapwrap{padding:8px 14px 0}
+#map{width:100%;height:auto;display:block;overflow:visible}
+.cap{display:flex;justify-content:space-between;align-items:baseline;padding:0 2px 6px;font-size:10px;
+  letter-spacing:.16em;color:#8b8477;border-bottom:1px solid var(--line)}
+.road{stroke:#b9b2a3;stroke-width:3;stroke-linecap:round;fill:none}
+.node{fill:#f3f1ea;stroke:var(--ink2);stroke-width:1.1}
+.node.on{fill:var(--red);stroke:var(--red)}
+.ring{fill:none;stroke:var(--red);stroke-width:1;opacity:.55}
+.lbl{font-size:12px;fill:var(--ink);letter-spacing:.04em;
+  font-family:"Songti SC","SimSun","Source Han Serif SC",serif}
+.lbl.on{fill:var(--red)}
+.tick{font-size:9.5px;fill:#8b8477;letter-spacing:.1em}
+
+.sect{padding:6px 20px 0}
+.place{font-size:11px;letter-spacing:.2em;color:var(--red);margin:14px 0 2px}
+.body p{margin:0 0 12px}
+.body p.doc{font-size:12.5px;color:var(--ink2);border-left:2px solid var(--line);padding:2px 0 2px 11px}
+.body p.fact{font-size:12px;color:#8b8477;border-top:1px dotted var(--line);padding-top:9px;margin-top:2px}
+.opts{padding:4px 20px 0}
+.opt{display:block;width:100%;text-align:left;margin-bottom:9px;padding:13px 15px;line-height:1.7;
+  font-size:14.5px;min-height:52px;background:#f5f3ec}
+.opt:active{background:#eee9de}
+.opt .sk{display:block;font-size:10.5px;letter-spacing:.1em;color:#8b8477;margin-top:5px}
+
+.roll{padding:18px 20px 0;text-align:center}
+.roll .no{font-size:11px;letter-spacing:.24em;color:var(--ink2)}
+.roll .d{font-size:56px;line-height:1.1;color:var(--red);font-variant-numeric:tabular-nums}
+.roll .g{font-size:15px;letter-spacing:.2em;margin-top:2px}
+.roll .g.ok{color:var(--ok)}
+.roll .g.no{color:var(--bad)}
+.roll .meta{font-size:11.5px;color:#8b8477;margin-top:7px;letter-spacing:.08em}
+.roll .ups{font-size:12.5px;color:var(--ok);margin-top:5px}
+
+.out{background:#efeade;border:1px solid var(--line);border-radius:2px;padding:12px 15px;margin-top:6px}
+.out .h{font-size:10.5px;letter-spacing:.2em;color:var(--ink2);margin-bottom:7px}
+.foot{padding:16px 20px 22px;font-size:11px;color:#8b8477;letter-spacing:.06em;text-align:center;line-height:1.9}
+
+.foe{border:1px solid var(--line);border-radius:2px;padding:9px 13px;background:#f5f3ec;margin-top:6px}
+.foe.dead{opacity:.45}
+.foe .nm{font-size:14px;letter-spacing:.06em}
+.foe .hp{font-size:12px;color:var(--ink2);letter-spacing:.05em;margin-top:3px}
+.foe .db{font-size:11px;color:var(--red);margin-top:3px}
+.line{font-size:13px;padding:5px 0;border-bottom:1px dotted var(--line)}
+.line:last-child{border-bottom:0}
+.line .k{color:var(--ink2);font-size:11px;letter-spacing:.1em;margin-right:8px}
+.line.ok{color:var(--ok)}
+.line.bad{color:var(--bad)}
+.act{display:block;width:100%;text-align:left;margin-bottom:8px;padding:12px 15px;font-size:14px;
+  min-height:50px;background:#f5f3ec}
+.act:active{background:#eee9de}
+.act .n{color:var(--red);font-size:11px;margin-right:7px}
+.act .sk{display:block;font-size:10.5px;letter-spacing:.1em;color:#8b8477;margin-top:4px}
+
+/* ── 悬浮「回到首页」：印泥红，与其它几页同一套 ── */
+.homebtn{position:fixed;top:12px;right:12px;z-index:20;display:inline-flex;
+  align-items:center;gap:6px;padding:5px 9px;font-family:inherit;
+  font-size:12px;letter-spacing:.16em;text-indent:.16em;line-height:1.3;
+  color:var(--red);background:rgba(244,242,236,.95);border:1.5px solid var(--red);border-radius:2px;
+  text-decoration:none;box-shadow:0 1px 6px rgba(0,0,0,.07);transition:background .12s,color .12s}
+.homebtn i{font-style:normal;font-size:14px;font-weight:600;letter-spacing:0;text-indent:0;color:var(--red)}
+.homebtn:hover{background:var(--redbg)}
+@media (max-width:560px){
+  .homebtn{top:10px;right:8px;padding:4px 7px;gap:0}
+  .homebtn span{display:none}
+  .homebtn i{font-size:15px}
+}
+.homebtn{touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;
+  -webkit-touch-callout:none}
+.homebtn.grabbing{cursor:grabbing;opacity:.86}
+
+/* ── 存档提示 ── */
+.resumebox{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 14px;
+  padding:11px 14px;font-size:13.5px;background:var(--paper2);
+  border:1px solid var(--rule);border-left:4px solid var(--red);border-radius:2px}
+.resumebox b{font-weight:600;letter-spacing:.06em}
+.resumebox span{color:var(--dim)}
+
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="hrow">
+      <div class="mark">四季<br>常村</div>
+      <div id="where"></div>
+      <div id="who"></div>
+    </div>
+    <div class="stats" id="stats"></div>
+  </header>
+  <main id="main"></main>
+</div>
+
+<script>
+"use strict";
+
+/* ══════════ 本机存档 ══════════
+   每到一个场景写一次 localStorage；下次打开问一句「继续上次」。只存 G（纯数据）。 */
+var SAVE_KEY = "heijiu_save_sijichangcun", SAVE_VER = 1;
+function saveProgress() {
+  try {
+    if (!G) return;
+    var B = BEATS[G.beat];
+    localStorage.setItem(SAVE_KEY, JSON.stringify({
+      v: SAVE_VER, t: Date.now(), where: B ? B.where : "结算", g: G }));
+  } catch (e) {}
+}
+function resumeGame() {
+  var s = loadProgress();
+  if (!s) return;
+  G = s.g;
+  renderBeat();
+}
+
+function _esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+function loadProgress() {
+  try {
+    var raw = localStorage.getItem(SAVE_KEY);
+    if (!raw) return null;
+    var s = JSON.parse(raw);
+    if (!s || s.v !== SAVE_VER || !s.g) return null;
+    return s;
+  } catch (e) { return null; }
+}
+function dropProgress() { try { localStorage.removeItem(SAVE_KEY); } catch (e) {} }
+function _savebar(after) {
+  var s = loadProgress();
+  if (!s) return;
+  var box = el("div", "resumebox");
+  box.innerHTML = "<b>上次那一局还没走完</b><span>" + _esc(s.where || "") + "</span>" +
+    '<button type="button" class="main">继续上次</button>' +
+    '<button type="button" class="ghost">从头开始</button>';
+  var bs = box.querySelectorAll("button");
+  bs[0].onclick = function () { resumeGame(); };
+  bs[1].onclick = function () { dropProgress(); box.remove(); };
+  after.insertBefore(box, after.firstChild);
+}
+
+
+/* ==================================================================
+   规则层（黑柩 TRPG · 2026版）
+   技能基准 50；成长按骰出的点数；70/80/90 三段递减；90 封顶
+   ================================================================== */
+var RULES = {
+  base:50, cap:90,
+  growth:function(r){
+    if (r >= 11 && r <= 30) return 1;
+    if (r >= 6 && r <= 10) return 3;
+    if (r >= 2 && r <= 5) return 5;
+    if (r === 1) return 5;
+    return 0;
+  },
+  /* 熟练越高，同样的成功程度加点越少（作者 2026-12-08 要求） */
+  slow:function(total, g){
+    if (g <= 0) return 0;
+    if (total >= 90) return 0;          /* 封顶；非人化另论，本作不做 */
+    if (total >= 80) return Math.ceil(g / 3);
+    if (total >= 70) return Math.ceil(g / 2);
+    return g;
+  },
+  grade:function(r, s){
+    if (r <= 5 && r <= s) return {t:"大成功", ok:true, crit:true};
+    if (r <= Math.floor(s / 5)) return {t:"极难成功", ok:true};
+    if (r <= Math.floor(s / 2)) return {t:"困难成功", ok:true};
+    if (r <= s) return {t:"常规成功", ok:true};
+    if (r >= 96) return {t:"大失败", ok:false, fumble:true};
+    return {t:"失败", ok:false};
+  },
+  DIFF:{"简单":20, "普通":0, "困难":-20, "极难":-40}
+};
+
+/* 对抗判定（黑柩·战斗规则 4）：
+   成功等级更高者胜；同等级时，骰出的点数更大者胜。 */
+var RANK = {"大成功":4, "极难成功":3, "困难成功":2, "常规成功":1, "失败":0, "大失败":0};
+function contest(aRoll, aSkill, bRoll, bSkill){
+  var A = RULES.grade(aRoll, aSkill), B = RULES.grade(bRoll, bSkill);
+  var ar = RANK[A.t], br = RANK[B.t];
+  if (ar > br) return {win:true,  A:A, B:B, why:"等级更高"};
+  if (ar < br) return {win:false, A:A, B:B, why:"等级更低"};
+  if (aRoll > bRoll) return {win:true,  A:A, B:B, why:"同级，点数更大"};
+  if (aRoll < bRoll) return {win:false, A:A, B:B, why:"同级，点数更小"};
+  return {win:false, A:A, B:B, why:"同级同点，防守方先"};
+}
+
+var PC = { dex:55,
+  skills:{潜行:50, 侦查:50, 聆听:50, 交际:50, 说服:50, 博物:50, 安保:50, 射击:50, 格斗:50, 医学:50} };
+
+/* ------------------------------------------------------------------
+   周目继承：熟练加成写进 localStorage，下一周目带进来
+   ------------------------------------------------------------------ */
+var CARRY_KEY = "heijiu_sjc_carry_v1";
+function loadCarry(){
+  try { var o = JSON.parse(localStorage.getItem(CARRY_KEY)); return (o && typeof o === "object") ? o : {}; }
+  catch(e){ return {}; }
+}
+function saveCarry(){
+  var o = {};
+  for (var k in G.skills){ if (G.skills[k].bonus > 0) o[k] = G.skills[k].bonus; }
+  try { localStorage.setItem(CARRY_KEY, JSON.stringify(o)); } catch(e){}
+}
+
+/* ==================================================================
+   地图（墙外 / 墙内 / 地下）
+   ================================================================== */
+var NODES = [
+  {id:"gate",  x:44,  y:44,  t:"村口"},
+  {id:"vil",   x:132, y:62,  t:"村委会"},
+  {id:"anc",   x:220, y:44,  t:"祠堂"},
+  {id:"wall",  x:152, y:104, t:"红砖墙",   anchor:"end"},
+  {id:"mkt",   x:80,  y:120, t:"村内市场", anchor:"end", sm:true},
+  {id:"club",  x:52,  y:172, t:"俱乐部"},
+  {id:"wh",    x:136, y:180, t:"大仓库"},
+  {id:"bunk",  x:222, y:170, t:"地堡"},
+  {id:"lab",   x:308, y:188, t:"实验室",   anchor:"end"}
+];
+var ROADS = [
+  [[44,52],[132,64]], [[132,64],[220,52]], [[220,52],[152,100]],
+ [[152,104],[80,122]], [[80,122],[52,170]],
+  [[52,172],[136,180]], [[136,180],[222,170]], [[222,170],[308,188]]
+];
+function drawMap(activeId){
+  var ns = "http://www.w3.org/2000/svg";
+  var svg = document.createElementNS(ns,"svg");
+  svg.setAttribute("id","map"); svg.setAttribute("viewBox","0 26 360 190");
+  svg.setAttribute("role","img"); svg.setAttribute("aria-label","四季常村示意图");
+  ROADS.forEach(function(r){
+    var p = document.createElementNS(ns,"polyline");
+    p.setAttribute("points", r.map(function(q){ return q[0]+","+q[1]; }).join(" "));
+    p.setAttribute("class","road"); svg.appendChild(p);
+  });
+  var ln = document.createElementNS(ns,"line");
+  ln.setAttribute("x1",14); ln.setAttribute("y1",136); ln.setAttribute("x2",346); ln.setAttribute("y2",136);
+  ln.setAttribute("stroke","#c9c3b6"); ln.setAttribute("stroke-dasharray","2 4"); svg.appendChild(ln);
+  var lab = document.createElementNS(ns,"text");
+  lab.setAttribute("x",14); lab.setAttribute("y",150); lab.setAttribute("class","tick");
+  lab.textContent = "地下"; svg.appendChild(lab);
+  var seen = G.visited || [];
+  NODES.forEach(function(n){
+    var on = (n.id === activeId);
+    var been = (on || seen.indexOf(n.id) >= 0);
+    if (!been){
+      var g0 = document.createElementNS(ns,"g");
+      g0.setAttribute("opacity",".3");
+      svg.appendChild(g0);
+      n._g = g0;
+    }
+    if (on){
+      var ring = document.createElementNS(ns,"circle");
+      ring.setAttribute("cx",n.x); ring.setAttribute("cy",n.y);
+      ring.setAttribute("r",9.5); ring.setAttribute("class","ring"); svg.appendChild(ring);
+    }
+    var host = n._g || svg;
+    var c = document.createElementNS(ns,"circle");
+    c.setAttribute("cx",n.x); c.setAttribute("cy",n.y);
+    c.setAttribute("r", on ? 4.4 : 3.2);
+    c.setAttribute("class","node" + (on ? " on" : "")); host.appendChild(c);
+    var t = document.createElementNS(ns,"text");
+    var a = n.anchor || "start";
+    t.setAttribute("x", n.x + (a === "end" ? -9 : 9));
+    t.setAttribute("y", n.y - 6);
+    t.setAttribute("text-anchor", a);
+    t.setAttribute("class","lbl" + (on ? " on" : "") + (n.sm ? " sm" : ""));
+    t.textContent = n.t; (n._g || svg).appendChild(t);
+  });
+  return svg;
+}
+
+/* ==================================================================
+   状态
+   ================================================================== */
+var G;
+function newGame(){
+  var carry = loadCarry();
+  G = { hp:10, hpmax:10, arm:1, san:10, sanmax:10, sus:0, visited:[], roomDone:0,
+        mag:8, magmax:8, reserve:0, ammo:8,
+        flags:{}, skills:{}, beat:0, dead:false, cause:null, evSeq:0, carry:carry,
+        lastNode:null, entry:null };
+  for (var k in PC.skills){
+    var c = Math.max(0, carry[k] || 0);
+    G.skills[k] = {base:PC.skills[k], bonus:c};
+  }
+}
+function has(f){ return !!G.flags[f]; }
+function put(f){ G.flags[f] = true; }
+function sk(n){ var s = G.skills[n]; return Math.min(RULES.cap, s.base + s.bonus); }
+function clamp(v,a,b){ return Math.max(a, Math.min(b, v)); }
+var $ = function(id){ return document.getElementById(id); };
+function el(tag, cls, txt){
+  var n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (txt != null) n.textContent = txt;
+  return n;
+}
+function setHead(a,b){ $("where").textContent = a || ""; $("who").textContent = b || ""; }
+function count(pfx){ var c=0; for (var k in G.flags){ if (k.indexOf(pfx)===0) c++; } return c; }
+
+/* SAN 低于一半 → 临时精神异常（规则：基础数值 3）
+   起疑过 50 → 村里有人跟着你，明面上的事都不好办 */
+function penalty(skill){
+  var v = 0, why = [];
+  if (G.san <= Math.floor(G.sanmax / 2)){ v -= 10; why.push("精神异常 −10"); }
+  /* 起疑只罚"还没发生"的事：地堡里的人已经在等你了（b5、b7） */
+  if (G.sus >= 30 && (skill === "安保" || skill === "潜行")){
+    v -= 10; why.push("他们已经在找你 −10");
+  }
+  return {v:v, why:why};
+}
+function target(o){
+  return clamp(sk(o.sk) + RULES.DIFF[o.dif] + penalty(o.sk).v, 5, 95);
+}
+
+function drawStats(){
+  var s = $("stats"); s.innerHTML = "";
+  [["HP", G.hp+"/"+G.hpmax, G.hp<=3],
+   ["SAN", G.san+"/"+G.sanmax + (G.san <= Math.floor(G.sanmax/2) ? " 异常" : ""), G.san<=Math.floor(G.sanmax/2)],
+   ["起疑", G.sus, G.sus>=50],
+   ["弹药", G.mag+"/"+G.magmax + (G.reserve ? " +"+G.reserve : ""), G.mag<=1 && !G.reserve],
+   ["报告", reportLines().length, false]
+  ].forEach(function(p){
+    var d = el("span", p[2] ? "warn" : null);
+    d.innerHTML = p[0] + " <b>" + p[1] + "</b>";
+    s.appendChild(d);
+  });
+}
+function mapBlock(id, right){
+  var d = el("div"); d.id = "mapwrap";
+  var cap = el("div","cap");
+  cap.appendChild(el("span", null, "四季常村 · 只画走过的地方"));
+  cap.appendChild(el("span", null, right || ""));
+  d.appendChild(cap); d.appendChild(drawMap(id));
+  return d;
+}
+
+/* ==================================================================
+   委任
+   ================================================================== */
+function renderBrief(){
+  setHead("北沙 · 光胜集团北沙总部", "");
+  $("stats").innerHTML = "";
+  var m = $("main"); m.innerHTML = "";
+  var c = el("div"); c.id = "cover";
+  c.appendChild(el("h1", null, "红砖墙"));
+  c.appendChild(el("div","sub","四季常村 · 幕一与幕二"));
+  var seal = el("div","seal"); seal.innerHTML = "四季<br>常村"; c.appendChild(seal);
+  var note = el("div","note");
+  note.innerHTML =
+    "唐晖把一份文件推到你面前。<br><br>" +
+    "「有个村子，」他说，「在卖人。」<br><br>" +
+    "「卖去当老婆、当佣人、当孩子领养。这是老生意，主顾是个外号叫「白面先生」的人，从战后四年就开始了。」" +
+    "「现在他们又多了一样：死人也不浪费，拆成原料，做成吃的，端上宴席。」<br><br>" +
+    "「光胜想接的就是这一段。」他说，「我派的不是你一个。前面回来的都说数对不上。」<br><br>" +
+    "「你去一趟，一天一夜。回来写报告。<br><br>" +
+    "<b>一局大约十到十五分钟。走到哪会自动记一步——中途关了，下次打开问你要不要接着走。</b>";
+  c.appendChild(note); m.appendChild(c);
+
+  var carry = loadCarry(), has = [];
+  for (var k in carry){ if (carry[k]) has.push(k + " +" + carry[k]); }
+  if (has.length){
+    var o = el("div","out");
+    o.appendChild(el("div","h","过往周目带来的熟练"));
+    var b = el("div","body");
+    b.appendChild(el("p", null, has.join("　")));
+    o.appendChild(b); m.appendChild(o);
+  }
+
+  var sect = el("div","sect");
+  sect.appendChild(el("div","place","你身上"));
+  var eq = el("div","body");
+  eq.appendChild(el("p", null, "一把手枪，弹匣里八发。一把折刀。光胜的工作证。一叠农资单据。"));
+  eq.appendChild(el("p", "doc", "八发就是八发。村里没有地方买，只能自己找——村委会的民兵柜、地堡边上那个大仓库，也许有。"));
+  sect.appendChild(eq);
+
+  sect.appendChild(el("div","place","你为什么来"));
+  var body = el("div","body");
+  body.appendChild(el("p", null, "同一趟路，三种立场。选一个——它决定你在村里能问什么、谁敢答你。"));
+  sect.appendChild(body); m.appendChild(sect);
+
+  _savebar(m);
+  var opts = el("div","opts");
+  [["一","代表光胜评估。买不买这个下游。","评估"],
+   ["二","替唐晖查账。村里报的「货损」对不上。","查账"],
+   ["三","私事。你要找的人，在这批「货」里。","私事"]
+  ].forEach(function(p){
+    var b = el("button","opt");
+    b.innerHTML = '<span class="n">' + p[0] + '</span>';
+    b.appendChild(document.createTextNode(p[1]));
+    b.onclick = function(){ G.cause = p[2]; put("cause." + p[2]); G.beat = 0; renderBeat(); };
+    opts.appendChild(b);
+  });
+  m.appendChild(opts);
+  m.appendChild(el("div","foot","素材出自第九季下·再聚原始记录。NPC 与数值为设计。"));
+}
+
+/* ==================================================================
+   场景
+   ================================================================== */
+var BEATS = [
+/* ---------- 幕一 · 墙外：穷、干净、老实 ---------- */
+{
+  id:"a1", node:"gate", where:"村口 · 岗哨",
+  text:[
+    "你从北沙新城区过来。车上装的是三号杂交水稻的种子、两袋肥料，还有一箱自热厨具。",
+    "村口新设了岗哨。两个人，一个拿簿子，一个抽烟。路边是收过一遍的田，土是干的。",
+    "没有集市，没有招牌，没有一家开门做生意的。房子都是土坯的，屋顶压着旧瓦。",
+    "拿簿子的人抬头，问：哪儿的。"
+  ],
+  opts:[
+    {t:"报名字，说自己是光胜农资的。", sk:"交际", dif:"普通",
+     ok:{sus:10, say:[
+      "他在簿子上找了一会儿，手指一路往下划，停在最后一行。",
+      "「光胜，农资。」他说，「进去了别乱走。天黑了别出门。」",
+      "他没有把你的名字写上去。"]},
+     no:{sus:25, say:[
+      "他从头翻到尾，又翻回来一遍。「没有你。」",
+      "抽烟的那个把烟摁灭了，过来看车牌。等了二十分钟，他们打了个电话，才放你进去。",
+      "你进去的时候，后面有个人一直看着你的车。"]}},
+    {t:"递烟，看那本簿子写的什么。", sk:"侦查", dif:"困难",
+     ok:{sus:10, know:["簿子"], say:[
+      "簿子摊在岗亭窗台上。名字用红笔勾，勾完的在后面写个「田」或「林」。",
+      "最后一栏是空的，只有一道横线。",
+      "这本簿子只记一件事：谁在村里，属于谁家的田。"]},
+     crit:{sus:5, know:["簿子","闸门"], say:[
+      "你不但看清了簿子，还看清了岗亭里那个铁盒——和路边每隔一段就有一个的那种，一模一样。",
+      "四个，间隔一样。这是能把整条路关起来的东西。",
+      "这个村子穷得很，但在路上花的钱不少。"]},
+     no:{sus:20, say:[
+      "你探头的动作太大。他把簿子合上，压在手肘下面，问你在看什么。",
+      "你说看车牌。他说车牌在后面。他记住了你的脸。"]}},
+    {t:"不进正门。把车停下，从公墓那边绕。", sk:"潜行", dif:"困难",
+     ok:{sus:20, know:["公墓"], say:[
+      "公墓在村西。坟不多，新土更少，只有一个坟是新的，碑上的字还没刻完。",
+      "你从那边走进村，绕开了岗哨。车还停在公路边。"]},
+     no:{hp:-1, sus:30, say:[
+      "公墓后面拴着一条狗。链子拖在地上的声音比狗叫先到。",
+      "你退回来，小腿被咬开一道口子。",
+      "岗哨那两个人朝这边看了一眼，没有过来——他们看见你从公墓那边出来了。"]}}
+  ]
+},
+{
+  id:"a2", node:"vil", where:"老旧村委会",
+  text:[
+    "村委会是一间平房，墙皮掉了一半，露出下面的土坯。屋里只有一张桌子、一台旧打印机。",
+    "墙上贴着村务公开栏：本月收支、互助组名单、三号稻试种面积、帮扶单位——光胜集团。",
+    "一个会计模样的人在打表格，头也不抬：「来做什么，待多久，车牌。」",
+    "里屋有一个铁皮柜，柜门上挂着锁，锁是新的。"
+  ],
+  opts:[
+    {t:"老实登记。顺便问两句村里的事。", sk:"交际", dif:"普通",
+     ok:{sus:5, say:[
+      "你报了，他一条一条填，填完把纸对折收进抽屉。",
+      "你问村里今年怎么样。他说：「托光胜的福，稻子好。」",
+      "你再问，他就只答「嗯」「还行」「都挺好」。",
+      "这间屋子里没有任何一句多余的闲话。"]},
+     no:{sus:15, say:[
+      "你报了，他填得很慢，填完抬头看你：「跑农资的，怎么带枪？」",
+      "你说路上不太平。他哦了一声，把这句话也填进去了。"]}},
+    {t:"把公开栏上的数字记下来。", sk:"侦查", dif:"普通",
+     ok:{sus:10, know:["公开栏"], say:[
+      "试种面积三百二十亩，亩产报的是一千一百斤。",
+      "帮扶投入一栏写着：光胜集团，农资折价，已结清。",
+      "「已结清」三个字被贴过两次，底下那层还露着一个角。"]},
+     crit:{sus:5, know:["公开栏","账假"], ev:1, say:[
+      "你把公开栏和桌上那台打印机吐出来的表格对了一遍。",
+      "公开栏写三百二十亩，表格写二百四十六亩。公开栏写亩产一千一百斤，表格写八百四十斤。",
+      "对着外面报高的，对着自己报低的。你拍了一张。",
+      "这是你在墙外能拿到的第一份证据。不是犯罪证据——是假账。"]},
+     no:{sus:10, say:[
+      "玻璃反光，字又小。你凑近了看，会计抬起头：「那都是给上面看的。」",
+      "他说完自己也愣了一下，低头继续打字。"]}},
+    {t:"问他一亩地一年能挣多少。", sk:"交际", dif:"普通", req:"cause.评估",
+     ok:{sus:5, know:["利润"], say:[
+      "「一亩地，一年能落多少？」你问。",
+      "他停了打字：「种子、肥、水，二百四。收八百。」",
+      "「那你们村三百亩，一年不少啊。」",
+      "他没有接这句，低头继续打。打了两行，抬起头：「跑农资的，问这个做什么。」"]},
+     no:{sus:10, say:["他抬头看你：「跑农资的问收成？」","他没再说话。"]}},
+    {t:"把唐晖给的报表掏出来对一遍。", sk:"安保", dif:"困难", req:"cause.查账",
+     ok:{sus:10, ev:1, know:["账假"], say:[
+      "你把唐晖那份报表摊在桌上，压住他的打字稿。",
+      "「你们报给光胜的，是二百四十六亩。」",
+      "他手停了。屋里很静，只有打印机在响。",
+      "「这是光胜自己的数。」你说，「我只是对一下。」",
+      "他把报表往你那边推：「那你去问报数的人。」",
+      "你留下来一张副本。"]},
+     no:{sus:20, say:["他一把把报表抽走，看了一遍，又看了一遍。","「这个我不能签。」他说。"]}},
+    {t:"问他要柜子里的家伙。", sk:"说服", dif:"困难",
+     ok:{sus:10, ammo:6, say:[
+      "「柜子里是什么？」你问。",
+      "他说：「村里的民兵家伙。乡里发的。」",
+      "你说你路上不太平，想买两盒。他想了很久，把钥匙从抽屉里拿出来。",
+      "「不成敬意。」他说，「别跟人说。」",
+      "你拿到六发。他没要钱。"]},
+     no:{sus:20, say:[
+      "「柜子里是什么？」你问。",
+      "他把打字的手停下来，看了你三秒钟：「你要看，得乡里批。」",
+      "然后他继续打字，一直打到你走出去。"]}}
+  ]
+},
+{
+  id:"a3", node:"anc", where:"老旧祠堂",
+  text:[
+    "祠堂在村东头。石阶磨得很平，门槛换过新的，梁上还有香灰。",
+    "正墙嵌着一块新碑，墨还黑。碑上写的是这个村的村史。",
+    "「战后三年，村遭荒，村民逃散者半。战后四年，村中存者结互助组，复垦荒地二百亩。」",
+    "「战后五年，光胜集团与村签订农资帮扶协议，试种三号杂交水稻，亩产倍增。村民感其德，立此碑以记。」",
+    "一个老人坐在门槛上削竹子，不看你。"
+  ],
+  opts:[
+    {t:"抄碑。逐字对一遍。", sk:"博物", dif:"普通",
+     ok:{sus:10, know:["假村史"], say:[
+      "你把碑文抄了一遍。",
+      "抄到第三行，你停住了：这块碑上，一件坏事都没有。",
+      "逃荒、卖人、死人、失踪——一个字都没有。只有荒地、互助组、稻子和感谢。",
+      "干净得不像一个村子。干净得像一份对外说明。"]},
+     no:{sus:10, say:[
+      "字太密，光又暗，你抄到一半乱了。",
+      "老人抬起头，说：「那是给上面来的人看的，不是给抄的。」",
+      "他把竹刀放下，你退了出来。"]}},
+    {t:"蹲下来，问那个老人以前的事。", sk:"说服", dif:"困难",
+     ok:{sus:10, know:["怕事"], say:[
+      "你蹲下来，跟他一起看那根竹子。「以前苦吧。」",
+      "他说：「苦。」",
+      "「饿死过人吗？」",
+      "他手上的刀停了：「……村里的事，我记不清了。」",
+      "你换个问法。他每答一句，都要先看一眼村委会的方向。",
+      "最后他说：「外头来的，问这些做什么。你又不在这儿住。」"]},
+     no:{sus:15, say:[
+      "他一句话都不答，削完一根再拿一根。",
+      "你说了三遍，他终于抬头：「你问这些做什么？你又不是村里人。」",
+      "「不是村里人」这几个字，他说得很慢。"]}},
+    {t:"把碑文的数字和公开栏对一下。", sk:null, req:"know.账假",
+     auto:[
+      "碑上说复垦二百亩，公开栏写三百二十亩，打印机里是二百四十六亩。",
+      "三处数字，三个说法。",
+      "这块碑不是记事的，是给外面看的。这个村子在同时说三种话：" +
+      "给碑的、给上级的、给账本的。",
+      "你把碑文也拍了下来。这一层假，你能写进报告。"],
+     ok:{know:["三套账"], ev:1, sus:5}}
+  ]
+},
+{
+  id:"a4", node:"wall", where:"红砖墙",
+  text:[
+    "红砖墙在村子最里头，高两丈，砖是新的——整个村子只有这堵墙是新的。",
+    "两个持械村民走到墙边，拍了拍几块红砖。那堵墙就「裂」为两半，露出后面一条路。",
+    "路不宽，铺了石。你看不见里面有什么：树长得太密，把上面盖住了。",
+    "墙合上了。墙外这边，一切都是土的、旧的、塌了一半的；只有这堵墙，干净得刺眼。"
+  ],
+  opts:[
+    {t:"数清他们拍的是哪几块砖。", sk:"侦查", dif:"普通",
+     ok:{sus:5, know:["砖"], say:[
+      "第三排，从右数第四、第五块。拍法是两下快的、一下慢的。",
+      "门在你这儿不再是门，是一组数。"]},
+     crit:{sus:0, know:["砖","闸门"], say:[
+      "第三排，从右数第四、第五块。两下快的，一下慢的。",
+      "你还看清了墙边那个铁盒：和路边的一样。这堵墙也是能被关起来的。"]},
+     no:{sus:15, say:[
+      "你数到第二排就乱了。墙合上以后，你连第三排在哪都找不准。",
+      "守墙的人看了你一眼，问你看什么。你说看砖。他说砖有什么好看的。"]}},
+    {t:"趁门开着，混进去看一眼。", sk:"潜行", dif:"困难",
+     ok:{sus:10, know:["墙后"], say:[
+      "你混在挑担子的人里进去了几步。",
+      "里面是石路，两边是砖房，每家门口都干净。远处有肉味，还有布匹晾在绳上。",
+      "这里和外面不是一个村子。",
+      "你只走了十几步就退出来——里面的人开始看你了。"]},
+     no:{sus:25, say:[
+      "挑担子的人回头看你，问你是哪家的。你没答上来。",
+      "他把担子放下，堵在门口。守墙的人也过来了，问你的名字，问了三遍。",
+      "最后他们让你走，但跟着你走了一段。"]}},
+    {t:"不进。站在外面，把进出的流程看完。", sk:null,
+     ok:{sus:5, know:["流程"], say:[
+      "你在外面站了一个钟头。",
+      "每一车进去都要报数，报完在簿子上画一道。出来的车也报，报的是空车。",
+      "进去的东西要记账，出来的东西不用。"]}}
+  ]
+},
+/* ---------- 入夜 · 墙 ---------- */
+{
+  id:"b1", node:"wall", where:"红砖墙 · 夜",
+  text:[
+    "入夜。你把车停在村委会后面，说车坏了，明天再走。",
+    "村里天一黑就没人了。窗户里有灯，但没有声音。狗叫了两声就停。",
+    "红砖墙那边亮着一盏灯，不多，够走路。",
+    "你今晚要进去。怎么进去，进去以后落在哪儿，是你自己挑的。"
+  ],
+  opts:[
+    {t:"拍砖。你知道是哪几块。", sk:null, req:"know.砖",
+     ok:{jump:"b2", sus:0, entry:"brick", say:[
+      "两下快的，一下慢的。墙裂了。缝隙只够一个人侧身过去。",
+      "你侧身进去，落在市场后面那条石路上。里面很静，肉味还没散。",
+      "这是最干净的一种进法：没有人看见你，也没有人知道你知道了什么。"]}},
+    {t:"等运货的车，混上去。", sk:"交际", dif:"困难",
+     ok:{jump:"b2", sus:10, entry:"truck", know:["货"], say:[
+      "你在墙外等到十一点，来了一辆板车。你说自己车坏了，想搭个顺风车。",
+      "拉车的人让你上去了。一路上他和另一个人算账，你听全了：挑几个当老婆、几个领养、剩下周转、宴会高价收购。",
+      "车停在市场后面。你从车上下来，没人管你。"]},
+     no:{jump:"b2", sus:20, hp:-1, entry:"truck", know:["货"], say:[
+      "拉车的人不让你上：「满了。」",
+      "你跟着走了两步，他回头看了一眼，把车赶快了。你没有追上——但你听见了他们在车上说的话：挑三个当老婆，两个领养，剩下的周转，宴会高价收购。",
+      "墙那边有一道给搬运工开的小门，你趁着卸货挤了进去。落在市场后面。",
+      "有人看了你一眼。今晚你不再是没人看见的人了。"]}},
+    {t:"从公墓后面那段墙翻。没人从那边查。", sk:"潜行", dif:"困难",
+     ok:{jump:"b3", sus:15, entry:"grave", know:["俱乐部"], say:[
+      "公墓后面的墙矮，但滑。你扒着砖缝上去，翻了过去。",
+      "落地的地方离俱乐部最近。你顺着台阶往下看了一眼，里面的灯、音乐、酒味全上来了。",
+      "你没有进去，但你看见了它是什么地方。"]},
+     no:{jump:"b3", sus:25, hp:-3, entry:"grave", say:[
+      "你扒到一半，砖松了。你摔在墙内的草地上，肩膀先着地。",
+      "血把袖子洇湿了一片。你咬着牙爬起来，往俱乐部那个方向走。",
+      "没有人来查。但你受了伤，而且从这里进去，你第一眼看见的就是俱乐部。"]}},
+    {t:"今晚不进去。在外面看一夜，天亮就走。", sk:null,
+     ok:{giveUp:true, say:[
+      "你把车倒回田埂后面，熄了火，坐在驾驶位上。",
+      "墙就在二十步外，灯还亮着。",
+      "你今晚什么都没做。"]}}
+  ]
+},
+/* ---------- 墙内：真实 ---------- */
+{
+  id:"b2", node:"mkt", where:"村内市场",
+  text:[
+    "仓库旁边就是村内市场。",
+    "这里跟外面不是一个村子：石路、砖房、两排挂着灯泡的摊子。有肉，有布，有酒，有卖冰的。",
+    "几十个人在买东西，说话声很大。孩子在跑。",
+    "墙角蹲着两个男人，一个手上有油，像是开车的。他们在低声说话。"
+  ],
+  opts:[
+    {t:"听墙角那两个人说话。", sk:"聆听", dif:"普通",
+     ok:{sus:10, know:["货"], say:[
+      "「这次运的货里可以挑三个给大家当老婆，白面先生说的。」",
+      "「小孩里最多可以挑两个领养，剩下的经过这里周转一下，宴会还是老规矩，高价收购。」",
+      "你听懂了「货」是什么。你没有动。"]},
+     crit:{sus:10, know:["货","暗语"], say:[
+      "「白面先生」这四个字，司机说得很快，像是说惯了。",
+      "然后他补了一句，声音更低：「就是高领先生。这话你别在外面说。」",
+      "「在猪仔面前，我们只能这么叫他。」",
+      "你把两件事分开记：一个是货，一个是名字。"]},
+     no:{sus:15, say:[
+      "风往那边吹。你只听见「先生」和「货」，中间全空。",
+      "那两个人发现有人在听，站起来走了。"]}},
+    {t:"买碗热的，坐下来听四周。", sk:"交际", dif:"普通",
+     ok:{sus:5, say:[
+      "你在一摊买了碗汤，蹲在边上喝。",
+      "你注意到一件事：这里没有一个人问你是哪来的。",
+      "在墙外，每个人都要问；在墙内，没人问。因为能进来的，都已经过关了。"]},
+     no:{sus:15, say:["摊主收了钱，没给你汤。你说了一句，他把钱扔回来，让你走。"]}},
+    {t:"问摊主，这批货里有没有一个左手有疤的人。", sk:"说服", dif:"困难", req:"cause.私事",
+     ok:{sus:15, know:["找的人"], say:[
+      "你买了两碗汤，蹲下来问她：「这批里，有没有一个左手有疤的？」",
+      "她的手停了一下，汤勺在锅里磕了一声。",
+      "「你找谁，我不管。」她说，「但今晚要过手的，都在地堡那边。」",
+      "「你要找，就自己去。别在这儿问。」",
+      "她把碗推给你，不再看你。"]},
+     no:{sus:20, say:["「什么疤不疤的。」她把勺子往锅边一磕，「买汤就买汤。」","你端着汤走开了。"]}},
+    {t:"直接往里走，去找那个俱乐部。", sk:"潜行", dif:"普通",
+     ok:{sus:15, say:["你贴着墙根走，没人拦你。","你看见一个往下走的入口，门口铺着地毯。"]},
+     no:{sus:25, say:[
+      "街上有人叫住你：「哎，哪家的？」",
+      "你没停，走得更快。他在后面喊了两声，没有追。",
+      "但街上的人都在看你了。"]}}
+  ]
+},
+{
+  id:"b3", node:"club", where:"村民俱乐部",
+  text:[
+    "俱乐部的入口在红砖墙后、大仓库旁边，台阶上铺着地毯。",
+    "下去以后是数百平米的一个地厅。装饰豪华，有专业DJ操作台、酒吧、舞厅，音响是专业的那种。",
+    "此刻正有数十个老老少少在尽情歌舞。这中间还有些人衣着破旧，神志不清地躺在角落的休息区。",
+    "而另外一些男女，正聚在光线照不到的边上干着什么，远远地看不清。"
+  ],
+  opts:[
+    {t:"买瓶酒，找个靠外的位子坐下。", sk:"交际", dif:"困难",
+     ok:{sus:10, know:["俱乐部"], say:[
+      "有人问你哪家的。你说跑农资的，车坏在村委会。他说哦，又去喝酒了。",
+      "你坐了半个钟头。看见三拨人被扶进休息区，没有一拨自己走出来。",
+      "角落里那些「神志不清」的人，手里都攥着东西，攥得很紧。",
+      "这不是酒。这里是村里「货」的消费端，也是药的下游。"]},
+     no:{sus:20, say:[
+      "你刚坐下就有人过来，问你是哪家的，问了三遍。",
+      "「跑农资的怎么跑这儿来了。」他说，「外头有地方坐。」",
+      "你站起来，他跟着站起来。你把酒放下，走了。"]}},
+    {t:"不进舞厅，绕到后面那道台阶，直接下地堡。", sk:"潜行", dif:"困难",
+     ok:{sus:10, say:[
+      "你绕到俱乐部后面。台阶贴着墙，很窄，走到底就是地堡的铁门。",
+      "门是虚掩的。门口没有人。",
+      "你把手放在门上，推开一条缝，又退回来——里头那盏灯太亮，你现在进去什么都看不清。",
+      "你记住了这扇门的位置。"]},
+     no:{hp:-1, sus:25, say:[
+      "台阶上有一盏感应灯。你走一步，灯亮；停住，灯灭；再走，又亮。",
+      "来回三次以后，上面的窗户开了，一只空酒瓶砸在你肩膀上。",
+      "你没出声，退了回去。"]}},
+    {t:"在角落坐半个钟头，装作喝多了。", sk:null,
+     ok:{sus:-10, know:["收人"], say:[
+      "你把外套解开，靠在休息区最外面的柱子上，闭着眼睛，手里拿着半瓶酒。",
+      "有人从你面前走过两趟，第三趟就不看了。",
+      "门房在台阶口跟人说：今晚收六个，够数了。",
+      "另一个人问：哪来的？门房说：外头收的，都是没人报的。",
+      "半个钟头以后，你身上那点「被盯着」的东西淡了——但你手上多了一句话。"]}},
+    {t:"先在台阶上听，不下去。", sk:"聆听", dif:"普通",
+     ok:{sus:5, know:["俱乐部"], say:[
+      "你在台阶上听了二十分钟。",
+      "里面换过三次曲子。每次换曲子，都有人从后门被扶出去，扶的人是同一个。",
+      "你听见那个人跟门房说：「今晚收六个，够数了。」"]},
+     no:{sus:10, say:["音乐太响，什么都听不清。你只学会了那种鼓点的节奏。"]}}
+  ]
+},
+{
+  id:"b4", node:"wh", where:"大仓库",
+  text:function(){
+    var e = G.entry || "brick";
+    var base = [
+      "大仓库的门没有锁，虚掩着。里面黑。",
+      "有味道。不是粮食的味道，是消毒水，混着一点很淡的、甜的东西。"
+    ];
+    if (e === "truck"){
+      base.push("里面有灯，是白班的灯。三个人在点货，一个人拿着簿子报数，两个人搬。");
+      base.push("报的数和你听得见的不一样：搬了七趟，簿子上记了五趟。");
+      base.push("他们说话很随便，因为在他们看来，从这道门进来的人都是自己人。");
+    } else if (e === "grave"){
+      base.push("里面没有开大灯，只有手电。一辆车停在仓库中间，正在往下卸东西。");
+      base.push("卸下来的不是箱子，是人。有人被扶着下车，走不稳，被塞进帆布下面那一排铁架。");
+      base.push("他们很急。有人在低声说：快点，天亮之前还要一趟。");
+    } else {
+      base.push("里面什么都没有。灯是关的，铁架是空的，帆布下面也没有东西。");
+      base.push("仓库今晚是空的——你把最干净的一种进法用完了，也把今晚最该看见的东西错过了。");
+      base.push("通道还在，尽头的楼梯口有灯。");
+    }
+    return base;
+  },
+  opts:[
+    {t:"跟着拿簿子那个人，看他怎么记账。", sk:"侦查", dif:"普通", showIf:function(){ return (G.entry||"brick")==="truck"; },
+     ok:{know:["点货"], sus:5, say:[
+      "他记的是「件」，不是「箱」。一件一个人。",
+      "他每报一件，就在后面画一道；画到第五道，笔停了，抬头看了看另外两个人。",
+      "然后他什么也没说，把这一页翻过去了。"]},
+     no:{sus:10, say:["你站得太近，他抬头看你：「你哪趟的？」","你说不上来。他把簿子合上了。"]}},
+    {t:"躲在铁架后面，看他们卸完这一趟。", sk:"潜行", dif:"普通", showIf:function(){ return (G.entry||"brick")==="grave"; },
+     ok:{know:["夜运"], sus:5, say:[
+      "一共十一个人。六个能走，五个是抬进去的。",
+      "铁架上有编号牌，他们一边抬一边挂牌，牌子和人对不上，也没人核。",
+      "最后一趟，有人说了句：「今晚少一个，点过名了。」"]},
+     no:{sus:15, hp:-1, say:["你的脚碰到了铁架，声音在仓库里很响。","一只手电照过来。你缩回去，肩膀在架子上刮了一下。"]}},
+    {t:"什么都不看。趁空，直接下通道。", sk:null, showIf:function(){ return (G.entry||"brick")==="brick"; },
+     ok:{sus:5, say:[
+      "你贴着墙根穿过空仓库。脚步声在空地方响得格外清楚。",
+      "楼梯口有灯。你下去了。"]}},
+    {t:"贴着墙跟过去，听他们走哪条路。", sk:"潜行", dif:"普通",
+     showIf:function(){ return (G.entry||"brick") !== "brick"; },
+     ok:{sus:10, know:["处理中心"], say:[
+      "他们推着一辆车，往楼梯下面走。你隔着二十步跟着。",
+      "「还是老地方，」那个人说，「开到处理中心就行，这倒是不会临时变的，就在地堡里。」",
+      "你记住这个地名：地堡里有一个「处理中心」，而且是固定的。"]},
+     no:{sus:20, say:[
+      "你踩到一只空铁桶。桶滚了半圈，声音在仓库里转了三个来回。",
+      "灯下面的人停了。有人问：「谁？」",
+      "你贴着墙不动。过了很久，他们才继续走。"]}},
+    {t:"站在空仓库里听一会儿。楼梯下面有声音，很远。", sk:"聆听", dif:"普通",
+     showIf:function(){ return (G.entry||"brick") === "brick"; },
+     ok:{sus:5, know:["处理中心"], say:[
+      "你站在空地方，听见楼梯下面有声音：一种低低的、连续的响，像是有东西在流水。",
+      "你听不出那是什么。你没有见过它，所以你也想不出它。",
+      "但你知道那个方向有人。"]},
+     no:{sus:10, say:["你什么也没听见。空仓库把一点声音都吃掉了。"]}},
+    {t:"找一找，这里有没有弹药。", sk:"安保", dif:"困难",
+     ok:{sus:10, ammo:8, say:[
+      "墙边有一排木箱，其中一个的锁是坏的。",
+      "里面是步枪弹，口径不对。你翻到最底下，找到一盒手枪弹。",
+      "你装满了弹匣，剩下的塞进内袋。"]},
+     no:{sus:15, say:["木箱都钉死了。撬到第二只的时候，灯那边有人咳嗽了一声。","你停手了。"]}}
+  ]
+},
+  {
+  id:"b5", node:"bunk", where:"地堡入口",
+  text:function(){
+    var e = G.entry || "brick";
+    var out = [
+      "楼梯到底，是一道铁门。门后是一段通道，两边是门，尽头是仓库。",
+      "通道里有人巡逻。他手里的柴刀没挥起来，只是往前伸了一点。",
+      "他没有喊。他先看你腰上有没有东西。"
+    ];
+    if (e === "grave"){
+      out.push("他身后还有一个人，手电照着地面，一寸一寸地扫。他们在找人——找你刚才摔下来时惊动的那个动静。");
+      out.push("这一屏没有「绕过去」这种便宜可占。");
+    } else if (G.sus >= 60){
+      out.push("他往你这边走了两步，停下来，鼻子动了一下，像是闻到了什么。");
+      out.push("不止他一个。后面那扇门也开了。");
+    } else {
+      out.push("他背对着你，正在看通道尽头那盏灯。这是一天里你唯一一次可以先动手、也可以不动的机会。");
+    }
+    return out;
+  },
+  opts:[
+    {t:"不等他转身，贴着门框摸过去。", sk:"潜行", dif:"困难",
+     showIf:function(){ return (G.entry||"brick") !== "grave" && G.sus < 60; },
+     ok:{sus:10, skip:true, say:[
+      "你把呼吸压到最低，从他背后的门框之间挤过去。",
+      "他往前走了两步，你往后走了三步。",
+      "通道尽头那间屋子的门开着。你进去了，没有人知道你进来过。"]},
+     no:{sus:20, hp:-1, fightAfter:true, say:[
+      "地板下面有一块松的砖，你踩上去的时候它响了。",
+      "他转身很快，刀先到。你在门框上撞了一下，肩膀发麻。",
+      "走廊里只有你们两个。"]}},
+    {t:"先动手。开枪。", sk:null,
+     ok:{startFight:true, say:[
+      "你把手抬起来的时候，他正在看那盏灯。",
+      "枪声在这个地堡里会传出很远。你没有别的办法。"]}},
+    {t:"退回去，从大仓库另一头绕。", sk:"潜行", dif:"极难",
+     ok:{sus:15, skip:true, say:[
+      "你退回楼梯，绕到大仓库的另一侧。那边有一条窄道，通到通道的后半段。",
+      "你从后半段进去，避开了他。",
+      "你多花了半个钟头。"]},
+     no:{sus:25, fightAfter:true, say:[
+      "窄道中间堆着箱子，你搬的时候声音太大。",
+      "他从后面追上来，把刀横在你前面。"]}}
+  ]
+},
+  {
+  id:"b6", node:"bunk", where:"地堡 · 通道",
+  text:function(){ return [
+    "通道比你想象的宽。两边依次是：员工休息室、紧急情况指挥所、武器库、医务室、电机房、水井。",
+    "墙上有块手写的牌子，是这里的地图：入口（多个）／休息室／指挥所／武器库／医务室／电机房／水井／商品处理中心／商品仓库／器官处理中心。",
+    "尽头的仓库里，是步兵车、迫击炮、野战炮，各式枪械堆到顶。有几箱上印着宪兵队的标识。",
+    (G.roomDone ? "你已经进过一间。剩下的时间只够再进一间，或者一间都不进。"
+                : "你没有多少时间。只够进一到两间。")]; },
+  opts:[
+    {t:"去商品处理中心。看人怎么变成货。", sk:null, req:"know.处理中心", not:"room.处理",
+     ok:{room:"处理", ev:1, san:-2, know:["处理"], say:[
+      "门是滑轨的，很重。里面是流水线，白瓷砖，地漏，比医院干净。",
+      "一头进人，另一头出「商品」。中间有秤，有编号牌，有台账。",
+      "台账上写着这个月的量。数字很整齐，比你在村委会看到的报表整齐得多。",
+      "你拍下台账。"]}},
+    {t:"去器官处理中心。", sk:"安保", dif:"困难", not:"room.器官",
+     ok:{room:"器官", ev:1, san:-2, know:["器官"], say:[
+      "这一间最小，门上有两层锁。里面是四个不锈钢的槽，和一台离心机。",
+      "墙上一张表，列着血型、组织相容性、价格。价格用的不是钱，是一种叫「声望」的东西——在这个世界里，声望比钱好使。",
+      "你拍下表，退了半步。"]},
+     no:{sus:20, san:-2, room:"器官", say:[
+      "锁打不开。你试到第二层的时候，走廊那头有脚步。",
+      "你退回来，躲进医务室，等了五分钟。",
+      "那扇门今晚不会再给你第二次机会了。"]}},
+    {t:"去商品仓库。那里才是货。", sk:null, req:"know.仓库", not:"room.库存",
+     ok:{room:"库存", ev:1, know:["库存"], say:[
+      "仓库里的箱子按编号排，一直排到墙。有些箱子上贴了标签：可动、不可动、留。",
+      "「留」的那一排，箱子小，数量少，锁着。",
+      "你拍了一张。这张照片里没有任何人，但它能证明这里有多少个「人」。"]}},
+    {t:"跟着声音走。哪扇门开着就进哪扇。", sk:null, showIf:function(){ return (G.roomDone || 0) < 2; },
+     ok:{room:"随便", ev:1, san:-2, sus:10, know:["流水线"], say:[
+      "你不再挑。哪扇门的缝里有光，你就推哪扇。",
+      "门后是白瓷砖，地漏，一条流水线。你没看清是什么在流水线上动，也没有看清墙上的表。",
+      "你拍了一张。这张照片不完整，但它拍下来的东西是真的。"]}},
+    {t:"什么都不看。直接找那台终端。", sk:null,
+     ok:{jump:"b7", sus:5, say:["你贴着墙根走过去，一间都不进。","走廊尽头那间屋子的门开着，里面亮着。"]}}
+  ]
+},
+{
+  id:"b6x", node:"bunk", where:"地堡 · 通道",
+  text:[
+    "你退到走廊里。灯还是那盏灯。",
+    "时间里还剩一点。够不够再进一间，你说了不算——但可以试一试。",
+    "走廊那头有脚步声，很远，可能只是回音。"
+  ],
+  opts:[
+    {t:"靠着墙歇一会儿，等脚步声过去。", sk:null,
+     ok:{sus:-10, know:["缺口"], say:[
+      "你贴着墙蹲下来，把呼吸放慢。",
+      "两个人从走廊那头过来，走得很慢。一个说：今晚点过名了，少一个。",
+      "另一个说：少就少，明天补上。",
+      "脚步声过去了两趟，没有再回来。你手上多了一件事：他们知道自己少了人。"]}},
+    {t:"再进一间。快一点。", sk:null, showIf:function(){ return (G.roomDone || 0) < 2; },
+     ok:{jump:"b6", sus:15, say:[
+      "你压着脚步往回走。",
+      "这一次你知道哪扇门是哪扇门了。但你的时间更少，手也更不稳。"]}},
+    {t:"算了。直接去走廊尽头那间屋子。", sk:null,
+     ok:{jump:"b7", sus:10, say:[
+      "你不再看两边的门。走廊尽头那扇门开着。",
+      "走到一半，你听见背后某扇门被推开，有人走进去，又出来。",
+      "你没有回头。那扇门今晚不会为你开第二次。"]}}
+  ]
+},
+{
+  id:"b7", node:"lab", where:"地堡 · 实验室",
+  text:[
+    "走廊尽头那间屋子的桌上有一台终端，屏幕亮着。",
+    "标题是「实验室与总部交流」。往下滚，日期一直排到昨天。",
+    "右下角有一个进度条在走：0%…… 3%…… 4%。上面写着「自动清理」。"
+  ],
+  opts:[
+    {t:"拷走整份记录。", sk:"安保", dif:"困难",
+     ok:{ev:1, say:[
+      "你摸出线，插上去。进度条还在走，你的也在走。",
+      "你的先到。你拔线的时候，屏幕上的记录停在 87%。",
+      "剩下 13% 没有了，但 87% 已经在你手上。"]},
+     crit:{ev:2, say:[
+      "你不但拷完了，还找到了它为什么在自动清理——这台机器在往总部报「本机已清空」。",
+      "你把那条报文拦下来，改成「本机异常，待人工处理」。",
+      "这样它明天不会自己再清一次。你多了一份，也多了一天。"]},
+     no:{sus:10, say:[
+      "你读到一半，进度条跳完了。记录一条一条地白了，整份变成空白。",
+      "主机还是热的。东西已经没有了。",
+      "光胜把这条线一直连到总部，也一直准备着把它剪断。"]}},
+    {t:"不碰它。用脑子记：设施、流程、人名。", sk:"博物", dif:"普通",
+     ok:{know:["流程表"], say:[
+      "地堡编号、实验室编号、交接时间、经手人职务。",
+      "你记住了六样。没有一样能当证据，但六样加起来，能让人找到这间屋子。",
+      "屏幕白了。"]},
+     no:{say:["你只来得及记住三样，其中一样是错的——你后来才发现的。","屏幕白了。"]}}
+  ]
+},
+{
+  id:"b8", node:"lab", where:"出去",
+  text:[
+    "记录在你手上，或者在你脑子里。走廊那盏灯还亮着。",
+    "天亮之前你必须离开这个村子。三条路：原路回去、找运货的暗道，或者等白班的人来，装成他们中的一个。"
+  ],
+  opts:[
+    {t:"原路回去。走你进来时那条。", sk:"潜行", dif:"普通",
+     ok:{say:[
+      "你沿着来时的路退回去。墙内那段石路很静，市场已经收了。",
+      "红砖墙在里面摸起来和外面一样凉。你找到那几块砖，拍了两下快的、一下慢的。",
+      "墙裂了。你侧身出去，回到村外那片干田里。"]},
+     no:{hp:-2, say:[
+      "你摸错了砖。第三排、从右数第四第五——手在墙上摸了很久，摸到的是别人的门。",
+      "有人在里面开了一扇窗。你贴着墙不动，直到那扇窗关上。",
+      "你最后是从公墓后面的矮墙翻出去的，腿在墙头磕了一下。"]}},
+    {t:"找运货的暗道。车都从那儿出。", sk:"侦查", dif:"困难",
+     ok:{say:[
+      "你蹲在通道口等，等到第四趟车。它没有往正门开，而是绕到地堡西侧一段看不见的坡道下面。",
+      "坡道尽头是一道铁帘门，开着，外面直接是公路。",
+      "你跟着车尾出去。天已经灰了。"]},
+     no:{hp:-1, sus:15, say:[
+      "你在西侧绕了半个钟头，只找到一片堆废料的地方。",
+      "有人提着手电过来看。你缩在铁皮桶后面，等光扫过去。",
+      "最后你还是走回原路——只是天已经亮了一半。"]}},
+    {t:"等天亮。装成白班的人，从正门走。", sk:"交际", dif:"困难",
+     ok:{say:[
+      "你在员工休息室坐到六点。进来换班的人打哈欠，没有人看你第二眼。",
+      "你跟着他们一块出去，手里拎着一袋肥料当道具。村口岗哨在打盹。",
+      "你走到车前，把肥料扔进车斗，像干了一早上活的人。"]},
+     no:{sus:20, say:[
+      "你等到了天亮，也等到了换班的人——他们认得每一张脸。",
+      "「你哪班的？」有人问。你说不上来。",
+      "你转身往村口走，后面有人跟着走了一段，直到你上车。"]}}
+  ]
+}
+
+];
+
+/* ==================================================================
+   战斗
+   ================================================================== */
+var CB = null;
+function d(n){ return 1 + Math.floor(Math.random() * n); }
+function dice(e){
+  var m = /^(\d+)d(\d+)$/.exec(e); if (!m) return 0;
+  var c = +m[1], f = +m[2], s = 0;
+  for (var i = 0; i < c; i++) s += d(f);
+  return s;
+}
+function aliveFoes(){ return CB.foes.filter(function(f){ return f.hp > 0; }); }
+function firstAlive(){ return aliveFoes()[0]; }
+
+function startFight(extra){
+  CB = { foes:[{n:"巡逻的持械村民", hp:7, hpmax:7, arm:0, sk:45, w:"柴刀", wd:"1d4", db:null}],
+         round:1, lines:[], cover:false, aimBonus:0, pending:null };
+  if (extra) CB.foes.push({n:"跟来的持械村民", hp:6, hpmax:6, arm:0, sk:40, w:"棍棒", wd:"1d4", db:null});
+  renderFightPick();
+}
+
+function renderFightPick(){
+  setHead("地堡 · 通道", "第 " + CB.round + " 回合");
+  drawStats();
+  var m = $("main"); m.innerHTML = "";
+  var sameP = (G.lastNode === "bunk");
+  G.lastNode = "bunk";
+  if (sameP){
+    var tc = el("div","cap");
+    tc.appendChild(el("span", null, "地堡 · 通道"));
+    tc.appendChild(el("span", null, "第 " + CB.round + " 回合"));
+    m.appendChild(tc);
+  } else {
+    m.appendChild(mapBlock("bunk", "第 " + CB.round + " 回合"));
+  }
+
+  var sect = el("div","sect");
+  sect.appendChild(el("div","place","通道不到三米宽"));
+
+  /* 所有敌人都画出来（v4 修：原来只画第一个） */
+  var box = el("div","out");
+  box.appendChild(el("div","h","对方 · 共 " + aliveFoes().length + " 人"));
+  CB.foes.forEach(function(f){
+    var card = el("div","foe" + (f.hp <= 0 ? " dead" : ""));
+    card.appendChild(el("div","nm", f.n));
+    card.appendChild(el("div","hp",
+      (f.hp <= 0 ? "已倒下" : "HP " + f.hp + " / " + f.hpmax) + "　护甲 " + f.arm + "　" + f.w + "（" + f.wd + "）"));
+    if (f.db) card.appendChild(el("div","db", "要害：" + f.db));
+    box.appendChild(card);
+  });
+  sect.appendChild(box);
+
+  if (CB.lines.length){
+    var o = el("div","out");
+    o.appendChild(el("div","h","上一回合"));
+    CB.lines.forEach(function(l){
+      var ln = el("div","line" + (l.k === "bad" ? " bad" : (l.k === "ok" ? " ok" : "")));
+      ln.innerHTML = '<span class="k">' + l.tag + '</span>' + l.t;
+      o.appendChild(ln);
+    });
+    sect.appendChild(o);
+  }
+  m.appendChild(sect);
+
+  var acts = el("div","opts");
+  function btn(n, label, fn, hint){
+    var b = el("button","act");
+    b.innerHTML = '<span class="n">' + n + '</span>';
+    b.appendChild(document.createTextNode(label));
+    if (hint) b.appendChild(el("span","sk", hint));
+    b.onclick = fn;
+    acts.appendChild(b);
+  }
+  var aim = CB.aimBonus ? "（瞄准 +" + CB.aimBonus + "）" : "";
+  btn("一","开枪。（射击 · 手枪 1d6）", function(){ fightRound("shoot"); },
+      G.mag <= 0 ? "弹匣空了，先装弹" : "目标 " + clamp(sk("射击") + CB.aimBonus,5,95) + "%" + aim + "　弹匣 " + G.mag);
+  btn("二","贴身。（格斗 · 折刀 1d4）", function(){ fightRound("knife"); },
+      "目标 " + clamp(sk("格斗") + CB.aimBonus,5,95) + "%　命中即可打要害");
+  btn("三","装弹。这一回合不攻击。", function(){ fightRound("reload"); },
+      "弹匣 " + G.mag + "/" + G.magmax + "　备弹 " + G.reserve + (G.reserve ? "" : "（没有备弹）"));
+  btn("四","找掩体。", function(){ fightRound("cover"); }, "他命中 −25，你下一刀 +10");
+  m.appendChild(acts);
+  var ft2 = el("div","foot");
+  ft2.innerHTML = "规则（黑柩 TRPG）：一回合一个主要动作；反击／闪避是合法额外动作，且要跟你的攻击比成功等级。没有伤害加值，破防只有要害。<br>折刀特技：近战命中即可瞄准要害；代价是他可以反击。";
+  m.appendChild(ft2);
+}
+
+function fightRound(kind){
+  var lines = [];
+  var f = firstAlive();
+  var gain = 0;
+
+  if (kind === "cover"){
+    CB.cover = true; CB.aimBonus = 10;
+    lines.push({tag:"你 · 掩体", t:"压低身子，缩进两侧门框的夹角。", k:"ok"});
+  } else if (kind === "reload"){
+    if (G.reserve <= 0){
+      lines.push({tag:"你 · 装弹", t:"你摸遍全身，没有备弹了。弹匣是空的。", k:"bad"});
+    } else {
+      var need = G.magmax - G.mag;
+      var take = Math.min(need, G.reserve);
+      G.mag += take; G.reserve -= take; G.ammo = G.mag + G.reserve;
+      lines.push({tag:"你 · 装弹", t:"压进去 " + take + " 发，备弹剩 " + G.reserve + "。", k:"ok"});
+    }
+  } else if (kind === "shoot" && G.mag <= 0){
+    lines.push({tag:"你 · 空枪", t:"扳机扣下去，只有一声轻响。你得先装弹。", k:"bad"});
+  } else {
+    var nm = (kind === "shoot") ? "射击" : "格斗";
+    var sv = clamp(sk(nm) + CB.aimBonus + penalty(nm).v, 5, 95);
+    var r = d(100), g = RULES.grade(r, sv);
+    if (g.ok){
+      gain = RULES.slow(sk(nm), RULES.growth(r));
+      if (gain > 0 && sk(nm) < RULES.cap) G.skills[nm].bonus += gain;
+    }
+    lines.push({tag:"你 · " + nm, t:r + "/" + sv + " → " + g.t + (gain ? "　熟练 +" + gain : ""), k: g.ok ? "ok" : "bad"});
+
+    if (kind === "shoot" && G.mag > 0){ G.mag--; G.ammo = G.mag + G.reserve; }
+
+    if (g.ok){
+      if (kind === "shoot"){
+        var fs = clamp(f.sk - (f.dbPen || 0), 5, 95);
+        var fr = d(100), fg = RULES.grade(fr, fs);
+        var c1 = contest(r, sv, fr, fs);
+        lines.push({tag:"他 · 闪避", t:fr + "/" + fs + " → " + fg.t + "　" + c1.why, k: c1.win ? "ok" : "bad"});
+        if (c1.win){
+          var dm = Math.max(1, dice("1d6") - f.arm), b0 = f.hp;
+          f.hp = Math.max(0, f.hp - dm);
+          lines.push({tag:"他 · HP", t:b0 + " → " + f.hp + "（−" + dm + "）", k:"ok"});
+          if (f.hp > 0) CB.pending = f;
+        }
+      } else {
+        /* 近战：对方反击。不是"他成功＝你打空"，而是两个成功等级比高低 */
+        var cs = clamp(f.sk - (f.dbPen || 0), 5, 95);
+        var cr = d(100), cg = RULES.grade(cr, cs);
+        var c2 = contest(r, sv, cr, cs);
+        lines.push({tag:"他 · 反击", t:cr + "/" + cs + " → " + cg.t + "　" + c2.why, k: c2.win ? "ok" : "bad"});
+        if (!c2.win){
+          var hd = Math.max(1, dice(f.wd) - G.arm), hb = G.hp;
+          G.hp = Math.max(0, G.hp - hd);
+          lines.push({tag:"你 · HP", t:hb + " → " + G.hp + "（−" + hd + "，护甲 " + G.arm + "）", k:"bad"});
+          lines.push({tag:"你 · 结果", t:"他的刀先到。你这一下没能落地。", k:"bad"});
+        } else {
+          var dm2 = Math.max(1, dice("1d4") - f.arm), b1 = f.hp;
+          f.hp = Math.max(0, f.hp - dm2);
+          lines.push({tag:"他 · HP", t:b1 + " → " + f.hp + "（−" + dm2 + "）", k:"ok"});
+          if (f.hp > 0) CB.pending = f;   /* 折刀特技：命中即可打要害 */
+        }
+      }
+    } else {
+      lines.push({tag:"你 · 结果", t:"没有打中。走廊太窄，声音在墙上弹回来。", k:"bad"});
+    }
+    CB.aimBonus = 0;
+  }
+
+  /* 敌方回合（除掩体那一回合） */
+  if (!(kind === "cover")){
+    aliveFoes().forEach(function(e){
+      var es = clamp(e.sk - (e.dbPen || 0) - (CB.cover ? 25 : 0), 5, 95);
+      var er = d(100), eg = RULES.grade(er, es);
+      lines.push({tag:"他 · " + e.w, t:er + "/" + es + " → " + eg.t, k: eg.ok ? "bad" : "ok"});
+      if (eg.ok){
+        var ed = Math.max(1, dice(e.wd) - G.arm), hp0 = G.hp;
+        G.hp = Math.max(0, G.hp - ed);
+        G.san = Math.max(0, G.san - 1);
+        lines.push({tag:"你 · HP", t:hp0 + " → " + G.hp + "（−" + ed + "，护甲 " + G.arm + "）　SAN −1", k:"bad"});
+      }
+    });
+  }
+  CB.cover = false;
+  CB.lines = lines;
+
+  if (G.hp <= 0) return renderDying();
+  if (!aliveFoes().length) return renderFightWin();
+  if (CB.pending){ var t = CB.pending; CB.pending = null; return renderAim(t); }
+  CB.round++;
+  renderFightPick();
+}
+
+function renderAim(t){
+  setHead("地堡 · 通道", "要害");
+  drawStats();
+  var m = $("main"); m.innerHTML = "";
+  var tc2 = el("div","cap");
+  tc2.appendChild(el("span", null, "地堡 · 通道"));
+  tc2.appendChild(el("span", null, "要害"));
+  m.appendChild(tc2);
+  var sect = el("div","sect");
+  sect.appendChild(el("div","place","他的空门开着"));
+  var body = el("div","body");
+  body.appendChild(el("p", null, "折刀在你手上，他的手在下面。你可以选一个地方。"));
+  sect.appendChild(body);
+
+  var o = el("div","out");
+  o.appendChild(el("div","h","上一回合"));
+  CB.lines.forEach(function(l){
+    var ln = el("div","line" + (l.k === "bad" ? " bad" : (l.k === "ok" ? " ok" : "")));
+    ln.innerHTML = '<span class="k">' + l.tag + '</span>' + l.t;
+    o.appendChild(ln);
+  });
+  sect.appendChild(o); m.appendChild(sect);
+
+  var acts = el("div","opts");
+  /* 公平：奖励越大，目标越低。手／足好打，头最难打但最狠。 */
+  [["手","简单","1d3","战斗 −10"],["足","简单","1d3","敏捷 −10"],
+   ["躯干","普通","1d4","全技能 −5"],["头","极难","1d4+3","全技能 −15 · 重创"]]
+  .forEach(function(p, i){
+    var goal = clamp(sk("格斗") + RULES.DIFF[p[1]], 5, 95);
+    var b = el("button","act");
+    b.innerHTML = '<span class="n">' + ["一","二","三","四"][i] + '</span>';
+    b.appendChild(document.createTextNode(p[0] + "　奖励 " + p[2] + "　目标 " + goal + "%"));
+    b.appendChild(el("span","sk", "挂上：" + p[3] + "（" + p[1] + "）"));
+    b.onclick = function(){
+      var rr = d(100), gg = RULES.grade(rr, goal);
+      if (gg.ok){
+        var ex = (p[2] === "1d4+3") ? dice("1d4") + 3 : dice(p[2]);
+        var b0 = t.hp;
+        t.hp = Math.max(0, t.hp - ex);
+        t.db = p[0] + " · " + p[3];
+        t.dbPen = (p[0] === "头") ? 15 : (p[0] === "躯干") ? 5 : 10;
+        CB.lines.push({tag:"要害 · " + p[0], t:rr + "/" + goal + " → " + gg.t + "　" + b0 + " → " + t.hp + "（−" + ex + "）", k:"ok"});
+      } else {
+        CB.lines.push({tag:"要害 · " + p[0], t:rr + "/" + goal + " → " + gg.t + "　刀尖偏开了，只擦破皮", k:"bad"});
+      }
+      if (!aliveFoes().length) return renderFightWin();
+      CB.round++;
+      renderFightPick();
+    };
+    acts.appendChild(b);
+  });
+  m.appendChild(acts);
+}
+
+function renderFightWin(){
+  setHead("地堡 · 通道","结束");
+  drawStats();
+  var m = $("main"); m.innerHTML = "";
+  var sect = el("div","sect");
+  sect.appendChild(el("div","place","通道安静下来"));
+  var body = el("div","body");
+  body.appendChild(el("p", null, "最后一个倒下的时候，刀掉在地上，滚了半圈。"));
+  body.appendChild(el("p", null, "通道尽头那盏灯还亮着。你听见自己的呼吸，很响。"));
+  var o = el("div","out");
+  o.appendChild(el("div","h","这一战"));
+  CB.lines.forEach(function(l){
+    var ln = el("div","line");
+    ln.innerHTML = '<span class="k">' + l.tag + '</span>' + l.t;
+    o.appendChild(ln);
+  });
+  sect.appendChild(o);
+  G.sus = clamp(G.sus + 15, 0, 100);
+  body.appendChild(el("p", null, "你把他拖进旁边的休息室，门带上。走廊里安静下来。"));
+  body.appendChild(el("p", null, "少一个人，明天会有人问。你把这件事记在心里，也记在了别处。"));
+  body.appendChild(el("p","fact","一共 " + CB.round + " 个回合。弹匣 " + G.mag + "　备弹 " + G.reserve + "。起疑 +15。"));
+  sect.appendChild(body); m.appendChild(sect);
+  var row = el("div","btnrow");
+  var b = el("button","main","往通道里走");
+  b.onclick = function(){ G.beat = G.beat + 1; renderBeat(); };
+  row.appendChild(b); m.appendChild(row);
+}
+
+function renderDying(){
+  setHead("地堡 · 通道","濒死");
+  drawStats();
+  var sv = clamp(sk("医学") + 20, 5, 95);
+  var r = d(100), g = RULES.grade(r, sv);
+  var m = $("main"); m.innerHTML = "";
+  var sect = el("div","sect");
+  sect.appendChild(el("div","place", g.ok ? "你倒下了" : "你没有站起来"));
+  var body = el("div","body");
+  body.appendChild(el("p", null, "地板很凉。通道尽头那盏灯在头顶，很亮。"));
+  var o = el("div","out");
+  o.appendChild(el("div","h","濒死检定"));
+  var ln = el("div","line" + (g.ok ? " ok" : " bad"));
+  ln.innerHTML = '<span class="k">' + r + "/" + sv + '</span>' + g.t;
+  o.appendChild(ln); sect.appendChild(o);
+  if (g.ok){
+    body.appendChild(el("p", null, "你在医务室的地板上醒过来，手被绑在身前，嘴里塞着布。"));
+    body.appendChild(el("p", null, "有人把你抬上车，送出了村口。天已经亮了。"));
+    body.appendChild(el("p", null, "你没有死。这一趟也就到这里。"));
+    G.downed = true;
+  } else {
+    body.appendChild(el("p", null, "你没有听见后面的声音。这趟车没有人回去。"));
+    G.dead = true;
+  }
+  sect.appendChild(body); m.appendChild(sect);
+  var row = el("div","btnrow");
+  var b = el("button","main","结束这一趟");
+  b.onclick = function(){ saveCarry(); renderEnd(); };
+  row.appendChild(b); m.appendChild(row);
+}
+
+/* ==================================================================
+   场景渲染
+   ================================================================== */
+function beatIndex(id){
+  for (var i = 0; i < BEATS.length; i++) if (BEATS[i].id === id) return i;
+  return BEATS.length - 1;
+}
+function renderBeat(){
+  saveProgress();
+  var B = BEATS[G.beat];
+  if (!B) return renderEnd();
+  setHead(B.where, "");
+  drawStats();
+  if (G.visited.indexOf(B.node) < 0) G.visited.push(B.node);
+  var seenAll = true;
+  NODES.forEach(function(n){ n._g = null; });
+  var m = $("main"); m.innerHTML = "";
+  var samePlace = (G.lastNode === B.node);
+  G.lastNode = B.node;
+  if (samePlace){
+    var tiny = el("div","cap");
+    tiny.appendChild(el("span", null, "北沙 · 四季常村"));
+    tiny.appendChild(el("span", null, B.where));
+    m.appendChild(tiny);
+  } else {
+    m.appendChild(mapBlock(B.node, G.beat < 4 ? "幕一 · 墙外" : (G.beat < 5 ? "入夜" : "幕二 · 墙内")));
+  }
+
+  var sect = el("div","sect");
+  sect.appendChild(el("div","place", B.where));
+  var body = el("div","body");
+  (typeof B.text === "function" ? B.text() : B.text).forEach(function(t){
+    body.appendChild(el("p", (t.indexOf("「") === 0 && t.length < 40) ? "doc" : null, t));
+  });
+  sect.appendChild(body); m.appendChild(sect);
+
+  var opts = el("div","opts");
+  B.opts.forEach(function(o){
+    if (o.req && !has(o.req)) return;
+    if (o.not && has(o.not)) return;
+    if (o.showIf && !o.showIf()) return;
+    var b = el("button","opt");
+    b.appendChild(document.createTextNode(o.t));
+    var tag;
+    if (o.sk){
+      tag = o.sk + " · " + o.dif + "　目标 " + target(o) + "%";
+      var pp = penalty(o.sk).why;
+      if (pp.length) tag += "　" + pp.join(" ");
+    }
+    else if (o.req) tag = "（你手上的东西够这么做）";
+    else tag = "不检定";
+    b.appendChild(el("span","sk", tag));
+    b.onclick = function(){ choose(o); };
+    opts.appendChild(b);
+  });
+  m.appendChild(opts);
+  m.appendChild(el("div","foot","失败不卡住故事，但会关掉一条路、或者换一条更贵的。你手上：" + count("know.") + " 条已知 · " + count("ev.") + " 份证据 · 弹匣 " + G.mag + " 备弹 " + G.reserve));
+}
+
+function applyRes(res){
+  var notes = [];
+  if (!res) return notes;
+  if (res.hp){ G.hp = Math.min(G.hpmax, Math.max(0, G.hp + res.hp)); notes.push("HP " + res.hp); }
+  if (res.san){ G.san = clamp(G.san + res.san, 0, G.sanmax); notes.push("SAN " + res.san); }
+  /* 失败本身不惹眼：只有"被人看见"的失败才真的涨。
+     这里对正数打四折，显眼的（loud）保持全额。 */
+  if (res.sus > 0 && !res.loud) res.sus = Math.round(res.sus * 0.4);
+  if (res.sus){
+    var oldSus = G.sus;
+    G.sus = clamp(G.sus + res.sus, 0, 100);
+    if (G.sus === oldSus) notes.push("起疑 已满");
+    else notes.push("起疑 " + (res.sus > 0 ? "+" : "") + (G.sus - oldSus));
+  }
+  if (res.ammo){ G.reserve += res.ammo; G.ammo = G.mag + G.reserve; notes.push("备弹 +" + res.ammo); }
+  if (res.know) res.know.forEach(function(k){ if (!has("know."+k)){ put("know."+k); notes.push("已知：" + k); } });
+  if (res.ev){ for (var i=0;i<res.ev;i++){ G.evSeq++; put("ev."+G.evSeq); } notes.push("证据 +" + res.ev); }
+  return notes;
+}
+
+function choose(o){
+  if (!o.sk){
+    var res0 = o.ok || {};
+    if (res0.room){ put("room." + res0.room); G.roomDone = (G.roomDone || 0) + 1; }
+    var notes0 = applyRes(res0);
+    showOut(o.auto || res0.say || [], null, notes0, res0.jail, res0);
+    return;
+  }
+  var sv = target(o);
+  var r = d(100), g = RULES.grade(r, sv);
+  var gain = 0;
+  if (g.ok){
+    gain = RULES.slow(sk(o.sk), RULES.growth(r));
+    if (gain > 0 && sk(o.sk) < RULES.cap) G.skills[o.sk].bonus += gain;
+  }
+  var res, jail = false;
+  if (g.crit && o.crit){ res = o.crit; }
+  else if (g.ok){ res = o.ok || {}; }
+  else if (g.fumble){
+    if (o.fumble){ res = o.fumble; jail = !!o.fumble.jail; }
+    else {
+      res = {};
+      var base = o.no || o.ok || {};
+      for (var k in base){ if (k !== "sus" && k !== "say" && k !== "jail") res[k] = base[k]; }
+      res.say = base.say;
+      res.sus = (base.sus || 10) + 20;
+    }
+    G.san = Math.max(0, G.san - 1);
+  } else { res = o.no || o.ok || {}; }
+  if (g.fumble && !o.fumble) jail = !!(o.no && o.no.jail);
+
+
+
+  if (res && res.entry){ G.entry = res.entry; }
+  if (res && res.room){ put("room." + res.room); G.roomDone = (G.roomDone || 0) + 1; }
+  var notes = applyRes(res);
+  /* 每一次成功都会让村里少看你一眼（在折扣之后再扣，才可能是负数） */
+  if (g.ok){
+    var s0 = G.sus;
+    G.sus = clamp(G.sus - (g.crit ? 10 : 4), 0, 100);
+    if (G.sus !== s0) notes.push("起疑 " + (G.sus - s0));
+  }
+  if (g.fumble) notes.push("SAN −1");
+  if (gain) notes.push(o.sk + " 熟练 +" + gain);
+  if (g.crit && G.sus >= 30) notes.push("大成功：把怀疑压下去了一点");
+
+  showOut(res.say || [], {r:r, sv:sv, g:g, gain:gain}, notes, jail, res);
+}
+
+function nextLabel(res, jail){
+  if (jail) return "退回墙外";
+  if (res && res.startFight) return "动手";
+  if (res && res.fightAfter) return "他看见你了";
+  if (res && res.giveUp) return "不进去了";
+  if (res && res.retry) return has("cost.再试") ? "算了，回车里" : "换个法子再试";
+  if (res && res.jump) return "走";
+  if (res && res.skip) return "继续往里";
+  return "继 续";
+}
+function showOut(paras, roll, notes, jail, res){
+  setHead($("where").textContent, "");
+  drawStats();
+  var m = $("main"); m.innerHTML = "";
+  if (roll){
+    var R = el("div","roll");
+    R.appendChild(el("div","no","检定"));
+    R.appendChild(el("div","d", String(roll.r)));
+    R.appendChild(el("div","g " + (roll.g.ok ? "ok" : "no"), roll.g.t));
+    R.appendChild(el("div","meta","目标 " + roll.sv + "%　出目 " + roll.r + (roll.r <= roll.sv ? "　过" : "　没过")));
+    if (roll.gain) R.appendChild(el("div","ups","熟练 +" + roll.gain));
+    m.appendChild(R);
+  }
+  var sect = el("div","sect");
+  var body = el("div","body");
+  (paras || []).forEach(function(t){
+    body.appendChild(el("p", (t.indexOf("「") === 0 && t.length < 40) ? "doc" : null, t));
+  });
+  sect.appendChild(body);
+  if (notes && notes.length){
+    var o = el("div","out");
+    o.appendChild(el("div","h","变化"));
+    var b2 = el("div","body");
+    b2.appendChild(el("p", null, notes.join("　")));
+    o.appendChild(b2); sect.appendChild(o);
+  }
+  m.appendChild(sect);
+
+  var row = el("div","btnrow");
+  var b = el("button","main", nextLabel(res, jail));
+  b.onclick = function(){
+    if (res && res.giveUp){ put("cost.没进去"); renderWallNight(); return; }
+    if (res && res.jump){ G.beat = beatIndex(res.jump); renderBeat(); return; }
+    if (res && res.skip){ G.beat = beatIndex("b6"); renderBeat(); return; }
+    if (res && res.fightAfter){ startFight(false); return; }
+    if (res && res.startFight){ startFight(G.sus >= 30 || G.entry === "grave"); return; }
+    if (jail){
+      /* 进不去就是进不去。这一夜在墙外过完，报告写不成。 */
+      put("cost.没进去");
+      G.sus = clamp(G.sus + 25, 0, 100);
+      renderWallNight();
+      return;
+    }
+    G.beat = G.beat + 1;
+    if (G.hp <= 0) return renderDying();
+    renderBeat();
+  };
+  row.appendChild(b); m.appendChild(row);
+}
+
+function renderWallNight(){
+  setHead("红砖墙外 · 夜","没能进去");
+  drawStats();
+  var m = $("main"); m.innerHTML = "";
+  m.appendChild(mapBlock("wall","墙外"));
+  var sect = el("div","sect");
+  sect.appendChild(el("div","place","红砖墙外"));
+  var body = el("div","body");
+  body.appendChild(el("p", null, "你没进去。"));
+  body.appendChild(el("p", null, "墙就在二十步外，灯还亮着。你在田埂上蹲到后半夜，看着车一趟一趟地进、一趟一趟地出。"));
+  body.appendChild(el("p", null, "进去时报数，画一道；出来时报空车，不画。一共三趟。最后一趟的车斗上有血，不多，像是搬的时候蹭的。"));
+  body.appendChild(el("p", null, "你把这些记住了。你只能记住这些。"));
+  put("know.流程");
+  sect.appendChild(body);
+  m.appendChild(sect);
+  var row = el("div","btnrow");
+  var b = el("button","main","天亮，回车里");
+  b.onclick = function(){ renderEnd(); };
+  row.appendChild(b); m.appendChild(row);
+}
+
+/* ==================================================================
+   报告：所有「已知」都映射成一句能写进报告的话
+   ================================================================== */
+var REPORT = {
+  "簿子":"岗亭的簿子按「田」「林」记人，最后一栏空着",
+  "闸门":"路边每隔一段有一个铁盒，能把整条路关起来",
+  "公墓":"公墓里只有一个新坟，碑上的字还没刻完",
+  "公开栏":"公开栏写着三百二十亩",
+  "账假":"公开栏三百二十亩、打印机两百四十六亩",
+  "三套账":"碑、公开栏、账本，三处数字三个说法",
+  "砖":"红砖墙第三排从右数第四、五块，拍两下快的、一下慢的",
+  "墙后":"墙内是石路和砖房，有肉味，有布匹晾在绳上",
+  "流程":"进出的车都要报数，进去的记账，出来的不记",
+  "货":"墙内有人谈「货」的配额，像谈粮食",
+  "暗语":"「白面先生」是给外面人听的称呼",
+  "高领":"那个称呼指向高领",
+  "村史":"抄下来的一份村史",
+  "假村史":"村史只写好事，一件坏事都没有",
+  "怕事":"村里人一被问到旧事，就去看村委会的方向",
+  "利润":"一亩地成本二百四、收八百",
+  "俱乐部":"俱乐部里有被扶进休息区、再没自己走出来的人",
+  "处理":"处理中心一头进人，一头出「商品」，中间有秤和台账",
+  "器官":"器官的价目表按血型和配型标价",
+  "库存":"箱子有编号没有名字，标着可动、不可动、留",
+  "流水线":"那条流水线在动，你没看清上面是什么",
+  "找的人":"摊主说，今晚要过手的都在地堡那边",
+  "流程表":"地堡与实验室的交接登记",
+  "仓库":"大仓库一半是粮，一半是盖着帆布的箱子，尺寸和人差不多",
+  "处理中心":"地堡深处有一间「处理中心」，货都往那儿送",
+  "收人":"门房说今晚收六个，都是外头收的、没人报的",
+  "缺口":"地堡里的人已经知道自己少了一个人",
+  "点货":"白班点货，搬了七趟簿子上记五趟",
+  "夜运":"夜里一车卸下十一个人，六个能走五个是抬进去的"
+};
+function reportLines(){
+  var out = [];
+  for (var k in G.flags){
+    if (k.indexOf("know.") === 0){
+      var key = k.slice(5);
+      if (REPORT[key]) out.push(REPORT[key]);
+    }
+  }
+  var evn = count("ev.");
+  for (var i = 0; i < evn; i++) out.push("你现场拍下、抄下的第 " + (i + 1) + " 份东西");
+  return out;
+}
+function verdict(n){
+  if (has("cost.没进去"))
+    return {t:"写不出一份能签字的报告", s:"你没进那道墙。你写得出外围，写不出里面。"};
+  if (n >= 8) return {t:"能签字", s:"你写得出结论，也写得出依据。唐晖会批，也可能不会。"};
+  if (n >= 5) return {t:"交得上去，签不了字", s:"你有东西可写，但每一句都得加「据推测」。"};
+  return {t:"写不出一份能签字的报告", s:"你只写得出你看见了什么。"};
+}
+
+/* ==================================================================
+   结算
+   ================================================================== */
+function renderEnd(){
+  dropProgress();
+  saveCarry();
+  setHead("天亮之前", "");
+  drawStats();
+  var m = $("main"); m.innerHTML = "";
+  m.appendChild(mapBlock("lab","天亮之前"));
+
+  var sect = el("div","sect");
+  var title = G.dead ? "这一趟没有人回去"
+            : (G.downed ? "被抬出村口" : (has("cost.没进去") ? "墙外的一夜" : "报告"));
+  sect.appendChild(el("div","place", title));
+
+  var out = el("div","out");
+  out.appendChild(el("div","h", G.dead ? "结果" : "你带回去的东西"));
+  var body = el("div","body");
+  if (G.dead){
+    body.appendChild(el("p", null, "唐晖会等三天，然后把这趟列为「货损」。"));
+    body.appendChild(el("p", null, "村子那边不会有人提起你。他们连你的名字都没写进簿子。"));
+  } else if (G.downed){
+    body.appendChild(el("p", null, "你活着。你看见的东西都在脑子里，没有一样能拿出手。"));
+    body.appendChild(el("p", null, "唐晖会问你怎么弄成这样。你说不清楚，也不必说清楚。"));
+  } else if (has("cost.没进去")){
+    body.appendChild(el("p", null, "你没有进那道墙。"));
+    body.appendChild(el("p", null, "你交得上去的只有一份外围观察：三趟车、进出的报数、车斗上的血。"));
+    body.appendChild(el("p", null, "这些不够签字。唐晖看了两页，把文件合上，说：「下次吧。」"));
+  } else {
+    body.appendChild(el("p", null, "这一趟你攒下证据 " + count("ev.") + " 份、已知 " + count("know.") + " 条，写得出 " + reportLines().length + " 条报告。"));
+    var proof = reportLines();
+    if (proof.length){
+      body.appendChild(el("p", null, "你写进报告的是这几条（共 " + proof.length + " 条）："));
+      var show = proof.slice(0, 8);
+      show.forEach(function(t){ body.appendChild(el("p", "doc", "· " + t)); });
+      if (proof.length > show.length) body.appendChild(el("p", "doc", "· ……另 " + (proof.length - show.length) + " 条，附在后面。"));
+    } else {
+      body.appendChild(el("p", null, "你一条也写不进去。"));
+    }
+    var deep = has("know.处理") || has("know.器官") || has("know.库存")
+            || has("know.点货") || has("know.夜运");
+    var mid  = has("know.俱乐部") || has("know.货") || has("know.暗语") || has("know.仓库");
+    body.appendChild(el("p", null,
+      deep
+        ? "你写得出这个村子在做什么：一头进人，一头出商品，中间有秤、有编号牌、有台账。这一段唐晖会往下翻。"
+        : (mid
+          ? "你写得出这个村子在做什么，但写不出它怎么做。你知道有人被送进去，不知道送进去以后变成了什么。"
+          : "你写的都是外围：账、碑、岗哨、进出报数。这些东西能证明村子在说谎，证明不了它在干什么。")));
+  }
+  out.appendChild(body); sect.appendChild(out);
+
+  var out2 = el("div","out");
+  out2.appendChild(el("div","h","委任"));
+  var b2 = el("div","body");
+  b2.appendChild(el("p", null, {"评估":"你要的是评估：这个下游值不值得买。",
+    "查账":"你要的是账：村里报的「货损」为什么对不上。",
+    "私事":"你要的是人：那个在这批「货」里的人。"}[G.cause] || ""));
+  var V = verdict(reportLines().length);
+  b2.appendChild(el("p", null, "【" + V.t + "】" + V.s));
+  out2.appendChild(b2); sect.appendChild(out2);
+
+  var out3 = el("div","out");
+  out3.appendChild(el("div","h","下一周目"));
+  var b3 = el("div","body");
+  var grown = [];
+  for (var k in G.skills){ if (G.skills[k].bonus) grown.push(k + " +" + G.skills[k].bonus + "（" + sk(k) + "%）"); }
+  b3.appendChild(el("p", null, grown.length ? grown.join("　") : "这一趟没有练出手感。"));
+  b3.appendChild(el("p","fact","熟练加成会带进下一周目。技能到 90 封顶；只有被改造过的东西才能往上走。"));
+  out3.appendChild(b3); sect.appendChild(out3);
+
+  m.appendChild(sect);
+
+  var row = el("div","btnrow");
+  var b = el("button","main","再 走 一 遍");
+  b.onclick = function(){ newGame(); renderBrief(); };
+  row.appendChild(b); m.appendChild(row);
+  var ft = el("div","foot");
+  ft.innerHTML = "失败不可怕。下一周目继承技能熟练度——倒在这儿，这一趟也算走完了。<br>本作取材自一场真实跑团的记录（第九季下·再聚，第 7、8、11、12 场）；人物与数值是改编的。";
+  m.appendChild(ft);
+}
+
+newGame();
+renderBrief();
+</script>
+<a class="homebtn" href="index.html" title="回到首页" aria-label="回到首页"><i>🏠</i><span>首页</span></a>
+
+<script>
+/* ── 回到首页：拖得动（与其它几页同一段） ── */
+(function () {
+  var a = document.querySelector(".homebtn");
+  if (!a) return;
+  var sx = 0, sy = 0, ox = 0, oy = 0, drag = false, moved = false;
+  function grab(e) {
+    if (e.button != null && e.button !== 0) return;
+    var r = a.getBoundingClientRect();
+    a.style.left = r.left + "px"; a.style.top = r.top + "px";
+    a.style.right = "auto"; a.style.bottom = "auto";
+    a.classList.add("grabbing");
+    sx = e.clientX; sy = e.clientY; ox = r.left; oy = r.top;
+    drag = true; moved = false;
+    e.preventDefault();
+  }
+  function haul(e) {
+    if (!drag) return;
+    var dx = e.clientX - sx, dy = e.clientY - sy;
+    if (!moved && Math.abs(dx) + Math.abs(dy) > 5) moved = true;
+    var w = a.offsetWidth, h = a.offsetHeight;
+    a.style.left = Math.min(Math.max(0, ox + dx), window.innerWidth - w) + "px";
+    a.style.top = Math.min(Math.max(0, oy + dy), window.innerHeight - h) + "px";
+  }
+  function drop() { if (!drag) return; drag = false; a.classList.remove("grabbing"); }
+  a.addEventListener("pointerdown", grab);
+  window.addEventListener("pointermove", haul);
+  window.addEventListener("pointerup", drop);
+  window.addEventListener("pointercancel", drop);
+  a.addEventListener("click", function (e) {
+    if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; }
+  }, true);
+  a.addEventListener("dragstart", function (e) { e.preventDefault(); });
+})();
+</script>
+</body>
+</html>

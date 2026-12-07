@@ -6,7 +6,7 @@
 <title>黑柩 小游戏</title>
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
-<meta name="description" content="《黑柩》同人网页小游戏四件：戡乱政府·用印五日、命途转盘·北沙、和平会议·七日、命途转盘·启示录教团国；另有四份测验：意识形态、MBTI、九型人格、交叉。">
+<meta name="description" content="《黑柩》同人网页小游戏六件：跑团模拟（四季常村·红砖墙、北沙·两大惨案）、小文游（戡乱政府·用印五日、和平会议·七日）、命途转盘（北沙、启示录教团国）；另有四份测验：意识形态、MBTI、九型人格、交叉。">
 <style>
 /* 配色与字体取自《命途转盘 · 北沙》，保持同一套纸墨 */
 :root{
@@ -44,7 +44,7 @@ h1{margin:0;font-size:clamp(26px,7vw,44px);letter-spacing:.22em;font-weight:400}
 .sub{margin:6px 0 0;font-size:clamp(11px,3vw,13px);color:var(--dim);letter-spacing:.14em}
 
 /* ── 卡片 ── */
-.cards{display:grid;gap:14px;margin:22px 0 0}
+.cards{display:grid;gap:14px;margin:14px 0 0}
 .card{position:relative;display:block;border:1px solid var(--rule);background:var(--paper2);
   border-radius:2px;padding:18px 18px 16px;border-left:6px solid var(--rule2);
   transition:background .12s;min-height:44px}
@@ -92,16 +92,16 @@ footer .site{letter-spacing:.14em;color:var(--ink2)}
 .legal ol{margin:0;padding-left:1.4em}
 .legal li{margin:3px 0}
 
-/* ── 测试栏（置顶）── */
-.tests{margin:26px 0 0}
-.tests h2{margin:0;font-size:clamp(15px,4vw,18px);letter-spacing:.16em;font-weight:400;
+/* ── 栏目（游戏与测试共用一套）── */
+.tests,.cate{margin:26px 0 0}
+.tests h2,.cate h2{margin:0;font-size:clamp(15px,4vw,18px);letter-spacing:.16em;font-weight:400;
   display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.tests h2 .cnt{font-size:11px;letter-spacing:.18em;color:var(--faint);
+.tests h2 .cnt,.cate h2 .cnt{font-size:11px;letter-spacing:.18em;color:var(--faint);
   border:1px solid var(--rule);padding:1px 7px;border-radius:2px}
-.tests .lede{margin:8px 0 14px;font-size:clamp(12px,3.1vw,13.5px);color:var(--dim);max-width:64em}
+.tests .lede,.cate .lede{margin:8px 0 0;font-size:clamp(12px,3.1vw,13.5px);color:var(--dim);max-width:64em}
 .card.c-steel{border-left-color:var(--steel)}
 
-/* ── 三套布局（与四件游戏同一套判定）── */
+/* ── 三套布局（与各件游戏同一套判定）── */
 body[data-layout="tall"] .cards{grid-template-columns:1fr}
 body[data-layout="wide-short"] .cards{grid-template-columns:1fr;gap:10px}
 body[data-layout="wide-short"] .card{padding:14px 14px 12px}
@@ -128,9 +128,97 @@ body[data-layout="desktop"] .wrap{max-width:1120px;padding:0 28px}
     <div class="stamp">黑柩<br>小游戏</div>
     <div>
       <h1>黑柩 小游戏</h1>
-      <p class="sub">后启示录的彷徨世界 · 网页小游戏四件 · 测验四份</p>
+      <p class="sub">后启示录的彷徨世界 · 网页小游戏六件（三个栏目） · 测验四份</p>
     </div>
   </header>
+
+  <section class="cate">
+    <h2>跑团模拟 <span class="cnt">两件</span></h2>
+    <p class="lede">两件都把你放回现场，而不是让你扮演一个位置：一件是替人跑农资的外地人，
+       一件是站在某个人旁边的目击者。取材自跑团记录与真实发生过的两案——
+       正文以记录为主，补写的地方会标明。</p>
+    <div class="cards">
+
+      <a class="card c-red" href="sijichangcun.html">
+        <div class="idx">跑团模拟 01</div>
+        <h2>四季常村 · 红砖墙</h2>
+        <p class="one">你是替光胜跑农资的外地人。一天一夜，进一个村子，回来写一份报告。</p>
+        <p class="feat">墙外老实，墙内吃人</p>
+        <ul class="stats"><li data-size="sijichangcun">82 KB</li><li>10–15 分钟</li><li>幕一与幕二</li><li>四条进法</li></ul>
+        <p class="note">四条进法通向不同的正文；地下最多进两间房；结算看你写得出几条报告。
+          含人口买卖、器官与尸体处理的描写。</p>
+        <span class="go">进村 →</span>
+      </a>
+
+      <a class="card c-red" href="qunxing.html">
+        <div class="idx">跑团模拟 02</div>
+        <h2>北沙 · 两大惨案</h2>
+        <p class="one">十一天里，这座城发生两起惨案。四幕，你在五个位置里挑四个站着。</p>
+        <p class="feat">站在谁旁边，就看见谁的版本</p>
+        <ul class="stats"><li data-size="qunxing">55 KB</li><li>约 10 分钟</li><li>四幕 · 五个位置</li><li>四块证言</li></ul>
+        <p class="note">每幕选完会有一行「史实」，告诉你当事人当时做的是哪一件。站不满四处，
+          末尾会说「别处的证言，你手上没有」。</p>
+        <span class="go">入城 →</span>
+      </a>
+
+    </div>
+  </section>
+
+  <section class="cate">
+    <h2>小文游 <span class="cnt">两件</span></h2>
+    <p class="lede">篇幅短、单线，一个下午能走完。适合先拿它们熟悉这套纸墨。</p>
+    <div class="cards">
+
+      <a class="card c-red" href="yongyin.html">
+        <div class="idx">小文游 01</div>
+        <h2>戡乱政府 · 用印五日</h2>
+        <p class="one">你是戡乱政府第四办事口掌印的人。五天，三十份材料，一枚章。</p>
+        <p class="feat">短小精悍，小有回味</p>
+        <ul class="stats"><li data-size="yongyin">28 KB</li><li>3–5 分钟</li><li>6 个结局</li></ul>
+        <p class="note">含行政暴力与处刑描写。只做一件事：用印。进度不保存，刷新即重来。</p>
+        <span class="go">开始用印 →</span>
+      </a>
+
+      <a class="card" href="qiri.html">
+        <div class="idx">小文游 02</div>
+        <h2>和平会议 · 七日</h2>
+        <p class="one">中分山天寨洋馆，战后五年四月，一场开七天的会议——你是听差。</p>
+        <p class="feat">简单模拟，可供试手</p>
+        <ul class="stats"><li data-size="qiri">49 KB</li><li>约 10 分钟</li><li>北沙 · 外传</li></ul>
+        <p class="note">体量小，适合当第一件。进度不保存，刷新即重来。</p>
+        <span class="go">入席听差 →</span>
+      </a>
+
+    </div>
+  </section>
+
+  <section class="cate">
+    <h2>命途转盘 <span class="cnt">两件</span></h2>
+    <p class="lede">同一套「命途之轮十二签 · 一命」的骨架：一局就是一生。这一栏目里的进度会存在你自己的浏览器里。</p>
+    <div class="cards">
+
+      <a class="card c-red" href="beisha.html">
+        <div class="idx">命途转盘 01</div>
+        <h2>命途转盘 · 北沙 · 白色恐怖</h2>
+        <p class="one">你是北沙宪兵队里的一名宪兵，从入城那天到清场之后，一整年。</p>
+        <p class="feat">体验较长，故事严肃</p>
+        <ul class="stats"><li data-size="beisha">559 KB</li><li>约 40–60 分钟</li><li>148 件事件 · 45 个结局</li><li>两个身份可玩</li></ul>
+        <p class="note">篇幅最长，建议留出整块时间。含暴力与政治迫害描写。</p>
+        <span class="go">进入转盘 →</span>
+      </a>
+
+      <a class="card c-gold" href="jiaotuan.html">
+        <div class="idx">命途转盘 02</div>
+        <h2>命途转盘 · 启示录教团国</h2>
+        <p class="one">在教团国里过完一生：从入学到入土，十二签一轮，命途之轮转一生。</p>
+        <p class="feat">人生之旅，仅供参考</p>
+        <ul class="stats"><li data-size="jiaotuan">320 KB</li><li>十二签一轮</li><li>卷二 · 教团国</li></ul>
+        <p class="note">命途转盘系列的早期版本（2026-10-10），参数未经与《北沙》同等校验，仅供参考。</p>
+        <span class="go">转这一生 →</span>
+      </a>
+
+    </div>
+  </section>
 
   <section class="tests">
     <h2>测试 <span class="cnt">四份</span></h2>
@@ -177,50 +265,6 @@ body[data-layout="desktop"] .wrap{max-width:1120px;padding:0 28px}
     </div>
   </section>
 
-  <section class="cards">
-
-    <a class="card c-red" href="yongyin.html">
-      <div class="idx">01</div>
-      <h2>戡乱政府 · 用印五日</h2>
-      <p class="one">你是戡乱政府第四办事口掌印的人。五天，三十份材料，一枚章。</p>
-      <p class="feat">短小精悍，小有回味</p>
-      <ul class="stats"><li data-size="yongyin">28 KB</li><li>3–5 分钟</li><li>6 个结局</li></ul>
-      <p class="note">含行政暴力与处刑描写。只做一件事：用印。进度不保存，刷新即重来。</p>
-      <span class="go">开始用印 →</span>
-    </a>
-
-    <a class="card c-red" href="beisha.html">
-      <div class="idx">02</div>
-      <h2>命途转盘 · 北沙 · 白色恐怖</h2>
-      <p class="one">你是北沙宪兵队里的一名宪兵，从入城那天到清场之后，一整年。</p>
-      <p class="feat">体验较长，故事严肃</p>
-      <ul class="stats"><li data-size="beisha">559 KB</li><li>约 40–60 分钟</li><li>148 件事件 · 45 个结局</li><li>两个身份可玩</li></ul>
-      <p class="note">篇幅最长，建议留出整块时间。含暴力与政治迫害描写。</p>
-      <span class="go">进入转盘 →</span>
-    </a>
-
-    <a class="card" href="qiri.html">
-      <div class="idx">03</div>
-      <h2>和平会议 · 七日</h2>
-      <p class="one">中分山天寨洋馆，战后五年四月，一场开七天的会议——你是听差。</p>
-      <p class="feat">简单模拟，可供试手</p>
-      <ul class="stats"><li data-size="qiri">49 KB</li><li>约 10 分钟</li><li>北沙 · 外传</li></ul>
-      <p class="note">体量最小的一件，适合先拿它熟悉这套纸墨界面。</p>
-      <span class="go">入席听差 →</span>
-    </a>
-
-    <a class="card c-gold" href="jiaotuan.html">
-      <div class="idx">04</div>
-      <h2>命途转盘 · 启示录教团国</h2>
-      <p class="one">在教团国里过完一生：从入学到入土，十二签一轮，命途之轮转一生。</p>
-      <p class="feat">人生之旅，仅供参考</p>
-      <ul class="stats"><li data-size="jiaotuan">320 KB</li><li>十二签一轮</li><li>卷二 · 教团国</li></ul>
-      <p class="note">命途转盘系列的早期版本（2026-10-10），参数未经与《北沙》同等校验，仅供参考。</p>
-      <span class="go">转这一生 →</span>
-    </a>
-
-  </section>
-
     <div class="legal">
       <h3>声明</h3>
       <ol>
@@ -228,27 +272,29 @@ body[data-layout="desktop"] .wrap{max-width:1120px;padding:0 28px}
         <li>本站为爱好者作品，<strong>非原作者发布</strong>，不代表原作者立场；设定与黑柩其他内容可能不相容。</li>
         <li>作品取材于设定集的某些时期，并对其未写明处作了<strong>推定与补写</strong>；介意剧透者请先读设定集。</li>
         <li>内容含<strong>行政暴力、政治迫害、处刑与死亡</strong>的描写，请自行判断是否适合阅读与游玩。</li>
-        <li>四件游戏都是单文件网页。<strong>两件命途转盘会把进度存在你自己的浏览器里</strong>——
+        <li>六件游戏都是单文件网页。<strong>两件命途转盘与两件跑团模拟</strong>会把进度存在你自己的浏览器里——
         关掉再打开会问一句「继续上次」；《用印五日》《和平会议》不保存，刷新即重来。</li>
       <li>四份测验同样会把半途进度与最近一次结果存在<strong>你自己的浏览器</strong>里；
         换设备、清缓存或换浏览器，就要重测。</li>
-      <li>每一页都有一个 <strong>🏠</strong> 悬浮按钮：四件游戏在<strong>右上角</strong>、四份测验在<strong>右下角</strong>（《用印》大屏端在左下角，免得压住额度面板）。它<strong>拖得动</strong>——真挡住内容，按住拖开就行；手机上也只留一个房子图标。</li>
+      <li>每一页都有一个 <strong>🏠</strong> 悬浮按钮：六件游戏在<strong>右上角</strong>（《用印》大屏端在左下角，免得压住额度面板）、四份测验在<strong>右下角</strong>。它<strong>拖得动</strong>——真挡住内容，按住拖开就行；手机上也只留一个房子图标。</li>
         <li>《黑柩》相关内容版权归原作者所有；全部人物、组织、事件均属虚构。</li>
       </ol>
     </div>
 
   <section class="rel">
-    <h2>八件东西的关系，以及从哪开始</h2>
-    <p>八件的底子都是同一份设定集，但<b>位置不同</b>：四件游戏把你放进某个人身上，过一段别人的日子；
-       四份测验反过来，把你自己的立场与性格拎出来，放到这个世界里量一量。</p>
+    <h2>十件东西的关系，以及从哪开始</h2>
+    <p>十件的底子都是同一份设定集，但<b>位置不同</b>：六件游戏把你放进某个人身上、或放进某段现场里，
+       过一段别人的日子；四份测验反过来，把你自己的立场与性格拎出来，放到这个世界里量一量。</p>
     <dl>
+      <dt><b>跑团模拟</b>（四季常村 · 两大惨案）</dt>
+      <dd>两件都取材自具体的记录：一件是替光胜跑农资的外地人一天一夜进一个村子，
+          一件是十一天里两起惨案的四个位置。正文以记录为主，补写处会标「补写」。</dd>
       <dt><b>命途转盘</b>（北沙 · 教团国）</dt>
       <dd>一个系列，同一套「命途之轮十二签 · 一命」的骨架：一局就是一生。
           教团国是卷二、早期版本；北沙是卷四、后来做得更厚的一件。</dd>
-      <dt><b>和平会议 · 七日</b></dt>
-      <dd>《北沙》的外传：同一片北沙、同一个月份，换一个位置——你是会上的听差。</dd>
-      <dt><b>戡乱政府 · 用印五日</b></dt>
-      <dd>独立小件，取材于同一段时期的北沙。全作只有一个动词：用印。</dd>
+      <dt><b>小文游</b>（用印五日 · 七日）</dt>
+      <dd>两件篇幅短的：一件是戡乱政府掌印的人，五天三十份材料；一件是《北沙》的外传，
+          同一片北沙、换一个位置——你是会上的听差。</dd>
       <dt><b>意识形态 · 立场测验</b></dt>
       <dd>一百二十二问，量你在八根轴上的位置，再落到八十二个名目里最近的那一个。
           与下面三份互不影响，可以单独测、单独分享。</dd>
@@ -258,10 +304,12 @@ body[data-layout="desktop"] .wrap{max-width:1120px;padding:0 28px}
     </dl>
     <p class="lane">想玩：由轻到重</p>
     <ol class="order">
-      <li><span class="n">一</span>《和平会议 · 七日》——十分钟，先熟悉这套纸墨</li>
-      <li><span class="n">二</span>《用印五日》——五分钟，最短，也最容易记住</li>
-      <li><span class="n">三</span>《命途转盘 · 北沙》——正餐，留出一小时</li>
-      <li><span class="n">四</span>《命途转盘 · 启示录教团国》——早期版本，当参考看</li>
+      <li><span class="n">一</span>《用印五日》——五分钟，最短，也最容易记住</li>
+      <li><span class="n">二</span>《和平会议 · 七日》——十分钟，先熟悉这套纸墨</li>
+      <li><span class="n">三</span>《北沙 · 两大惨案》——十分钟，四个位置，站在谁旁边就看见谁的版本</li>
+      <li><span class="n">四</span>《四季常村 · 红砖墙》——十几分钟，四条进法，写得出几条报告</li>
+      <li><span class="n">五</span>《命途转盘 · 北沙》——正餐，留出一小时</li>
+      <li><span class="n">六</span>《命途转盘 · 启示录教团国》——早期版本，当参考看</li>
     </ol>
     <p class="lane">想测：先做两份认知，再进交叉</p>
     <ol class="order">
@@ -278,7 +326,7 @@ body[data-layout="desktop"] .wrap{max-width:1120px;padding:0 28px}
     <p class="site">darkcoffin-game.hubingsf.cn</p>
     <p class="links">友情链接：<a href="https://darkcoffin.hubingsf.cn">黑柩创作站</a> ·
        <a href="https://darkcoffin-wiki.hubingsf.cn">黑柩 Wiki</a></p>
-    <p>最近更新：<span id="updated"><!--UPDATED-->2026-12-02<!--/UPDATED--></span></p>
+    <p>最近更新：<span id="updated"><!--UPDATED-->2026-12-08<!--/UPDATED--></span></p>
 
   </footer>
 
@@ -286,7 +334,7 @@ body[data-layout="desktop"] .wrap{max-width:1120px;padding:0 28px}
 
 <script>
 "use strict";
-/* 与四件游戏同一套布局判定：纯函数，可被脚本断言 */
+/* 与各件游戏同一套布局判定：纯函数，可被脚本断言 */
 function layoutFor(w, h){
   if (h < 480 && w > h) return "wide-short";
   if (w >= 900 && w > h) return "desktop";

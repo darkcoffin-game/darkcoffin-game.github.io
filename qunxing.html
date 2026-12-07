@@ -1,0 +1,1091 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e9e6df">
+<title>北沙 · 两大惨案</title>
+<style>
+:root{
+  --paper:#e9e6df; --bg:#f3f1ea; --ink:#141312; --ink2:#4a4640;
+  --red:#9c1f1f; --line:#c9c3b6; --rule:rgba(20,19,18,.055);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:"Songti SC","SimSun","Source Han Serif SC","Noto Serif CJK SC",serif;
+  font-size:15px; line-height:1.85; letter-spacing:.02em; min-height:100dvh;
+}
+#app{max-width:560px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;
+  background:repeating-linear-gradient(0deg,var(--rule) 0 1px,transparent 1px 26px),var(--bg)}
+header{display:flex;align-items:center;gap:10px;padding:10px 14px 9px;
+  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;
+  background:linear-gradient(#f3f1ea,#f3f1eaf2);backdrop-filter:blur(3px)}
+.mark{font-size:11px;line-height:1.15;letter-spacing:.12em;color:var(--red);
+  border:1px solid var(--red);padding:4px 5px;border-radius:2px;flex:0 0 auto;text-align:center}
+#date{font-size:13px;letter-spacing:.06em;flex:1 1 auto;min-width:0;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#who{font-size:11px;color:var(--ink2);flex:0 0 auto;letter-spacing:.06em}
+main{flex:1 1 auto;padding:0 0 18px}
+
+#cover{padding:32px 22px 24px;text-align:center}
+#cover h1{margin:0;font-size:34px;letter-spacing:.2em;font-weight:400;
+  text-indent:.2em;color:var(--ink)}
+#cover .sub{margin-top:10px;font-size:12px;letter-spacing:.16em;color:var(--ink2)}
+#cover .seal{margin:20px auto 0;width:64px;height:64px;border:2px solid var(--red);
+  color:var(--red);border-radius:3px;display:flex;align-items:center;justify-content:center;
+  font-size:17px;line-height:1.1;letter-spacing:.06em;transform:rotate(-4deg);opacity:.84;padding:4px}
+#cover .note{margin:22px auto 0;max-width:330px;text-align:left;
+  font-size:13px;line-height:1.95;color:var(--ink2)}
+#cover .note b{color:var(--ink);font-weight:400}
+.btnrow{padding:16px 20px 0;display:flex;gap:10px}
+button{font-family:inherit;font-size:15px;letter-spacing:.14em;cursor:pointer;
+  border-radius:2px;border:1px solid var(--line);background:#f3f1ea;color:var(--ink);
+  min-height:50px;padding:0 16px;transition:background .12s,transform .08s}
+button:active{transform:translateY(1px) scale(.99);background:#e6e2d8}
+button.main{flex:1 1 auto;border-color:var(--red);color:var(--red);background:#f0e6e3}
+button.ghost{flex:0 0 auto;color:var(--ink2);font-size:13px}
+
+#who-card{margin:16px 20px 0;border:1px solid var(--line);border-radius:2px;background:#f5f3ec;
+  padding:0 14px;font-size:12.5px;line-height:1.95;color:var(--ink2)}
+#who-card summary{cursor:pointer;font-size:11.5px;letter-spacing:.14em;color:var(--ink2);
+  padding:11px 0;list-style:none}
+#who-card summary::-webkit-details-marker{display:none}
+#who-card summary::before{content:"+ ";}
+#who-card[open] summary::before{content:"- ";}
+#who-card p{margin:0 0 9px}
+#who-card b{color:var(--ink);font-weight:400}
+
+#mapwrap{padding:8px 14px 0}
+#map{width:100%;height:auto;display:block;overflow:visible}
+.cap{display:flex;justify-content:space-between;align-items:baseline;
+  padding:0 2px 6px;font-size:10px;letter-spacing:.16em;color:#8b8477;
+  border-bottom:1px solid var(--line)}
+.road{stroke:#b9b2a3;stroke-width:3.2;stroke-linecap:round;fill:none}
+.node{fill:#f3f1ea;stroke:var(--ink2);stroke-width:1.1}
+.node.on{fill:var(--red);stroke:var(--red)}
+.ring{fill:none;stroke:var(--red);stroke-width:1;opacity:.55}
+.lbl{font-size:12.5px;fill:var(--ink);letter-spacing:.04em;
+  font-family:"Songti SC","SimSun","Source Han Serif SC",serif}
+.lbl.on{fill:var(--red)}
+.tick{font-size:9.5px;fill:#8b8477;letter-spacing:.04em}
+
+.sect{padding:6px 20px 0}
+.act{font-size:11px;letter-spacing:.24em;color:var(--red);margin:16px 0 4px}
+.lead{font-size:13px;color:var(--ink2);line-height:1.9;margin:0 0 12px;
+  padding-bottom:12px;border-bottom:1px solid var(--line)}
+.card{border:1px solid var(--line);border-radius:2px;background:#f5f3ec;
+  padding:13px 15px;margin-bottom:10px;cursor:pointer;transition:border-color .12s,background .12s}
+.card:active{background:#eee9de}
+.card .nm{font-size:16px;letter-spacing:.08em}
+.card .rl{font-size:11px;color:var(--ink2);letter-spacing:.06em;margin-top:2px}
+.card .br{font-size:13.5px;color:var(--ink);margin-top:8px;line-height:1.8}
+
+.place{font-size:11px;letter-spacing:.2em;color:var(--red);margin:14px 0 2px}
+.body p{margin:0 0 12px}
+.body p.doc{font-size:12.5px;color:var(--ink2);border-left:2px solid var(--line);
+  padding:2px 0 2px 11px;letter-spacing:.04em}
+.body p.pause{color:#8b8477;letter-spacing:.3em;text-align:center;margin:14px 0}
+.choices{padding:4px 20px 0}
+.choice{display:block;width:100%;text-align:left;margin-bottom:9px;
+  padding:13px 15px;line-height:1.7;font-size:14.5px;min-height:52px;background:#f5f3ec}
+.choice:active{background:#eee9de}
+.choice .n{color:var(--red);font-size:11px;letter-spacing:.1em;margin-right:7px}
+
+.out{background:#efeade;border:1px solid var(--line);border-radius:2px;padding:13px 16px;margin-top:4px}
+.out .h{font-size:10.5px;letter-spacing:.2em;color:var(--ink2);margin-bottom:7px}
+.body p.fact{font-size:13px;color:#3b3833;border-left:3px solid var(--red);padding:8px 0 2px 11px;margin:10px 0 2px;line-height:1.8}
+.foot{padding:16px 20px 24px;font-size:11px;color:#8b8477;letter-spacing:.06em;
+  text-align:center;line-height:1.9}
+
+/* ── 悬浮「回到首页」：印泥红，与其它几页同一套 ── */
+.homebtn{position:fixed;top:12px;right:12px;z-index:20;display:inline-flex;
+  align-items:center;gap:6px;padding:5px 9px;font-family:inherit;
+  font-size:12px;letter-spacing:.16em;text-indent:.16em;line-height:1.3;
+  color:var(--red);background:rgba(244,242,236,.95);border:1.5px solid var(--red);border-radius:2px;
+  text-decoration:none;box-shadow:0 1px 6px rgba(0,0,0,.07);transition:background .12s,color .12s}
+.homebtn i{font-style:normal;font-size:14px;font-weight:600;letter-spacing:0;text-indent:0;color:var(--red)}
+.homebtn:hover{background:var(--redbg)}
+@media (max-width:560px){
+  .homebtn{top:10px;right:8px;padding:4px 7px;gap:0}
+  .homebtn span{display:none}
+  .homebtn i{font-size:15px}
+}
+.homebtn{touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;
+  -webkit-touch-callout:none}
+.homebtn.grabbing{cursor:grabbing;opacity:.86}
+
+/* ── 存档提示 ── */
+.resumebox{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 14px;
+  padding:11px 14px;font-size:13.5px;background:var(--paper2);
+  border:1px solid var(--rule);border-left:4px solid var(--red);border-radius:2px}
+.resumebox b{font-weight:600;letter-spacing:.06em}
+.resumebox span{color:var(--dim)}
+
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="mark">两大<br>惨案</div>
+    <div id="date"></div>
+    <div id="who"></div>
+  </header>
+  <main id="main"></main>
+</div>
+
+<script>
+"use strict";
+
+/* ══════════ 本机存档 ══════════
+   每走一步写一次 localStorage；下次打开问一句「继续上次」。只存 G（纯数据）。 */
+var SAVE_KEY = "heijiu_save_qunxing", SAVE_VER = 1;
+function saveProgress() {
+  try {
+    if (!G) return;
+    var where = "第 " + (G.act + 1) + " 幕" +
+      (G.cur && CH[G.cur] ? " · " + CH[G.cur].name : "");
+    localStorage.setItem(SAVE_KEY, JSON.stringify({ v: SAVE_VER, t: Date.now(), where: where, g: G }));
+  } catch (e) {}
+}
+function resumeGame() {
+  var s = loadProgress();
+  if (!s) return;
+  G = s.g;
+  if (G.cur) renderScene(); else renderAct();
+}
+
+function _esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+function loadProgress() {
+  try {
+    var raw = localStorage.getItem(SAVE_KEY);
+    if (!raw) return null;
+    var s = JSON.parse(raw);
+    if (!s || s.v !== SAVE_VER || !s.g) return null;
+    return s;
+  } catch (e) { return null; }
+}
+function dropProgress() { try { localStorage.removeItem(SAVE_KEY); } catch (e) {} }
+function _savebar(after) {
+  var s = loadProgress();
+  if (!s) return;
+  var box = el("div", "resumebox");
+  box.innerHTML = "<b>上次那一局还没走完</b><span>" + _esc(s.where || "") + "</span>" +
+    '<button type="button" class="main">继续上次</button>' +
+    '<button type="button" class="ghost">从头开始</button>';
+  var bs = box.querySelectorAll("button");
+  bs[0].onclick = function () { resumeGame(); };
+  bs[1].onclick = function () { dropProgress(); box.remove(); };
+  after.insertBefore(box, after.firstChild);
+}
+
+
+/* ============ 人 ============ */
+var CH = {
+  hong:{name:"洪黎",  role:"宪兵队特务处 · 大佐",       home:"jun"},
+  mu:  {name:"木朽",  role:"第三机动大队 · 司令",       home:"jun"},
+  lang:{name:"郎河",  role:"北沙大学 · 学生",           home:"coll"},
+  lu:  {name:"路絮",  role:"希联人民警察 · 纠察队（她）", home:"coll"},
+  bing:{name:"一个兵",role:"第三机动大队 · 列兵",       home:"jun"}
+};
+
+/* ============ 四幕（五个位置，一局只站四处） ============ */
+var ACTS = [
+{
+  no:"一", title:"火", time:"四月底 · 夜", node:"shop",
+  lead:"商业城的群星电影院烧了一整夜。八百个座位，六百人以上没能出来。",
+  order:["hong","mu"],
+  scenes:{
+  hong:{
+    place:"北沙商业城 · 群星电影院",
+    text:[
+      "你在军区监狱的特殊监区待了半个钟头，把最后几个政治犯放了。封存记录，送他们去安全的地方。这是你那间「特务处」成立以来做的第一件实事。",
+      "你本来要接着审明月村抓的那两个村民。电椅和水刑都备下了。",
+      "下属冲进来的时候，你正让人去拿刑具。",
+      "「不好了洪长官……北沙商业城的群星电影院着火了！初步疏散失败！」",
+      "「警察局没有组织灭火吗？」",
+      "「宪兵队……已经抵达现场，但是那些人没有灭火，只是在戒严！」",
+      "「哦对，想起来了，」你说，「警局最近已经失去了最后几个消防员和设备，他们已经没有救灾能力了。」",
+      "你带了自己那一支防务大队去——它归宪兵队，但干的是守路口、挡人的活：装甲车、荷枪实弹、防毒面具。到的时候，八百人的影院里，各个安全通道都被人堵着。",
+      "里面一次接一次地响着小型爆炸。外面，第三机动大队的数十辆坦克配合步兵，把附近一千多民众围在一小片空地上。孩子嚎哭，老人发抖，青壮年扬着拳头跟宪兵据理力争。宪兵沉默地举着防暴盾，还在把人往里推。后面的宪兵在准备催泪瓦斯。",
+      "那个一身军服、喷着男士香水、发胶打得锃亮的瘦子走过来，满脸带笑。"
+    ],
+    choices:[
+    {n:"一",t:"按级别来。问他姓什么叫什么。",set:{},
+     out:[
+       "「长官，我最近已经升为大佐，您好像也是大佐，我们同级啊。既然您先说话，您还认识我，不如您先自我介绍如何？」",
+       "「哈哈还真是，应该是我先来呢。我叫木朽，是第三机动大队司令，很快就要成为少将咯。」",
+       "你说合作愉快，说火还是要救的，所以我们来帮忙了。",
+       "他掉头，震声：「一个人都别想出去！你们都有恐怖分子的嫌疑，出去者死！」",
+       "你无线电调自己的部队从各出口协防，包围了他的人，然后推开他，走向人群。",
+       "你回头看了他一眼。",
+       "「那六百个人，是你算进去的。」你说，「北沙还没发生过大规模流血——我不打算从今晚开始。」",
+      "缺口开了。大部分人有序地离开，伤者就地救治。"
+     ],
+     fact:"他当时走的就是这一路：先讲级别，把人认下来，再动手。"},
+    {n:"二",t:"不跟他讲。直接下令开缺口。",set:{},
+     out:[
+       "你越过他，无线电：「02呼叫铁壁，02呼叫铁壁！你部速来现场各出口协防！」",
+       "他的兵来得仓促，回头想拦，发现你们的装备更精良，又都是宪兵，就让了。",
+       "缺口开了。你对着疏散区喊：疏散第一，保持秩序，无需监督民众去向，事后再来追查。",
+       "木朽在你背后打电话。你没有回头。",
+       "第二天，你桌上多了一封信，宪兵队军事法庭的：妨碍军务嫌疑，请准时报到。"
+     ],
+     fact:"记录里，他先讲完了那套同级的话，才动手。第二天，军事法庭的传票到了。"},
+    {n:"三",t:"先问火势，把人救出来再谈别的。",set:{},
+     out:[
+       "你去找洪巢——你的伯父。热成像显示很多人已经被浓烟呛伤，里面没有找到任何有效的逃生通道；声学调查说里面囤的可能是烟花类易爆物。工兵在打开出入口，消防部队在灭火，提前准备的干粉都上了。",
+       "「预期死伤情况如何？」",
+       "「即便我们全力救援，应该也会造成六百人以上的伤亡。来得太晚了，在我们之前根本没有任何救援行动。」",
+       "第一个出入口打开的时候，工兵抬出来的尸体一具接一具，有成年人，也有很小的。",
+       "你攥紧了拳头。然后一枚小型爆炸在你附近响了。"
+     ],
+     fact:"他确实先问了数据，也确实被爆炸波及，昏了过去。第二天早上他在病床上醒来，手里还提着洪巢放在床前的一袋苹果。"}
+    ]
+  },
+  mu:{
+    place:"北沙商业城 · 群星电影院",
+    text:[
+      "你比洪黎先到。这是你今天唯一比他快的地方。",
+      "你带了数十辆坦克，配合步兵，把附近一千多民众围进一小片空地。防暴盾往前推，催泪瓦斯在后面备着。",
+      "你的理由很简单，也很干净：抓到犯人是件多大的功，你体会不到吗？",
+      "影院里的火在烧，一次接一次的小爆炸，刺耳而恐怖。附近的人因为火势和浓烟尖叫，四散奔逃。你不让他们走。",
+      "「一个人都别想出去！你们都有恐怖分子的嫌疑，出去者死！」",
+      "然后洪黎来了。他带的是军区防务第一大队，装甲车，探照灯，防毒面具。他跟你讲级别，讲合作愉快，讲火还是要救的。",
+      "他说完，你掉了头，喊了那句话。他没有再说话，直接调兵把你的人围了。",
+      "他的装备比你好。他的理由比你好听。而且说到底，你们都是宪兵。",
+      "你的兵让了。"
+    ],
+    choices:[
+    {n:"一",t:"让。今晚不跟他火并。",set:{},
+     out:[
+       "缺口开了，人往外走。你站在坦克边上看着，一句话没说。",
+       "洪黎的伯父洪巢在那边指挥救援，报出的数是六百人以上。",
+       "你打电话回地堡。高领听完，只问了一句：示威的事，你那边有没有消息。",
+       "你说有。四号。",
+       "他说好。"
+     ],
+     fact:"他让了缺口。但四号那天，他把这笔账连本带利讨了回来——换防、封锁、第一机动大队。"},
+    {n:"二",t:"不让。跟他顶着。",set:{},
+     out:[
+       "「小洪，你这是要跟我火并？」",
+       "「我只是做我该做的事。请命令您的部下配合我们让出缺口。」",
+       "「你呀，你呀。你知不知道你坏了多大的事？抓到犯人是件多大的功，你体会不到吗？」",
+       "「我再说第二遍，我只是在做我该做的事。」",
+       "「哎呀呀。救几个人又没有什么功劳，这些人全死了又怎么样？无非是被烟呛的，被火烧的罢了。别做多余的事，别搞得这些人到处传递恐慌，那我们就有的忙了。」",
+       "「你把一千人圈在这儿，」他说，「火就在他们背后烧。烧完了，你抓谁去交差？」",
+       "你没有立刻回答。你看着那片火，在心里算了一遍账。",
+       "「六百个死人，我担六成。」你说，「放走一个，我担十成。」",
+       "他没有接这句。他转身要去调兵。",
+       "你在背后补了一句，声音不大，刚好让他听见：「人死了，报个踩踏。北沙哪天不死人。」",
+       "他停了一下，没有回头。",
+       "「最后一遍。」他冷眼看着你，「滚开。」",
+       "他推开了你。他的兵比你多，装备比你好。你的人最后还是让了。",
+       "你站在原地，听着一千多人在缺口那边往外走。"
+     ],
+     fact:"记录里，他顶了三遍。那晚他的兵不够，他的位置也不够——最后他让了。"},
+    {n:"三",t:"让开缺口，把这笔账记下来。",set:{},
+     out:[
+       "你让了。你甚至让人去帮着抬伤员，做得比谁都周到。",
+       "回到车上，你写了一张纸条：四月，商业城，洪黎越权调兵，强开缺口，放走嫌疑人一千余名。",
+       "你把它折好，放进内袋。",
+       "这张纸你后来没有交上去。但它一直在。"
+     ],
+     fact:"补写 · 没有材料说木朽写过这张纸。这是给他的一个动作。"}
+    ]
+  }
+  }
+},
+{
+  no:"二", title:"同一场对话", time:"火灾之后 · 白天", node:"coll",
+  lead:"同一场谈话，一张桌子的两边。你在哪一边，就只能听见那一边，也只知道那一边。",
+  order:["lang","lu"],
+  scenes:{
+  lang:{
+    place:"北沙大学 · 咖啡馆包厢",
+    text:[
+      "包厢里两个人对坐着，一人看报纸，一人刷手机，像是漫不经心。",
+      "「郎河同志？很高兴见到你。我听我们其他的支部也都反映警局看管下的地方是安全的，是这样吧？」",
+      "「当然。」你说。然后你想起一件事，「警局的朋友还帮我处理了我哥的善后工作。」",
+      "「党不会忘记令兄的牺牲。人工湖村接应你的同志应该告诉你了吧？你家人已经安全了。抚恤金也交给他们托管了。」",
+      "你说你这次来市里是要恢复学业，想继续读书。但党需要你做什么，你一定会去做。",
+      "然后你说到了正题。",
+      "「抵抗阵线和十字军的战友们都被受害者家属还有自愿来报名的示威民众说服了，他们觉得『应该就是』宪兵队干的。我们跟他们分析了很久，您猜他们怎么说的？」",
+      "「人民觉得是宪兵队干的，我们已经尽力去和人民沟通了，我们无法强行扭转人民的想法。而且无论你们怎么说，都不能让宪兵队摆脱嫌疑。」",
+      "对面的人放下报纸。"
+    ],
+    choices:[
+    {n:"一",t:"照中央的意思办：只教自保，不碰口号。",set:{belief:"police"},
+     out:[
+       "「中央也预料到了这种可能。根据现状，我代表中央向你部提出建议，不要尝试说服了，培训示威者自我保护的必要方法，示威当天全程参与，保护示威群众，但不要影响他们的活动。」",
+       "你说好主意。我们也只能做到这了。",
+       "你回学校以后，教了三天：怎么系白丝带，怎么在人群里传哨，怎么把花藏在口袋里不被看出来，坦克压过来的时候往哪个方向跑。",
+       "你没有教他们该喊什么。"
+     ],
+     fact:"他接下来做的就是这个。四号那天，队伍喊的是「交出凶手！宪兵队有罪！」——不是中央想喊的那句「政府给出真相」。"},
+    {n:"二",t:"顺着战友。把「宪兵队干的」写进传单。",set:{belief:"police"},
+     out:[
+       "你印了传单。你写：电影院的门是从里头锁的，只有宪兵有权力锁一栋楼的门。",
+       "这句话没有错，也没有证据。但它是真的会被相信的那种话。",
+       "传单散出去的第三天，学校里有人来找你，说愿意在四号那天站到最前面。",
+       "你看着他的脸，忽然想起对面那个人说过的话：如果这样去示威，宪兵队很可能开枪镇压，到时候会产生民众伤亡。",
+       "你还是把传单发了出去。"
+     ],
+     fact:"他其实没有写这种传单。他接受了中央的建议，去教自保。"},
+    {n:"三",t:"劝他们别去。",set:{belief:"unknown"},
+     out:[
+       "你回去劝了。你说了两个钟头，说了宪兵队没有动机，说了路絮同志讲的那些话。",
+       "他们听完了。一个人说：「郎河，你说得都对。可我们不是去讲道理的。」",
+       "另一个人说：「我妹妹在里头。你让我别去？」",
+       "你没能劝住任何一个人。你也没有再劝第二次。",
+       "四号那天你还是去了，走在队伍里，什么也没喊。"
+     ],
+     fact:"他劝过。中央的结论是：派再多同志过来说服都不可能，反而还可能被他们影响。"}
+    ]
+  },
+  lu:{
+    place:"北沙大学 · 咖啡馆包厢",
+    text:[
+      "你以协助北沙警局查案的名义出青都，坐进这间包厢。侦察过了，安全。",
+      "对面是个学生，做过很久地下工作，哥哥刚牺牲。党要他好好读书，以后北沙大学很可能会有大事。",
+      "你带来了中央的初步分析。",
+      "「电影院里各个通道被囤积的烟花堵死，这有点像恐怖活动，但没有那么明显的特征。很奇特的事情，也很可能是意外。关键是凶手的线索是一点都没有，其他同志和我们在宪兵队的线人都去搜了，确实没有。中央的同志基本都认为宪兵队没有动机。」",
+      "「所以中央的意见是建议示威群众要求政府尽快调查真相，不要向这事是宪兵队干的去引导。一来，这事很可能确实不是宪兵队干的。二来——」",
+      "你放下茶杯。",
+      "「如果这样去示威，宪兵队很可能开枪镇压，到时候会产生民众伤亡。」"
+    ],
+    choices:[
+    {n:"一",t:"把话说完。建议他们保护群众，不要影响活动。",set:{},
+     out:[
+       "「不要尝试说服了，培训示威者自我保护的必要方法，示威当天全程参与，保护示威群众，但不要影响他们的活动。这个只是建议，你部可以提自己的意见。」",
+       "学生说好主意，我们也只能做到这了。",
+       "你把茶杯放下，看了他一会儿。他还是个学生。",
+       "「另外，郎河，你还是学生。同志们应该是希望你在学校读书的吧？」",
+       "他笑了笑，说他做好觉悟了，他做地下工作很久了，很有经验。",
+       "你说：毕竟你也是成年人，确实是有经验的同志，相信你。"
+     ],
+     fact:"她给的就是这条建议。四号那天，希共的人在队伍里全程没有发表意见，只在最后组织撤离时起了作用。"},
+    {n:"二",t:"加一句：口号必须改。这是纪律。",set:{},
+     out:[
+       "你说这是纪律。你说队伍里不许出现「宪兵队干的」这种话。",
+       "学生沉默了很久，说：我试试。",
+       "他试过了。四号那天，他站在队伍里，听见几千个人齐声喊「交出凶手！宪兵队有罪！」。",
+       "他没有办法。他连自己都没能说服。",
+       "你也没有再说什么。你只是提前把哨子分了下去。"
+     ],
+     fact:"中央没有下这条纪律。中央知道下不了——「派再多同志过来说服都不可能」。"},
+    {n:"三",t:"不表态。回去请示中央。",set:{},
+     out:[
+       "你说这事你要回去请示。让他先等。",
+       "他点头，说好。",
+       "你走的时候，他在楼下站着，看着你上车。",
+       "三天后中央的答复还是那一条：建议不引导，建议保护群众。等你的答复再传到他那里，已经是三号晚上。",
+       "来不及了。"
+     ],
+     fact:"补写 · 没有材料说中间有过这一次往返。但四号之前确实只剩几天。"}
+    ]
+  }
+  }
+},
+{
+  no:"三", title:"白丝带", time:"五月四日 · 上午", node:"city",
+  lead:"数千人从商业城出发，胳膊上系着白丝带。横幅上写着：交出凶手！宪兵队有罪！",
+  order:["lang","lu","bing"],
+  scenes:{
+  lang:{
+    place:"商业城 → 市政府",
+    text:[
+      "阴云密布。你在商业城集合，胳膊上系白丝带，手里举横幅。",
+      "来的人比你想的多。数千人，沉默地站在一起，成了市民围观的焦点。示威活动已经很久没在市区发生过了。",
+      "队伍出发，先到电影院附近。那里有很多宪兵把守，十分警觉。群众只是默默地看着他们，然后就离开了。",
+      "沿路往市政府走。你在别的街道上看见宪兵队的装甲车和坦克在行驶。",
+      "路过文艺街的时候，常驻在那里的青年同样沉默地看着队伍。有些人伸手敬礼，有些人只是站在高处睥睨。",
+      "半个钟头后，队伍到了政府门口。这里已经修了好几栋高楼，组成的院落比一年前大了许多。",
+      "有人开始喊。"
+    ],
+    choices:[
+    {n:"一",t:"举起横幅，跟着喊。",set:{belief:"police"},
+     out:[
+       "「交出凶手！宪兵队，你们为什么要拦着现场的人不走？我们需要真相！」",
+       "喊声一起，就压不住了。几千个人一起喊：交出凶手！宪兵队有罪！",
+       "政府门口早就被装备精良的宪兵队包围了。木朽站在停着的坦克上睥睨群众。高领没有现身。",
+       "喇叭响了：「安静！我来给你们解释！」",
+       "人群安静了几秒。然后是有人喊：高领，你要是心里没鬼就出来面对我们！别躲楼里！"
+     ],
+     fact:"他喊了。这段喊声在记录里是原话。"},
+    {n:"二",t:"不喊。只举着横幅沉默地走。",set:{belief:"unknown"},
+     out:[
+       "你一个字也没喊。你举着横幅，走到政府门口，站住。",
+       "别人在喊。几千个人的声音从你两边过去。",
+       "你想起那间咖啡馆，想起有人说过：如果这样去示威，宪兵队很可能开枪镇压。",
+       "你把这句话在心里又说了一遍，然后你看见了坦克。",
+       "木朽站在坦克上。高领没有现身。"
+     ],
+     fact:"他走在队伍里，随队伍前进，但没有发表意见。这是他接到的任务的边界。"},
+    {n:"三",t:"让队伍停在电影院门口。",set:{belief:"police"},
+     out:[
+       "你让前面的人停下来。你想让所有人看一眼那栋楼。",
+       "队伍停了几分钟。宪兵把守在那里，十分警觉，但没有动。",
+       "群众只是默默地看着那栋烧黑的楼，然后自己又开始走了。没有人下命令。",
+       "你被人流推着往前。半个钟头后，你站在政府门口，手里还是那条横幅。",
+       "你没有让人停下来。是队伍自己要走。"
+     ],
+     fact:"记录里，队伍在电影院没有停留：默默地看着他们，便离开了这里。"}
+    ]
+  },
+  lu:{
+    place:"商业城 → 市政府",
+    text:[
+      "你在队伍里。你不举横幅，也不喊。你的身份是人民警察，出青都的理由是协助北沙警局查案。",
+      "哨子在你口袋里。不止一个。",
+      "花不在你手上。三天里，它和白丝带一起分到了几十个人家里——有人在菜市场买，有人在自家院里种。今天出门的时候，每个人自己带着。",
+      "按计划，哨声要在最关键的时候响——不是开始，不是路上，是宪兵抬起枪口、手指搭上扳机的那一刻。",
+      "哨声响，队伍后面的人掏花。玫瑰，康乃馨，各种各样有着美好寓意的花。",
+      "这是三天里唯一一件你真正教会了他们的事。",
+      "队伍到了政府门口。宪兵排成了线列步兵的阵形。喇叭在响。"
+    ],
+    choices:[
+    {n:"一",t:"等。等枪抬起来再吹。",set:{whistle:"yes"},
+     out:[
+       "你等了。",
+       "你听见高领在屏幕里说完那句「我将认为各位是在进行一场叛乱」，听见下面有人回骂，听见几千个人又喊起来。",
+       "然后你听见：「全体注意，准备射击！」",
+       "士兵们听到这句，大多开始犹豫，然而还是陆续抬起了枪口。",
+       "你把哨子放进嘴里，吹了。后面接二连三地响起来。",
+       "几千个人伸手进口袋。宪兵们警觉至极，然后他们看清了那是什么。"
+     ],
+     fact:"哨声确实是在枪抬起来之后响的。记录原文：「这时，群众后方突然响起了好几声尖锐的哨声。」"},
+    {n:"二",t:"提前吹。不等。",set:{whistle:"early"},
+     out:[
+       "你提前吹了。",
+       "后面几个人跟着吹，但队伍前面没听见，还在往前走，还在喊。",
+       "花掏出来得早了。宪兵看见几千个人同时把手伸进口袋，第一反应是全体举枪，有人喊了一声趴下。",
+       "没有人开枪。但那一刻，队伍乱了，前面的人被后面的人挤倒，踩伤了不少。",
+       "等到真正该吹的时候，你的哨子已经吹空了。"
+     ],
+     fact:"记录里的哨声只有一次，在最紧的那一下。提前吹，就没有那一下了。"},
+    {n:"三",t:"不吹。让队伍自己走。",set:{whistle:"no"},
+     out:[
+       "你把哨子捏在手里，没有吹。",
+       "你告诉自己：不要影响他们的活动。这是建议，也是纪律。",
+       "枪抬起来了。几千个人站在广场上，什么也没有。",
+       "然后洪黎上了坦克，举起喇叭，替宪兵队辩解。人群里有人朝他喊。",
+       "你的哨子还在口袋里。它一直没响。"
+     ],
+     fact:"她的人吹了。花是那天唯一一次让宪兵的枪放下的东西。"}
+    ]
+  },
+  bing:{
+    place:"政府门前",
+    text:[
+      "你十九岁，第三机动大队，列兵。你今天早上把枪擦了两遍。",
+      "你原来归洪巢管，现在归木朽。大队里都说新司令难伺候，也说他会升少将。",
+      "你们在政府门口排成线列步兵的阵形。前面是几千个系白丝带的人，没带武器。",
+      "有人在你左边小声说：他们举的横幅上写着「交出凶手」。",
+      "你想起电影院那晚。你在外围站着，听见里面有爆炸声，也听见孩子哭。你们的命令是不让一个人出来。",
+      "后来是另一支部队来了，把缺口打开的。你那时候觉得松了口气，又觉得不该松这口气。",
+      "屏幕里高领在讲话。讲到一半，他说：全体注意，准备射击。"
+    ],
+    choices:[
+    {n:"一",t:"照命令。把枪抬起来。",set:{},
+     out:[
+       "你抬起来了。手不太稳，但抬起来了。",
+       "然后队伍后面响起了哨声。很多人同时把手伸进口袋。你以为是枪，你把保险打开了。",
+       "他们掏出来的是花。玫瑰，康乃馨。",
+       "最前面的人冲上来，把花递到你们手里：「兵爷，我们都是希联的同胞，我们都爱北沙！」",
+       "「求你们不要开枪！」",
+       "花是干的。有人出门时就把它揣在怀里，揣了一路。",
+      "你没有接，花掉在地上。你旁边的人接了。",
+       "再旁边的人也接了。"
+     ],
+     fact:"记录写的是「兵爷」这两个字。兵们接花，持枪的手开始颤抖。"},
+    {n:"二",t:"把枪放下。不等人喊。",set:{belief:"doubt"},
+     out:[
+       "你把枪放下了。你是这一排第一个。",
+       "后面的兵看了一眼，又看了一眼。没有人骂你。",
+       "洪黎在坦克上喊：「兄弟们！我们是来保卫政府的，我们只认手拿武器的反贼！」",
+       "有人跟着喊：「对！我们不是来杀老百姓的！」",
+       "然后你们成批地把枪放下，彷徨地等着下一步指令。",
+       "木朽在那边骂：「你们这些吃里爬外的畜生！看来老洪把你们教得挺不错啊！」"
+     ],
+     fact:"先喊的是洪黎，兵跟着喊。记录里这句「我们不是来杀老百姓的」是兵们自己说的。"},
+    {n:"三",t:"往后退。退出队列。",set:{belief:"doubt"},
+     out:[
+       "你往后退了半步，又半步。后面是装甲车，没地方退。",
+       "你站在那儿，枪还举着，人已经不在队列里了。",
+       "旁边的班长看了你一眼，什么也没说。",
+       "哨声响了，花递上来了，别人接了，别人把枪放下了。",
+       "你既没有接花，也没有放下枪。你就那样站着，一直到换防命令下来。"
+     ],
+     fact:"补写 · 没有材料写过一个兵退出队列。"}
+    ]
+  }
+  }
+},
+{
+  no:"四", title:"广场", time:"五月四日 · 下午", node:"city",
+  lead:"几分钟之后，事情定了。这几分钟里你在哪个位置，决定你看见什么。",
+  order:["hong","mu","bing"],
+  scenes:{
+  hong:{
+    place:"市政府门前",
+    text:[
+      "警局的人今晚一个都没有来。这不是他们的活，已经很久不是了。",
+      "你想起木朽昨晚说的那句「报个踩踏」。他说得很轻，像是已经在填表了。",
+      "你站在木朽附近的坦克上，举起喇叭。",
+      "「今晚开缺口的是我的人，」你说，「堵门的是他们。你们要恨，恨对了人。」",
+      "「这座城还没见过几百人一起躺下。」你补了一句，「我不想今晚见。」",
+      "人群里有人喊：你们不都穿这身皮？",
+      "又有人喊：那门是谁堵上的？！",
+      "你张了张嘴。广场上很安静。",
+      "「如果这事是我们干的，我们事后为什么要救援？」你接着说，「我们为什么要往电影院里放烟花，再引燃它？种种细节，说不通。」",
+      "「请大家相信，这件事不是宪兵队干的！」",
+      "你看向政府附近的士兵。",
+      "「把枪放下！」",
+      "士兵们纷纷看向木朽。木朽只是嘲弄地笑了笑。",
+      "「你们是谁的士兵？难道是洪先生的吗？保持阵型！」"
+    ],
+    choices:[
+    {n:"一",t:"继续喊。把话说完。",set:{belief:"not_police"},
+     out:[
+       "「兄弟们！我们是来保卫政府的，我们只认手拿武器的反贼！」",
+       "有人跟着你喊：「对！我们不是来杀老百姓的！」",
+       "宪兵们成批地把枪放下。",
+       "然后你的电话响了。高领在电话里笑：「洪先生，辛苦你了。来政府里吧，我们谈谈，你让你的人过来便是。」",
+       "你走进政府。每走一步，地面的震动就更大一点。不像装甲部队撤退。你掉头往外走。",
+       "大门封锁，一层层防爆机关从地底升起，把大楼和外面隔开。"
+     ],
+     fact:"他说的每一句都在记录原文里。他被骗进政府，也是原文。"},
+    {n:"二",t:"不辩了。只喊「把枪放下」。",set:{belief:"doubt"},
+     out:[
+       "你不讲道理了，只重复那三个字：把枪放下。",
+       "士兵还是看向木朽。木朽笑着问他们是谁的士兵。",
+       "枪没有放下。人群开始骚动。",
+       "你的电话在这时候响了。高领让你进政府谈。",
+       "你走进去了。你也听见了地面下的震动。"
+     ],
+     fact:"记录里，他先讲完了那一整套「为什么说不通」，才喊放枪。"},
+    {n:"三",t:"什么都不说。先把高领找出来。",set:{belief:"doubt"},
+     out:[
+       "你从坦克上下来，往政府大门走。你要当面问高领一句话。",
+       "门口的卫兵拦住你：「抱歉洪长官，高司令今天很忙。」",
+       "你回头看广场。木朽已经在打电话，队列在动，方向不对。",
+       "「无论是谁干的，」你说，「现在都无法挽回了。」",
+       "这句话说出口的时候，第一机动大队的坦克已经从侧街转出来了。"
+     ],
+     fact:"记录里，他是被高领一个电话叫进去的。"}
+    ]
+  },
+  mu:{
+    place:"市政府门前",
+    text:[
+      "你站在坦克上。高领没有现身。",
+      "喇叭里传出他的声音：「安静！我来给你们解释！」",
+      "人群安静了几秒，然后有人喊：高领，你要是心里没鬼就出来面对我们！别躲楼里！",
+      "你举起喇叭：「都给我闭嘴！高司令在向你们讲话！」",
+      "你做了个手势，周围的宪兵全部举起枪，双手把枪放在胸口，成警备状态。人群安静了。",
+      "高领的脸出现在大楼外的巨屏上，考究的军服，微笑着扫视群众。他说得很客气：我们找到凶手以后，一定第一时间发表声明。然后他说得不太客气：如果各位还要继续胡搅蛮缠，我将认为各位是在进行一场叛乱。",
+      "下面有人骂，人群又喊起来。高领做了个手势：「全体注意，准备射击！」",
+      "你的兵开始犹豫。然后队伍后面响起了几声尖锐的哨声——很轻，短促，你一时没听出是哨子。" +
+      "接着你看见了：几千个人同时把手伸进口袋，掏出花来，往前递。玫瑰、康乃馨，什么都有。" +
+      "枪还举着，但有几只手在往下沉。"
+    ],
+    choices:[
+    {n:"一",t:"骂他们。然后换防。",set:{},
+     out:[
+       "「你们这些吃里爬外的畜生！看来老洪把你们教得挺不错啊！」",
+       "你打电话。末了，你下达新的命令：",
+       "「今天的事不需要你们了，换防！这次总该没有人有意见了吧？扔枪的事由你们的洪先生扛责，这次再违命不从，军事法庭见！我这里看得清清楚楚，都给我动起来！」",
+       "第三机动大队的装甲车和坦克陆续离开政府门口。",
+       "你回头看了一眼。你想的是：现在这里，连一只苍蝇都飞不进来。"
+     ],
+     fact:"换防的原话就是这一段。先走的是他的兵，随后来的才是第一机动大队。"},
+    {n:"二",t:"不换。逼他们捡枪。",set:{},
+     out:[
+       "你不换防。你让他们把枪捡起来。",
+       "没有人动。地上全是花。",
+       "你叫第二遍，还是没有人动。有人干脆坐下了。",
+       "高领的电话打过来，只说了六个字：交给我，你退开。",
+       "第一机动大队的履带声从侧街传过来的时候，你知道这件事已经不用你管了。"
+     ],
+     fact:"他执行了换防。不换防，就等于当面把高领的兵权让出去。"},
+    {n:"三",t:"给洪黎打个电话。",set:{},
+     out:[
+       "你打了。响了两声，他接了，没有说话。",
+       "「小洪，」你说，「你今天不该站到那辆坦克上去。」",
+       "他也只回了一句：「你今天不该换防。」",
+       "然后两边的电话都挂了。",
+       "十分钟后，第一机动大队包围了广场。你们谁也没有再打过去。"
+     ],
+     fact:"补写 · 没有材料写这通电话。"}
+    ]
+  },
+  bing:{
+    place:"市政府门前",
+    text:[
+      "你的枪已经放下了。花在你脚边，你没有捡。",
+      "换防的命令下来了。你们排好队，装甲车和坦克陆续离开政府门口。",
+      "走的时候你回头看了一眼。广场上还是那几千个人，横幅还举着，有人在哭，有人在骂。",
+      "你觉得他们赢了。",
+      "然后你听见后面的履带声。不是你们的车。方向也不对——那些坦克把炮口转过来，对准了广场。",
+      "第一机动大队。高领的亲兵。",
+      "「快跑，快——」有人在喊。",
+      "然后枪声就起来了。"
+    ],
+    choices:[
+    {n:"一",t:"停下车，回头看。",set:{},
+     out:[
+       "你站在车上，看着那些坦克开进人群。",
+       "数百个人倒在政府广场上。有人冲上去，喊着「神会祝福我的！天诛！」，死于履带和子弹。",
+       "然后附近原本已经被清空的居民楼里，走出来成批的「平民」。他们快速靠近群众，带人找掩体、匍匐、往哪栋楼撤。",
+       "你不知道那是什么人。你只知道他们不是宪兵。",
+       "你们的车继续往前开。你一直没有坐下。"
+     ],
+     fact:"记录原文：附近原本已经被宪兵队「清空」的居民楼里，走出来成批的「平民」。是洪黎的备用计划。"},
+    {n:"二",t:"跳下车，往回跑。",set:{belief:"doubt"},
+     out:[
+       "你跳下去了。你的枪留在车上。",
+       "你往回跑，跑进人群里，跟着那些「平民」一起喊：往这边来！匍匐前进！这栋楼可以撤退！",
+       "没有人拦你。你穿着宪兵的衣服，可你在带他们躲宪兵。",
+       "你带到第三栋楼的时候，看见了洪黎。他也穿着军服，满头是汗，脸色惨白。",
+       "他看了你一眼，没有说话，继续往大楼里走。"
+     ],
+     fact:"补写 · 没有材料写过这样一个兵。这是这一支里唯一一处完全由我添的人。"},
+    {n:"三",t:"闭上眼。什么也不看。",set:{},
+     out:[
+       "你闭上眼睛。枪声，履带声，喊声，都在外面。",
+       "车在开。你数着自己的呼吸，数到四十的时候，声音小下去了。",
+       "你睁开眼。车已经拐过街角，广场看不见了。",
+       "旁边的班长递给你一根烟。你接了。",
+       "你十九岁。这一天以后，你还要在第三机动大队待很久。"
+     ],
+     fact:"这一整天，第三机动大队没有人开枪。开枪的是第一机动大队。"}
+    ]
+  }
+  }
+}
+];
+
+/* ============ 状态 ============ */
+function makeG(act){
+  return { act: act || 0, cur: null, flags: {}, stood: [], 
+           shown: [null, null, null, null], beliefs: [], mapDrawnFor: -1 };
+}
+var G = makeG(0);
+
+/* 每一幕里，各人当时看见的是什么（写在选位置的卡片上） */
+var BRIEF = {
+  "0hong":"你带的是军区防务第一大队。火在里面烧，人在外面被围着。",
+  "0mu":  "你先到。几十辆坦克，把附近一千多人围进一小片空地。",
+  "1lang":"对面坐着中央来的人。你要报告的是：战友们已经不信中央了。",
+  "1lu":  "中央有判断。你有一句话没说完：那样去示威，他们会开枪。",
+  "2lang":"队伍从商业城出发，白丝带，横幅，没有人说话。",
+  "2lu":  "哨子在口袋里。等枪抬起来那一下。",
+  "2bing":"你十九岁。今天早上把枪擦了两遍。",
+  "3hong":"木朽在坦克上，高领在屏幕里。你的兵在等你说话。",
+  "3mu":  "枪还举着，但已经有手在往下沉。你的电话响了。（屏幕里那张脸，就是你们的司令。）",
+  "3bing":"换防的命令下来了。你回头看了一眼。"
+};
+
+var CLEAR_KEY = "qunxing_cleared_v1";
+function hasCleared(){ try { return localStorage.getItem(CLEAR_KEY) === "1"; } catch(e){ return false; } }
+function markCleared(){ try { localStorage.setItem(CLEAR_KEY, "1"); } catch(e){} }
+
+var $ = function(id){ return document.getElementById(id); };
+var el = function(tag, cls, txt){
+  var n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (txt != null) n.textContent = txt;
+  return n;
+};
+
+/* ============ 地图 ============ */
+var NODES = [
+  {id:"p1",  x:118, y:52,  t:"第一散居区", sm:true},
+  {id:"jun", x:300, y:70,  t:"军区",       anchor:"end"},
+  {id:"city",x:200, y:130, t:"市政府"},
+  {id:"art", x:95,  y:145, t:"文艺街",     anchor:"end"},
+  {id:"shop",x:75,  y:210, t:"商业城",     anchor:"end"},
+  {id:"coll",x:215, y:205, t:"学院"},
+  {id:"walk",x:300, y:165, t:"步行街",     anchor:"end"}
+];
+var ROADS = [
+  [[75,210],[95,145]],
+  [[95,145],[200,130]],
+  [[200,130],[300,70]],
+  [[200,130],[215,205]],
+  [[200,130],[300,165]],
+  [[118,52],[200,130]],
+  [[75,210],[215,205]]
+];
+
+function drawMap(activeId, opts){
+  opts = opts || {};
+  var ns = "http://www.w3.org/2000/svg";
+  var svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("id","map");
+  svg.setAttribute("viewBox","0 26 360 226");
+  svg.setAttribute("role","img");
+  svg.setAttribute("aria-label","北沙市区示意图");
+
+  ROADS.forEach(function(r){
+    var p = document.createElementNS(ns,"polyline");
+    p.setAttribute("points", r.map(function(q){ return q[0]+","+q[1]; }).join(" "));
+    p.setAttribute("class","road");
+    svg.appendChild(p);
+  });
+
+  NODES.forEach(function(n){
+    var on = (n.id === activeId);
+    if (on){
+      var ring = document.createElementNS(ns,"circle");
+      ring.setAttribute("cx",n.x); ring.setAttribute("cy",n.y);
+      ring.setAttribute("r",10); ring.setAttribute("class","ring");
+      svg.appendChild(ring);
+    }
+    var c = document.createElementNS(ns,"circle");
+    c.setAttribute("cx",n.x); c.setAttribute("cy",n.y);
+    c.setAttribute("r", on ? 4.6 : 3.4);
+    c.setAttribute("class","node" + (on ? " on" : ""));
+    svg.appendChild(c);
+
+    var t = document.createElementNS(ns,"text");
+    var anchor = n.anchor || "start";
+    t.setAttribute("x", n.x + (anchor === "end" ? -10 : 10));
+    t.setAttribute("y", n.y + 4);
+    t.setAttribute("text-anchor", anchor);
+    t.setAttribute("class","lbl" + (on ? " on" : "") + (n.sm ? " sm" : ""));
+    t.textContent = n.t;
+    svg.appendChild(t);
+  });
+
+  if (opts.burn){
+    var b = document.createElementNS(ns,"circle");
+    b.setAttribute("cx",75); b.setAttribute("cy",210);
+    b.setAttribute("r",13); b.setAttribute("fill","none");
+    b.setAttribute("stroke","#9c1f1f"); b.setAttribute("stroke-width","1");
+    b.setAttribute("stroke-dasharray","2 2.6"); b.setAttribute("opacity",".7");
+    svg.appendChild(b);
+    var tt = document.createElementNS(ns,"text");
+    tt.setAttribute("x",75); tt.setAttribute("y",195);
+    tt.setAttribute("text-anchor","end");
+    tt.setAttribute("class","tick");
+    tt.textContent = "电影院";
+    svg.appendChild(tt);
+  }
+  if (opts.plaza){
+    var g = document.createElementNS(ns,"circle");
+    g.setAttribute("cx",200); g.setAttribute("cy",130);
+    g.setAttribute("r",16); g.setAttribute("fill","none");
+    g.setAttribute("stroke","#9c1f1f"); g.setAttribute("stroke-width","1.6");
+    g.setAttribute("opacity",".8");
+    svg.appendChild(g);
+  }
+  return svg;
+}
+
+function setHead(a, b){
+  $("date").textContent = a || "";
+  $("who").textContent  = b || "";
+}
+
+function mapBlock(activeId, opts, right){
+  var d = el("div"); d.id = "mapwrap";
+  var cap = el("div","cap");
+  cap.appendChild(el("span", null, "北沙市区 · 示意图"));
+  cap.appendChild(el("span", null, right || ""));
+  d.appendChild(cap);
+  d.appendChild(drawMap(activeId, opts || {}));
+  return d;
+}
+
+/* ============ 封面 ============ */
+function renderCover(){
+  setHead("战后五年（那场大战之后的第五年）· 四月底 — 五月四日", "");
+  var m = $("main"); m.innerHTML = "";
+
+  var c = el("div"); c.id = "cover";
+  c.appendChild(el("h1", null, "两大惨案"));
+  c.appendChild(el("div","sub","北沙 · 电影院大火 / 五月四日 · 四幕 · 五个位置"));
+  var seal = el("div","seal"); seal.innerHTML = "北沙<br>两案";
+  c.appendChild(seal);
+
+  var note = el("div","note");
+  note.innerHTML =
+    "战后五年——那场大战之后的第五年——十一天里，这座城发生了两起惨案。<br><br>" +
+    "<b>头一起：</b>四月底，商业城的群星电影院烧了。八百个座位，六百人以上没能出来。宪兵队到了现场，没有救火，只是戒严。<br><br>" +
+    "<b>第二起：</b>十天后，几千个人系着白丝带，从电影院走到市政府门口。那天下午，几百个人没能回家。<br><br>" +
+    "<b>四幕，五个位置。</b>洪黎、木朽、一个学生、一个警察、一个兵。每一幕你只能站一处——所以一局走完，你最多站过四个人的位置。<br><br>" +
+    "大部分正文出自当时的记录，少数是我补的（会标「补写」）。你选完之后，会有一行「史实」告诉你当事人当时做的是哪一件。";
+  c.appendChild(note);
+  m.appendChild(c);
+
+  var who = document.createElement("details");
+  who.id = "who-card";
+  var sum = document.createElement("summary");
+  sum.textContent = "这城里都有谁（不认识的话，点开看一眼）";
+  who.appendChild(sum);
+  var wb = el("div","body");
+  [
+    "<b>宪兵队</b>是这座城现在的治安力量，司令<b>高领</b>是统领<b>高冒</b>的侄子。统领把治安的活从警察局一点一点挪到了宪兵队手里。",
+    "<b>警察局</b>比宪兵队老，旧时候它就是北沙自己的机构，办案讲规矩；现在被架空，只剩值班的。",
+    "<b>洪黎</b>是宪兵队派到警察局的联络员——名义上联络，实际是监督一切的「特派员」，这个称呼是他自己要的。上任那天他一个人走来，两个卫兵，坐进大厅里那个落满灰的联络员窗口办公，跟局长像老朋友。",
+    "他不让宪兵队直接出手，因为他不想看见这座城第一次大规模流血。他要的是警察局的镇暴本事：小圆盾、警棍、彩弹枪。"
+  ].forEach(function(t){
+    var p = el("p"); p.innerHTML = t; wb.appendChild(p);
+  });
+  who.appendChild(wb);
+
+  _savebar(m);
+  var row = el("div","btnrow");
+  var b = el("button","main","开 始");
+  b.onclick = function(){ G = makeG(0); renderAct(); };
+  row.appendChild(b);
+  m.appendChild(row);
+  m.appendChild(who);
+  if (hasCleared()){
+    var skip = el("div","btnrow");
+    [1,2,3,4].forEach(function(n){
+      var sb = el("button","ghost","重看第" + "一二三四"[n-1] + "幕");
+      sb.onclick = function(){
+        G = makeG(n-1);
+        renderAct();
+      };
+      skip.appendChild(sb);
+    });
+    m.appendChild(skip);
+    m.appendChild(el("div","foot","你通关过了，所以可以直接重看某一幕。第一次玩的时候没有这个。"));
+  }
+
+  var f0 = el("div","foot");
+  f0.innerHTML = "本作取材于一段真实发生过的游戏记录（电影院大火、五月四日两案）。人物的言行凭记录，其余是改编的。";
+  m.appendChild(f0);
+}
+
+/* ============ 选位置 ============ */
+function renderAct(){
+  saveProgress();
+  window.scrollTo(0, 0);
+  var A = ACTS[G.act];
+  setHead("第 " + A.no + " 幕 · " + A.title + "　｜　" + A.time, "选一个位置");
+  var m = $("main"); m.innerHTML = "";
+
+  m.appendChild(mapBlock(A.node, {burn:true, plaza: G.act >= 2}, "圈：这一幕在哪"));
+
+  var sect = el("div","sect");
+  sect.appendChild(el("div","act","第 " + A.no + " 幕"));
+  sect.appendChild(el("div","lead", A.lead));
+
+  A.order.forEach(function(k){
+    var ch = CH[k];
+    var card = el("div","card");
+    card.appendChild(el("div","nm", ch.name));
+    card.appendChild(el("div","rl", ch.role));
+    var br = BRIEF[G.act + k];
+    if (br) card.appendChild(el("div","br", br));
+    card.setAttribute("tabindex","0");
+    card.setAttribute("role","button");
+    card.onclick = function(){ G.cur = k; renderScene(); };
+    card.onkeydown = function(ev){ if (ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); card.onclick(); } };
+    sect.appendChild(card);
+  });
+  m.appendChild(sect);
+  m.appendChild(el("div","foot","一幕里你只能站一处。别处的说法，你听不到。"));
+}
+
+/* ============ 场景 ============ */
+function renderScene(){
+  saveProgress();
+  window.scrollTo(0, 0);
+  var A = ACTS[G.act], sc = A.scenes[G.cur], ch = CH[G.cur];
+  setHead("第 " + A.no + " 幕 · " + A.title, ch.name);
+  var m = $("main"); m.innerHTML = "";
+
+  if (G.mapDrawnFor === G.act){
+    var tc = el("div","cap");
+    tc.appendChild(el("span", null, "北沙市区 · 示意图"));
+    tc.appendChild(el("span", null, "红点：你此刻在哪"));
+    m.appendChild(tc);
+  } else {
+    G.mapDrawnFor = G.act;
+    m.appendChild(mapBlock(A.node, {burn:true, plaza: G.act >= 2}, "红点：你此刻在哪"));
+  }
+
+  var sect = el("div","sect");
+  sect.appendChild(el("div","place", sc.place));
+  var body = el("div","body");
+  sc.text.forEach(function(t){
+    var cls = (t.indexOf("「") === 0 && t.length < 34) ? "doc" : null;
+    body.appendChild(el("p", cls, t));
+  });
+  sect.appendChild(body);
+  m.appendChild(sect);
+
+  var wrap = el("div","choices");
+  sc.choices.forEach(function(c){
+    var b = el("button","choice");
+    b.innerHTML = '<span class="n">' + c.n + '</span>';
+    b.appendChild(document.createTextNode(c.t));
+    b.onclick = function(){ applyChoice(c); };
+    wrap.appendChild(b);
+  });
+  m.appendChild(wrap);
+}
+
+function applyChoice(c){
+  if (c.set) for (var k in c.set){ G.flags[k] = c.set[k];
+    if (k === "belief") G.beliefs.push({who: CH[G.cur].name, b: c.set[k]}); }
+  if (G.stood.indexOf(G.cur) < 0) G.stood.push(G.cur);
+  if (!G.shown){ G.shown = [null, null, null, null]; }
+  G.shown[G.act] = G.cur;
+
+  var A = ACTS[G.act], ch = CH[G.cur];
+  var m = $("main"); m.innerHTML = "";
+  /* 后果页不再画地图，也不留空标题 */
+
+  var sect = el("div","sect");
+  sect.appendChild(el("div","place","之后"));
+  var out = el("div","out");
+  out.appendChild(el("div","h","这一幕之后"));
+  var body = el("div","body");
+  c.out.forEach(function(t){ body.appendChild(el("p", null, t)); });
+  if (c.fact) body.appendChild(el("p","fact","史实 · " + c.fact));
+  out.appendChild(body);
+  sect.appendChild(out);
+  m.appendChild(sect);
+
+  var row = el("div","btnrow");
+  var last = (G.act + 1 >= ACTS.length);
+  var b = el("button","main", last ? "看 到 这 里" : "下 一 幕");
+  b.onclick = function(){
+    if (!last){ G.act++; renderAct(); } else { renderEnd(); }
+  };
+  row.appendChild(b);
+  m.appendChild(row);
+}
+
+/* ============ 结算 ============ */
+function renderEnd(){
+  dropProgress();
+  markCleared();
+  window.scrollTo(0, 0);
+  setHead("五月四日 · 之后", "");
+  var m = $("main"); m.innerHTML = "";
+  m.appendChild(mapBlock("city", {burn:true, plaza:true}, "这一天之后"));
+
+  var sect = el("div","sect");
+  sect.appendChild(el("div","act","两案之后"));
+
+  var out = el("div","out");
+  out.appendChild(el("div","h","你站过的位置"));
+  var body = el("div","body");
+  var rowTxt = [];
+  ["一","二","三","四"].forEach(function(n, i){
+    if (G.shown[i]) rowTxt.push("第" + n + "幕 " + CH[G.shown[i]].name);
+  });
+  body.appendChild(el("p", null, rowTxt.length ? rowTxt.join("　/　") : "没有一个位置。"));
+
+  var T = {"police":"相信这是宪兵队干的", "not_police":"当众说过不是宪兵队干的",
+           "doubt":"不确定是谁干的", "unknown":"没有表态"};
+  var said = {};
+  G.beliefs.forEach(function(x){ if (!said[x.who]) said[x.who] = x.b; });
+  var seenWho = [];
+  G.shown.forEach(function(k){ if (k && seenWho.indexOf(k) < 0) seenWho.push(k); });
+  seenWho.forEach(function(k){
+    var nm = CH[k].name;
+    var b = said[nm];
+    body.appendChild(el("p", "doc", nm + "：" + (b ? (T[b] || "没有表态") : "没有就「是谁干的」表过态") + "。"));
+  });
+  if (G.beliefs.length === 0 && seenWho.length === 0){
+    body.appendChild(el("p", "doc", "你没有表态。表态那天你在别处。"));
+  }
+  var kinds = {};
+  G.beliefs.forEach(function(x){ kinds[x.b] = 1; });
+  if (Object.keys(kinds).length > 1)
+    body.appendChild(el("p", "doc", "你在不同的位置上说过不同的话。这不矛盾——那本来就是五个人。"));
+  out.appendChild(body);
+  sect.appendChild(out);
+
+  var out2 = el("div","out");
+  out2.appendChild(el("div","h","后面的，你只拿到你站过的那几块"));
+  var b3 = el("div","body");
+  function say(t){ b3.appendChild(el("p", null, t)); }
+  var seen = function(k){ return G.stood.indexOf(k) >= 0; };
+
+  say("电影院那把火到现在没有定论。官面上的说法是宪兵队放的；宪兵队里的人不认；洪黎带着警局在查，一条一条记证言。");
+  say("他查到的东西，够他相信一件事：放火的人不在宪兵队里。可他手上的证据一份也不硬——该烧的都烧了。");
+  if (seen("hong")){
+    say("他要做的是把这件事摆到台面上公开审——不是审一个凶手，是审一段没人肯认的账。挡在他前面的是四件事：会来的外交麻烦；真相摊开之后的民意；没有一份确凿证据——都被销毁了；以及高领已经用一场屠杀，让所有人先入为主地认定宪兵队有罪。");
+  }
+  if (seen("hong") || seen("mu")){
+    say("后来确实有一场审判。审谁、审得动不动，不在这场戏里。");
+  }
+  if (seen("lang") || seen("lu")){
+    say("五月四日之后，北沙人发明了一种纪念方式，叫不语节：什么都不干，什么标语都不举，什么话都不说，聚在一起走在街上散步。文艺街也低头游行过一次。");
+  }
+  if (seen("bing")){
+    say("第三机动大队那天没有人开枪。开枪的是第一机动大队。这件事后来没有人再提，包括那个十九岁的兵。");
+  }
+  var played = G.shown.filter(function(x){ return !!x; }).length;
+  if (played < 4){
+    b3.appendChild(el("p","fact","你只站过这一局站过的地方。别处的证言，你手上没有。"));
+  }
+  out2.appendChild(b3);
+  sect.appendChild(out2);
+  m.appendChild(sect);
+
+  var row = el("div","btnrow");
+  var b = el("button","main","再 走 一 遍");
+  b.onclick = function(){ G = makeG(0); renderCover(); };
+  row.appendChild(b);
+  m.appendChild(row);
+
+  m.appendChild(el("div","foot","两起惨案，四幕，大约十分钟。换一个位置再走一遍，故事就不一样。"));
+}
+
+renderCover();
+</script>
+<a class="homebtn" href="index.html" title="回到首页" aria-label="回到首页"><i>🏠</i><span>首页</span></a>
+
+<script>
+/* ── 回到首页：拖得动（与其它几页同一段） ── */
+(function () {
+  var a = document.querySelector(".homebtn");
+  if (!a) return;
+  var sx = 0, sy = 0, ox = 0, oy = 0, drag = false, moved = false;
+  function grab(e) {
+    if (e.button != null && e.button !== 0) return;
+    var r = a.getBoundingClientRect();
+    a.style.left = r.left + "px"; a.style.top = r.top + "px";
+    a.style.right = "auto"; a.style.bottom = "auto";
+    a.classList.add("grabbing");
+    sx = e.clientX; sy = e.clientY; ox = r.left; oy = r.top;
+    drag = true; moved = false;
+    e.preventDefault();
+  }
+  function haul(e) {
+    if (!drag) return;
+    var dx = e.clientX - sx, dy = e.clientY - sy;
+    if (!moved && Math.abs(dx) + Math.abs(dy) > 5) moved = true;
+    var w = a.offsetWidth, h = a.offsetHeight;
+    a.style.left = Math.min(Math.max(0, ox + dx), window.innerWidth - w) + "px";
+    a.style.top = Math.min(Math.max(0, oy + dy), window.innerHeight - h) + "px";
+  }
+  function drop() { if (!drag) return; drag = false; a.classList.remove("grabbing"); }
+  a.addEventListener("pointerdown", grab);
+  window.addEventListener("pointermove", haul);
+  window.addEventListener("pointerup", drop);
+  window.addEventListener("pointercancel", drop);
+  a.addEventListener("click", function (e) {
+    if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; }
+  }, true);
+  a.addEventListener("dragstart", function (e) { e.preventDefault(); });
+})();
+</script>
+</body>
+</html>
